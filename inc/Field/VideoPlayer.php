@@ -267,7 +267,7 @@ class VideoPlayer
                         'center' => __('Center', 'html5-video-player'),
                         'right' => __('Right', 'html5-video-player'),
                     ),
-                    'desc' => __("Position the player inside its container. Only visible once the player width is narrower than the container — a full width player has nowhere to move.", "html5-video-player"),
+                    'desc' => __('Where the player sits in its container (visible once the player width is narrower). Per shortcode: align=center, or align=none to opt out.', "html5-video-player"),
                     'default' => '',
                 ),
                 array(

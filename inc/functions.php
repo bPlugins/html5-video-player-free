@@ -30,7 +30,8 @@ if (!function_exists('h5vp_new_badge')) {
      */
     function h5vp_new_badge()
     {
-        return ' <span class="h5vp-new-badge" style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:0;background:#105fda;color:#fff;font-size:10px;font-weight:600;letter-spacing:.5px;line-height:1.5;text-transform:uppercase;vertical-align:middle;">' . esc_html__('New', 'html5-video-player') . '</span>';
+        // A non-breaking space glues the badge to the last word of the name, so the badge never ends up alone on a new line.
+        return '&nbsp;<span class="h5vp-new-badge" style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:0;background:#105fda;color:#fff;font-size:10px;font-weight:600;letter-spacing:.5px;line-height:1.5;text-transform:uppercase;vertical-align:middle;">' . esc_html__('New', 'html5-video-player') . '</span>';
     }
 }
 

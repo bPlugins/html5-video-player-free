@@ -1,11 +1,9 @@
 <?php
 /**
- * Field descriptions as a "?" tooltip.
+ * One place for field hints: every hint sits under its field, always visible (what WordPress itself does).
  *
- * In the player settings (the "Configure Your Video Player" box and Quick Player) the lines under a field title
- * and under a field become a "?" icon on the right of the row; hovering it shows what the field does. Only how
- * the settings are shown changes, never a field id or a saved value. A text that has a link stays under the
- * field, so the link can still be clicked.
+ * Fields used a mix of a "?" icon (help), a subtitle and a description. They are merged into the single description
+ * that the framework prints under the field. Only how the settings are shown changes, never a field id or a value.
  *
  * @package H5VP
  */
@@ -21,12 +19,17 @@ class FieldHelp
 	/**
 	 * Settings screens this applies to (Codestar unique ids).
 	 */
-	const SCREENS = ['_h5vp_', 'h5vp_quick'];
+	const SCREENS = ['_h5vp_', 'h5vp_quick', 'h5vp_option', 'h5vp_playlist', 'h5vp_playlist_options'];
 
 	/**
 	 * Field types that only show something and have no value to explain.
 	 */
-	const PLAIN_TYPES = ['content', 'notice', 'heading', 'subheading', 'submessage', 'callback', 'fieldset', 'group', 'accordion', 'tabbed', 'repeater'];
+	const PLAIN_TYPES = ['content', 'notice', 'heading', 'subheading', 'submessage', 'callback'];
+
+	/**
+	 * Field types that hold other fields: their inner fields get the tooltip, the container keeps its own text.
+	 */
+	const CONTAINER_TYPES = ['group', 'repeater', 'fieldset', 'accordion', 'tabbed'];
 
 	public function register()
 	{
@@ -58,40 +61,52 @@ class FieldHelp
 	 */
 	public function field($field)
 	{
-		if (!is_array($field) || empty($field['id'])) {
+		if (!is_array($field)) {
 			return $field;
 		}
 		$type = isset($field['type']) ? $field['type'] : '';
-		if (in_array($type, self::PLAIN_TYPES, true)) {
+
+		// The fields inside a group, repeater, accordion or tab set are explained the same way.
+		if (in_array($type, self::CONTAINER_TYPES, true)) {
+			if (!empty($field['fields']) && is_array($field['fields'])) {
+				$field['fields'] = array_map([$this, 'field'], $field['fields']);
+			}
+			foreach (['accordions', 'tabs'] as $key) {
+				if (!empty($field[$key]) && is_array($field[$key])) {
+					foreach ($field[$key] as $j => $inner) {
+						if (is_array($inner) && !empty($inner['fields']) && is_array($inner['fields'])) {
+							$field[$key][$j]['fields'] = array_map([$this, 'field'], $inner['fields']);
+						}
+					}
+				}
+			}
+		}
+
+		if (empty($field['id']) || in_array($type, self::PLAIN_TYPES, true) || !$this->has_title($field)) {
 			return $field;
 		}
 
 		$parts = [];
 		foreach (['help', 'subtitle', 'desc'] as $key) {
-			if (isset($field[$key]) && $this->movable($field[$key])) {
+			if (isset($field[$key]) && is_string($field[$key]) && '' !== trim($field[$key])) {
 				$parts[] = trim($field[$key]);
 			}
+			unset($field[$key]);
 		}
-		if (!$parts) {
-			return $field;
+		if ($parts) {
+			$field['desc'] = implode(' ', $parts);
 		}
-
-		// A key that holds a link stays where it is; the others move into the tooltip.
-		foreach (['subtitle', 'desc'] as $key) {
-			if (isset($field[$key]) && $this->movable($field[$key])) {
-				unset($field[$key]);
-			}
-		}
-		$field['help'] = implode(' ', $parts);
 		return $field;
 	}
 
 	/**
-	 * @param mixed $text A description.
-	 * @return bool True for a plain text that is safe to show in the tooltip.
+	 * @param array $field A Codestar field.
+	 * @return bool True when the field has a visible title to put the icon next to.
 	 */
-	private function movable($text)
+	private function has_title($field)
 	{
-		return is_string($text) && '' !== trim($text) && false === stripos($text, '<a');
+		return isset($field['title']) && is_string($field['title']) && '' !== trim(wp_strip_all_tags($field['title']));
 	}
+
+
 }

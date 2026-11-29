@@ -4,6 +4,98 @@ import isVimeoLink from "./utils/isVimeoLink";
 // import { Chart } from "chart.js";
 (function ($) {
   $(document).ready(function () {
+    // The settings search of Codestar (printed by MetaboxSearch.php) goes on top of the tab list of its settings box,
+    // like the search of a settings sidebar. (admin/style.scss keeps that column on screen while someone searches.)
+    $(".h5vp-metabox-search").each(function (this: HTMLElement) {
+      const box = document.getElementById(this.getAttribute("data-box") || "");
+      const nav = box?.querySelector(".csf-nav");
+      if (!nav) return;
+      this.hidden = false;
+      nav.insertBefore(this, nav.firstChild);
+    });
+
+    // Search box feedback (the player settings box, Quick Player and Settings all use Codestar's search). Enter must
+    // not save or copy anything, a short word says how many letters are needed, and no match says so.
+    const initSearchFeedback = () => {
+      document.querySelectorAll<HTMLInputElement>(".csf-search input").forEach((input) => {
+        const scope: ParentNode = input.closest(".postbox") || document;
+        const wrapper = scope.querySelector(".csf-wrapper");
+        if (!wrapper) return;
+        const host = wrapper.querySelector(".csf-content") || wrapper;
+        const note = document.createElement("div");
+        note.className = "h5vp-search-note";
+        note.hidden = true;
+        note.setAttribute("role", "status");
+        host.insertBefore(note, host.firstChild);
+
+        input.addEventListener("keydown", (event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        });
+
+        const update = () => {
+          const word = input.value.trim();
+          if (!word) {
+            note.hidden = true;
+            return;
+          }
+          if (word.length < 4) {
+            note.textContent = "Type at least 4 letters to search the settings.";
+            note.hidden = false;
+            return;
+          }
+          const shown = Array.from(wrapper.querySelectorAll<HTMLElement>(".csf-section > .csf-field")).filter(
+            (field) => !field.classList.contains("csf-section-description") && field.offsetParent !== null
+          );
+          if (shown.length) {
+            note.hidden = true;
+            return;
+          }
+          note.textContent = "No setting matches “" + word + "”. Try another word. A setting that depends on another choice (for example subtitles need a Library video) shows only when that choice is selected.";
+          note.hidden = false;
+        };
+        // Say what the box is for, and let the word be cleared with one click.
+        input.placeholder = "Search settings…";
+        const box = input.closest(".csf-search") as HTMLElement | null;
+        const clear = document.createElement("button");
+        clear.type = "button";
+        clear.className = "h5vp-search-clear";
+        clear.setAttribute("aria-label", "Clear search");
+        clear.textContent = "×";
+        box?.appendChild(clear);
+        const sync = () => box?.classList.toggle("has-text", input.value.length > 0);
+        clear.addEventListener("click", () => {
+          input.value = "";
+          // Codestar listens to these two events to show every setting again.
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+          input.dispatchEvent(new Event("keyup", { bubbles: true }));
+          sync();
+          setTimeout(update, 80);
+          input.focus();
+        });
+        input.addEventListener("input", () => {
+          sync();
+          setTimeout(update, 80);
+        });
+        input.addEventListener("keyup", () => {
+          sync();
+          setTimeout(update, 80);
+        });
+      });
+    };
+    initSearchFeedback();
+
+    // Settings page: opening a group closes the other open ones (accordion), so the left menu stays short.
+    $(".h5vp_options .csf-nav-options > ul > li.csf-tab-item > a.csf-arrow").on("click", function (this: HTMLElement) {
+      const item = $(this).parent();
+      setTimeout(() => {
+        if (item.hasClass("csf-tab-expanded")) {
+          item.siblings(".csf-tab-expanded").removeClass("csf-tab-expanded").children("ul").slideUp(150);
+        }
+      }, 0);
+    });
     //Import Data
     $(".h5vp_import_data").on("click", function (e: Event) {
       e.preventDefault();
@@ -76,7 +168,7 @@ import isVimeoLink from "./utils/isVimeoLink";
 
       const defaultDesc = isYoutube ? "Youtube video url or ID" : "Vimeo video url or ID";
 
-      if (!userInitiated || !currentUrl) {
+      if (!currentUrl) {
         $urlInput.removeClass("h5vp-url-mismatch");
         $desc.removeClass("h5vp-field-warning").text(defaultDesc);
         return;
@@ -106,7 +198,7 @@ import isVimeoLink from "./utils/isVimeoLink";
       }
     );
 
-    // Initial pass on load: label only, never validate/clear a stored value.
+    // Initial pass on load: warns about a source/link mismatch too (the stored value is never changed).
     handleVideoSourceChange(false);
 
     //duplicate player

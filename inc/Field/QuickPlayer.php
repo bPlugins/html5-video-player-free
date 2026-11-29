@@ -54,7 +54,12 @@ class QuickPlayer
                 array(
                     'id' => 'h5vp_convert_embeds_quick',
                     'title' => __('Convert YouTube & Vimeo embeds', 'html5-video-player') . h5vp_new_badge(),
-                    'desc' => __('Show YouTube and Vimeo links that WordPress embeds (Embed block, pasted URLs) in this player instead of the YouTube or Vimeo player. Applies on the front end only. One Embed block can choose for itself with a CSS class (block sidebar > Advanced > Additional CSS class): h5vp-keep-embed keeps the original embed even when this is On; h5vp-convert-embed shows this player even when this is Off. Turn the switch off to go back to the original embeds everywhere.', 'html5-video-player'),
+                    'desc' => '<span class="h5vp-hint-main">' . __('Show WordPress YouTube and Vimeo embeds in this player (front end only).', 'html5-video-player') . '</span>'
+                        . '<span class="h5vp-hint-rows">'
+                        . '<span class="h5vp-hint-row"><code>h5vp-convert-embed</code> ' . __('Add to one Embed block to convert it, even when this switch is off.', 'html5-video-player') . '</span>'
+                        . '<span class="h5vp-hint-row"><code>h5vp-keep-embed</code> ' . __('Add to one Embed block to keep it as WordPress shows it, even when this switch is on.', 'html5-video-player') . '</span>'
+                        . '<span class="h5vp-hint-how">' . __('Where: select the Embed block, then Advanced, then Additional CSS class(es).', 'html5-video-player') . '</span>'
+                        . '</span>',
                     'type' => 'switcher',
                     'text_off' => __('No', 'html5-video-player'),
                     'text_on' => __('Yes', 'html5-video-player'),
@@ -85,7 +90,7 @@ class QuickPlayer
                         'center' => __('Center', 'html5-video-player'),
                         'right' => __('Right', 'html5-video-player'),
                     ),
-                    'desc' => __('Position the player inside its container. Only visible once the player width is narrower than the container. Override a single shortcode with align="center", or opt one out of this default with align="none".', 'html5-video-player'),
+                    'desc' => __('Where the player sits in its container (visible once the player width is narrower). Per shortcode: align=center, or align=none to opt out.', 'html5-video-player'),
                     // Empty by default so existing [video_player] shortcodes keep
                     // rendering exactly as they do now.
                     'default' => '',
