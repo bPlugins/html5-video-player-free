@@ -35,21 +35,33 @@ import isVimeoLink from "./utils/isVimeoLink";
           }
         });
 
+        // A setting counts as shown when the search has not hidden it and no other choice is hiding it
+        // (the sections of the other tabs are hidden by the page, so "visible on screen" is not the test).
+        const isShown = (field: HTMLElement) =>
+          !field.classList.contains("csf-section-description") && !field.classList.contains("csf-metabox-hide") && !field.classList.contains("csf-depend-on");
+        const count = input.closest(".csf-search")?.querySelector<HTMLElement>(".h5vp-search-count") || null;
         const update = () => {
           const word = input.value.trim();
+          const searching = word.length >= 4;
+          // A section that still shows a setting also shows its own heading (scss), so a result says where it lives.
+          const sections = Array.from(wrapper.querySelectorAll<HTMLElement>(".csf-section"));
+          let total = 0;
+          sections.forEach((section) => {
+            const hits = Array.from(section.querySelectorAll<HTMLElement>(":scope > .csf-field")).filter(isShown).length;
+            total += hits;
+            section.classList.toggle("h5vp-has-hit", searching && hits > 0);
+          });
+          if (count) count.innerHTML = searching ? (total ? "<b>" + total + "</b>" + (total === 1 ? " setting found" : " settings found") : "No setting found") : "";
           if (!word) {
             note.hidden = true;
             return;
           }
-          if (word.length < 4) {
+          if (!searching) {
             note.textContent = "Type at least 4 letters to search the settings.";
             note.hidden = false;
             return;
           }
-          const shown = Array.from(wrapper.querySelectorAll<HTMLElement>(".csf-section > .csf-field")).filter(
-            (field) => !field.classList.contains("csf-section-description") && field.offsetParent !== null
-          );
-          if (shown.length) {
+          if (total) {
             note.hidden = true;
             return;
           }
@@ -57,7 +69,7 @@ import isVimeoLink from "./utils/isVimeoLink";
           note.hidden = false;
         };
         // Say what the box is for, and let the word be cleared with one click.
-        input.placeholder = "Search settings…";
+        input.placeholder = "Search…";
         const box = input.closest(".csf-search") as HTMLElement | null;
         const clear = document.createElement("button");
         clear.type = "button";

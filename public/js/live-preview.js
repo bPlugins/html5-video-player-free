@@ -69,6 +69,51 @@
 		stage.style.height = contentHeight + 'px';
 	};
 
+	// An open popup player (for example a password form) is fixed to the frame, so it adds nothing to the page height and
+	// would be cut off in a short frame. While one is open the frame gets room for it.
+	var POPUP_ROOM = 460;
+	var MAX_HEIGHT = 460;
+	var popupRoom = function ( doc, room ) {
+		return doc.querySelector( '.h5vp_popup_open' ) ? room : 0;
+	};
+	var watchPopup = function ( win, doc, callback ) {
+		if ( win && win.MutationObserver && doc && doc.body ) {
+			new win.MutationObserver( callback ).observe( doc.body, { attributes: true, subtree: true, attributeFilter: [ 'class' ] } );
+		}
+	};
+
+	// Only one of the two previews (the column and the big window) plays at a time: when one starts, the other pauses.
+	var pauseFrame = function ( target ) {
+		try {
+			var win = target && target.contentWindow;
+			var doc = target && target.contentDocument;
+			if ( ! win || ! doc ) {
+				return;
+			}
+			Array.prototype.forEach.call( doc.querySelectorAll( 'video, audio' ), function ( media ) {
+				if ( ! media.paused ) {
+					media.pause();
+				}
+			} );
+			// YouTube and Vimeo players have no <video> to pause: their own player object does it.
+			Array.prototype.forEach.call( win.instance || [], function ( player ) {
+				try {
+					if ( player && player.playing && player.pause ) {
+						player.pause();
+					}
+				} catch ( e ) {}
+			} );
+		} catch ( e ) {}
+	};
+	var pauseOtherOnPlay = function ( doc, getOther ) {
+		if ( doc ) {
+			// "play" does not bubble, so it is caught on the way down.
+			doc.addEventListener( 'play', function () {
+				pauseFrame( getOther() );
+			}, true );
+		}
+	};
+
 	var fit = function () {
 		try {
 			var doc = frame.contentDocument;
@@ -76,17 +121,33 @@
 			if ( ! doc || ! doc.body || ! win ) {
 				return;
 			}
-			var bottom = 0;
-			Array.prototype.forEach.call( doc.body.children, function ( el ) {
-				if ( /^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test( el.tagName ) || 'fixed' === win.getComputedStyle( el ).position ) {
-					return;
-				}
-				var rect = el.getBoundingClientRect();
-				if ( rect.height > 1 ) {
-					bottom = Math.max( bottom, rect.bottom + win.pageYOffset );
-				}
-			} );
-			contentHeight = Math.min( Math.max( Math.ceil( bottom ), 120 ), 2000 );
+			var measure = function () {
+				var low = 0;
+				Array.prototype.forEach.call( doc.body.children, function ( el ) {
+					if ( /^(SCRIPT|STYLE|LINK|TEMPLATE)$/.test( el.tagName ) || 'fixed' === win.getComputedStyle( el ).position ) {
+						return;
+					}
+					var rect = el.getBoundingClientRect();
+					if ( rect.height > 1 ) {
+						low = Math.max( low, rect.bottom + win.pageYOffset );
+					}
+				} );
+				return Math.ceil( low );
+			};
+			doc.body.style.paddingTop = '';
+			var bottom = measure();
+			// A short player (such as a popup's "Watch Video" button) gets some air above and below it.
+			if ( bottom > 1 && bottom < 72 ) {
+				doc.body.style.paddingTop = '16px';
+				bottom = measure() + 16;
+			}
+			var wanted = Math.max( bottom, 40, popupRoom( doc, POPUP_ROOM ) );
+			// A very tall player (a portrait poster, for example) must not stretch the column: the preview stops at a
+			// fixed height and scrolls inside. The big window shows it in full.
+			var capped = wanted > MAX_HEIGHT;
+			doc.documentElement.style.overflowY = capped ? 'auto' : '';
+			doc.body.style.overflowY = capped ? 'visible' : '';
+			contentHeight = Math.min( wanted, MAX_HEIGHT );
 			layout();
 		} catch ( e ) {}
 	};
@@ -107,6 +168,10 @@
 			resizeObserver = new win.ResizeObserver( fit );
 			resizeObserver.observe( frame.contentDocument.body );
 		}
+		watchPopup( win, frame.contentDocument, fit );
+		pauseOtherOnPlay( frame.contentDocument, function () {
+			return modalFrame;
+		} );
 	} );
 
 	if ( window.ResizeObserver ) {
@@ -148,7 +213,8 @@
 		var availableWidth = modalBody.clientWidth - 2 * pad;
 		var availableHeight = modalBody.clientHeight - 2 * pad;
 		var width = spec.width ? Math.min( spec.width, availableWidth ) : Math.min( 1100, availableWidth );
-		var chrome = 'desktop' === device ? 34 : 0;
+		// The browser bar of a desktop, or the bezel of a phone or tablet, takes room around the screen.
+		var chrome = 'desktop' === device ? 40 : 32;
 		var minHeight = 'desktop' === device ? 320 : ( 'mobile' === device ? 680 : 560 );
 		var height = Math.min( Math.max( modalContent, minHeight ), Math.max( availableHeight - chrome, minHeight ) );
 		modalScreen.style.width = width + 'px';
@@ -170,13 +236,26 @@
 			}
 			// A phone has a status bar and a notch at the top.
 			doc.body.style.padding = 'mobile' === device ? '44px 12px 12px' : '24px';
-			modalContent = doc.body.scrollHeight;
+			modalContent = Math.max( doc.body.scrollHeight, popupRoom( doc, 3000 ) );
 			layoutModal();
 		} catch ( e ) {}
 	};
 
 	var setDevice = function ( name ) {
 		device = name;
+		// A phone or tablet fills only its own screen in fullscreen (the browser's fullscreen is switched off in the frame, so
+		// the player fills the frame). A desktop uses the real fullscreen. The browser reads this when the frame loads.
+		var policy = 'desktop' === name ? null : "fullscreen 'none'";
+		if ( modalFrame && modalFrame.getAttribute( 'allow' ) !== policy ) {
+			if ( policy ) {
+				modalFrame.setAttribute( 'allow', policy );
+			} else {
+				modalFrame.removeAttribute( 'allow' );
+			}
+			if ( modalOpen && lastHtml ) {
+				modalFrame.srcdoc = forWindow( lastHtml );
+			}
+		}
 		Array.prototype.forEach.call( deviceButtons, function ( button ) {
 			var on = button.getAttribute( 'data-device' ) === name;
 			button.classList.toggle( 'is-active', on );
@@ -260,6 +339,10 @@
 				modalObserver = new win.ResizeObserver( fitModalContent );
 				modalObserver.observe( modalFrame.contentDocument.body );
 			}
+			watchPopup( win, modalFrame.contentDocument, fitModalContent );
+			pauseOtherOnPlay( modalFrame.contentDocument, function () {
+				return frame;
+			} );
 		} );
 	}
 

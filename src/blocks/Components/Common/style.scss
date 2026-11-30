@@ -57,6 +57,13 @@
     }
   }
 
+  /* Full-window fallback (a player inside a frame, or iOS): fill the window like real fullscreen does. */
+  .plyr_wrapper.plyr--fullscreen-fallback {
+    .plyr {
+      height: 100%;
+    }
+  }
+
 
 
   a.plyr__control[data-plyr="download"] {
