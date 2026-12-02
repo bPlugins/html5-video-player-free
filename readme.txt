@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, freemius, shamim10, farazi1
 Tags: html5 video player, mp4 player, plyr, video, video player
 Tested up to: 7.1
-Stable tag: 2.14.3
+Stable tag: 2.15.0
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -46,6 +46,12 @@ Add players to posts, pages, or widgets using shortcodes or the Gutenberg block 
 - **Subtitles & Captions:** Add a `.vtt` caption track to any player, with your own language label.
 - **Player Alignment:** Align the player left, centre or right from the block editor, the classic metabox, the Quick Player settings, the shortcode or Elementor.
 - **Audio Player Block:** A skinnable audio player with four skins — Modern Bar, Waveform, Podcast Card and Compact Pill — plus speed, skip, volume and download controls.
+- **Default Volume:** Start every player at the volume you choose.
+- **Video Fit:** Fill the player and crop the video instead of showing black bars.
+- **Convert YouTube & Vimeo Embeds:** Turn the embeds already on your site into this player with one switch.
+- **Video Library:** Group videos in Video Categories and show them with a shortcode, a block or an Elementor widget.
+- **Live Preview & Device Preview:** See your changes as you edit, on desktop, tablet and mobile.
+- **Settings Search:** Find any player setting by name.
 
 ### Pro Version
 
@@ -256,8 +262,24 @@ When you save a video player whose source is a Vimeo URL, the plugin sends the v
 == Changelog ==
 
 
+= 2.15.0 - 02 Dec, 2026 =
+* **New:** Live Preview in the player editor, with a Device Preview window for desktop, tablet and mobile
+* **New:** Video Library: Video Categories, the [html5_video_library] shortcode, a block and an Elementor widget
+* **New:** Default Volume: start every player at the volume you choose
+* **New:** Video Fit (Fill): crop the video to the player instead of showing black bars
+* **New:** Convert YouTube and Vimeo embeds to the player with one switch in Quick Player
+* **New:** Search box in the player settings, Quick Player and Settings
+* **New:** Feature Request link in the dashboard
+* **Improved:** "What the Pro version adds" box on every settings tab
+* **Improved:** Quick Player in tabs, one hint style under every field, Settings menu opens one group at a time
+* **Improved:** A notice when the Video Source does not match the link, in the editor and on the player
+* **Fixed:** Clear message when a video is missing, blocked or not supported; editors see "No video to play yet" when there is no Source URL
+* **Fixed:** Players, audio players and playlists added after the page loaded now work
+* **Fixed:** "This block has encountered an error" when a new block is inserted
+* **Fixed:** Progress and volume bars turned black on hover or drag with some themes
+* **Fixed:** Players inside popups and modal boxes load again and pause when the popup closes
+
 = 2.14.3 - 17 November, 2026 =
-* **Enhancement:** Added Black Friday promotional banner and campaign notices.
 * **Fixed:** Guided setup wizard redirects according to the chosen editor (Shortcode opens classic screen, Gutenberg opens block editor, Elementor opens pages).
 
 = 2.14.2 - 31 October, 2026 =

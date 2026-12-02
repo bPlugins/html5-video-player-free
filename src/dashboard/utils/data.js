@@ -1,3 +1,4 @@
+import { __, sprintf } from '@wordpress/i18n';
 // import { gridIcon, masonryIcon, sliderIcon, tickerIcon } from '../../utils/icons';
 
 import { slug, gutenbergTabIcon, shortcodeTabIcon, elementorTabIcon } from './shared'
@@ -28,6 +29,7 @@ export const dashboardInfo = (info) => {
             org: `https://wordpress.org/plugins/${slug}/`,
             docs: `https://bplugins.com/docs/${slug}/`,
             pricing: `https://bplugins.com/products/${slug}/pricing`,
+			featureRequest: `https://bplugins.com/products/${slug}/roadmap-and-ideas/`
         },
         freemius: {
             product_id: 14259,
@@ -140,10 +142,30 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
     },
     changelogs: [
         {
+            version: '2.15.0 - 02 Dec, 2026',
+            type: 'update',
+            list: [
+                '<strong>New:</strong> Live Preview in the player editor, with a Device Preview window for desktop, tablet and mobile',
+                '<strong>New:</strong> Video Library: Video Categories, the [html5_video_library] shortcode, a block and an Elementor widget',
+                '<strong>New:</strong> Default Volume: start every player at the volume you choose',
+                '<strong>New:</strong> Video Fit (Fill): crop the video to the player instead of showing black bars',
+                '<strong>New:</strong> Convert YouTube and Vimeo embeds to the player with one switch in Quick Player',
+                '<strong>New:</strong> Search box in the player settings, Quick Player and Settings',
+                '<strong>New:</strong> Feature Request link in the dashboard',
+                '<strong>Improvement:</strong> "What the Pro version adds" box on every settings tab',
+                '<strong>Improvement:</strong> Quick Player in tabs, one hint style under every field, Settings menu opens one group at a time',
+                '<strong>Improvement:</strong> A notice when the Video Source does not match the link, in the editor and on the player',
+                '<strong>Fixed:</strong> Clear message when a video is missing, blocked or not supported; editors see "No video to play yet" when there is no Source URL',
+                '<strong>Fixed:</strong> Players, audio players and playlists added after the page loaded now work',
+                '<strong>Fixed:</strong> "This block has encountered an error" when a new block is inserted',
+                '<strong>Fixed:</strong> Progress and volume bars turned black on hover or drag with some themes',
+                '<strong>Fixed:</strong> Players inside popups and modal boxes load again and pause when the popup closes'
+            ]
+        },
+        {
             version: '2.14.3 - 17 Nov, 2026',
             type: 'enhancement',
             list: [
-                '<strong>Enhancement:</strong> Added Black Friday promotional banner and campaign notices.',
                 '<strong>Fixed:</strong> Guided setup wizard redirects according to the chosen editor (Shortcode opens classic screen, Gutenberg opens block editor, Elementor opens pages).'
             ]
         },
@@ -281,3 +303,55 @@ export const pricingInfo = {
         selected: 3, // choose from licenses item
     }
 }
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (H5VP\Admin\Deal).
+export const dealPageInfo = (info) => {
+    const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+    const { media, freemius } = dashboardInfo({ version });
+    const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+    const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+    return {
+        name: 'HTML5 Video Player',
+        version,
+        media,
+        freemius,
+        deal: {
+            endTime,
+            discount,
+            upTo,
+            coupon,
+            label: __('Black Friday · Cyber Monday', 'html5-video-player'),
+            licenses: [1, 3, null],
+            featured: 3,
+            hero: {
+                description: __('You are on the free version. Upgrade at our lowest price of the year and unlock the quality switcher, sticky player, video ads, password protection and more.', 'html5-video-player')
+            },
+            spotlight: {
+                licenses: 1,
+                cycle: 'lifetime',
+                items: [
+                    { title: __('Video Quality Switcher', 'html5-video-player'), description: __('Let viewers switch between 360p, 720p and 1080p, like YouTube', 'html5-video-player') },
+                    { title: __('Sticky on Scroll', 'html5-video-player'), description: __('Keep the player on screen while visitors scroll the page', 'html5-video-player') },
+                    { title: __('Google VAST Ads', 'html5-video-player'), description: __('Earn from your videos with a VAST ad tag', 'html5-video-player') },
+                    { title: __('Password Protected Videos', 'html5-video-player'), description: __('Show a video only to people who have the password', 'html5-video-player') },
+                    { title: __('Popup Player', 'html5-video-player'), description: __('Open the video in a popup from a button or a poster', 'html5-video-player') },
+                    { title: __('Chapters', 'html5-video-player'), description: __('Add chapter markers so viewers can jump through a long video', 'html5-video-player') }
+                ]
+            },
+            secondaryBtn:{
+                label: __('View Demos', 'html5-video-player'),
+                link: `https://bplugins.com/products/${slug}/#demos`,
+            },
+            pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+            supportUrl: 'https://bplugins.com/support/',
+            dashboardUrl,
+            terms: sprintf(
+                /* translators: %s: Last day of the sale. */
+                __('Sale ends %s. Prices are in USD.', 'html5-video-player'),
+                endDate
+            )
+        }
+    };
+};

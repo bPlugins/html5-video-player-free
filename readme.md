@@ -6,7 +6,7 @@
 [![Tested up to](https://img.shields.io/badge/Tested%20up%20to-7.1-blue.svg?style=flat-square&logo=wordpress)](./readme.txt)
 [![PHP](https://img.shields.io/badge/PHP-7.4+-777bb4.svg?style=flat-square&logo=php)](./readme.txt)
 [![License](https://img.shields.io/badge/License-GPLv2-green.svg?style=flat-square)](./readme.txt)
-[![Version](https://img.shields.io/badge/Version-2.14.3-blue.svg?style=flat-square)](./readme.txt)
+[![Version](https://img.shields.io/badge/Version-2.15.0-blue.svg?style=flat-square)](./readme.txt)
 
 **HTML5 Video Player** embeds MP4, WebM, OGG, HLS, YouTube and Vimeo videos in one consistent, customizable player built on [Plyr](https://plyr.io/). Add players with Gutenberg blocks, shortcodes, the classic editor or Elementor — no code required. Trusted by 30,000+ websites.
 
@@ -38,6 +38,10 @@
 - **Styling** — skins, brand color, width, border radius and left / center / right alignment.
 - **Shortcodes & Elementor** — `[video_player]`, `[html5_video id]`, and an Elementor widget.
 - **SEO** — schema markup for every video.
+- **Default Volume and Video Fit** — start players at your volume; Fill crops the video instead of showing black bars.
+- **Convert YouTube & Vimeo embeds** — one Quick Player switch turns existing embeds into the player.
+- **Video Library** — Video Categories, `[html5_video_library]`, a block and an Elementor widget.
+- **Live Preview and Device Preview** — see changes while editing, on desktop, tablet and mobile; settings search finds any setting by name.
 - **Fast by default** — see [Performance](#-performance).
 
 ### 👑 Pro

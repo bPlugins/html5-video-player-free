@@ -7,12 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) { exit; }
 if ( ! class_exists( __NAMESPACE__ . '\H5VP_PromoBanner' ) ) {
 
     class H5VP_PromoBanner {
-        const DISMISSED_KEY   = 'h5vp_promo_banner_dismissed_permanent';
-        const EXPIRATION_DATE = '2026-12-05 23:59:59';
-
-        /** Target landing URLs */
-        const DASHBOARD_URL    = 'https://bplugins.com/products/html5-video-player/pricing/?utm_source=admin&utm_medium=dashboard&utm_campaign=bfcm2026';
-        const PLUGINS_PAGE_URL = 'https://bplugins.com/products/html5-video-player/pricing/?utm_source=admin&utm_medium=plugins&utm_campaign=bfcm2026';
+        const DISMISSED_KEY = 'h5vp_promo_banner_dismissed_permanent';
 
         public function __construct() {
             add_action( 'admin_notices',                     [ $this, 'render' ] );
@@ -84,32 +79,10 @@ if ( ! class_exists( __NAMESPACE__ . '\H5VP_PromoBanner' ) ) {
         }
 
         /**
-         * Check if current date is past December 5, 2026
-         */
-        private function is_expired(): bool {
-            $expiry_timestamp = strtotime( self::EXPIRATION_DATE );
-            $current_time     = time();
-            return ( $current_time > $expiry_timestamp );
-        }
-
-        /**
          * Check if current user has permanently dismissed the banner
          */
         private function is_dismissed(): bool {
             return (bool) get_user_meta( get_current_user_id(), self::DISMISSED_KEY, true );
-        }
-
-        /**
-         * Check if Pro / Premium version is active
-         */
-        private function is_pro_active(): bool {
-            if ( defined( 'H5VP_PRO_VER' ) || defined( 'H5VP_PRO_PLUGIN_DIR' ) ) {
-                return true;
-            }
-            if ( function_exists( 'h5vp_fs' ) && h5vp_fs()->can_use_premium_code() ) {
-                return true;
-            }
-            return false;
         }
 
         /**
@@ -121,18 +94,19 @@ if ( ! class_exists( __NAMESPACE__ . '\H5VP_PromoBanner' ) ) {
                 return true;
             }
 
-            // 2. Automatically remove after Dec 5, 2026
-            if ( $this->is_expired() ) {
+            // 2. The sale page itself needs no banner above it
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            if ( isset( $_GET['page'] ) && Deal::SLUG === sanitize_key( wp_unslash( $_GET['page'] ) ) ) {
                 return true;
             }
 
-            // 3. Never display again once dismissed by the user
+            // 3. Hide when the sale has ended or the site is on Pro
+            if ( ! Deal::isActive() ) {
+                return true;
+            }
+
+            // 4. Never display again once dismissed by the user
             if ( $this->is_dismissed() ) {
-                return true;
-            }
-
-            // 4. Hide for Pro / Premium users
-            if ( $this->is_pro_active() ) {
                 return true;
             }
 
@@ -147,17 +121,18 @@ if ( ! class_exists( __NAMESPACE__ . '\H5VP_PromoBanner' ) ) {
          * Add promotional upgrade link under plugin name in plugins.php
          */
         public function add_plugin_action_link( array $links ): array {
-            if ( $this->is_expired() || $this->is_pro_active() ) {
+            if ( ! Deal::isActive() ) {
                 return $links;
             }
 
-            $campaign_url = esc_url( self::PLUGINS_PAGE_URL );
-            $link_text    = esc_html__( 'Black Friday Sale – 45% OFF', 'html5-video-player' );
-
             $links['h5vp_bfcm'] = sprintf(
-                '<a href="%s" target="_blank" rel="noopener noreferrer" style="color: #d63638; font-weight: 700;">%s</a>',
-                $campaign_url,
-                $link_text
+                '<a href="%s" style="color: #d63638; font-weight: 700;">%s</a>',
+                esc_url( Deal::url() ),
+                sprintf(
+                    /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                    esc_html__( 'Get Pro Now and Save %s in this BFCM!', 'html5-video-player' ),
+                    esc_html( Deal::offText() )
+                )
             );
 
             return $links;
@@ -248,11 +223,11 @@ if ( ! class_exists( __NAMESPACE__ . '\H5VP_PromoBanner' ) ) {
                 flex: 1;
                 padding: 16px 24px;
                 display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: center;
-                gap: 10px;
-                padding-right: 38px;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                gap: 24px;
+                padding-right: 48px;
             }
 
             /* Left Text Stack */
@@ -327,7 +302,8 @@ if ( ! class_exists( __NAMESPACE__ . '\H5VP_PromoBanner' ) ) {
                 align-items: center !important;
                 gap: 6px !important;
                 line-height: 1.2 !important;
-                margin-top: 2px !important;
+                margin: 0 !important;
+                flex-shrink: 0 !important;
             }
             #h5vp-promo-banner .h5vp-btn-cta:hover {
                 background: var(--bpl-primary-hover) !important;
@@ -434,7 +410,6 @@ if ( ! class_exists( __NAMESPACE__ . '\H5VP_PromoBanner' ) ) {
         public function render(): void {
             if ( $this->should_skip() ) { return; }
 
-            $coupon_url = esc_url( self::DASHBOARD_URL );
             $icon_url   = esc_url( H5VP_PLUGIN_DIR . 'admin/img/promo-icon.png' );
             ?>
             <div id="h5vp-promo-banner" class="notice">
@@ -449,7 +424,17 @@ if ( ! class_exists( __NAMESPACE__ . '\H5VP_PromoBanner' ) ) {
                 <div class="h5vp-content-zone">
                     <div class="h5vp-text-stack">
                         <div class="h5vp-headline">
-                            <span><?php esc_html_e( "HTML5 Video Player's Biggest Black Friday Sale is Live – Up to 45% OFF!", 'html5-video-player' ); ?></span>
+                            <span>
+                                <?php
+                                echo esc_html(
+                                    sprintf(
+                                        /* translators: %s: The discount, e.g. "45%" or "up to 60%". */
+                                        __( "HTML5 Video Player's Biggest Black Friday Sale is Live – Save %s!", 'html5-video-player' ),
+                                        Deal::offText()
+                                    )
+                                );
+                                ?>
+                            </span>
                         </div>
                         <p class="h5vp-desc">
                             <?php esc_html_e( 'The biggest deal of the year is here! This is your once-a-year opportunity to upgrade to HTML5 Video Player Pro at an exclusive price.', 'html5-video-player' ); ?> <br class="h5vp-desc-break" /><?php esc_html_e( 'Unlock quality switcher, sticky player, video ads (VAST), and everything you need to take your video playback to the next level!', 'html5-video-player' ); ?>
@@ -463,7 +448,7 @@ if ( ! class_exists( __NAMESPACE__ . '\H5VP_PromoBanner' ) ) {
                     </div>
 
                     <!-- CTA Button -->
-                    <a href="<?php echo esc_url( $coupon_url ); ?>" target="_blank" rel="noopener noreferrer" class="h5vp-btn-cta">
+                    <a href="<?php echo esc_url( Deal::url() ); ?>" class="h5vp-btn-cta">
                         <?php esc_html_e( 'Unlock PRO Features →', 'html5-video-player' ); ?>
                     </a>
                 </div>
