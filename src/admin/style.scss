@@ -1548,27 +1548,6 @@ svg.h5vp_shortcode_copy_btn.h5vp-copied {
   &[hidden] {
     display: none;
   }
-  .h5vp-search-count {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin: 10px 2px 0;
-    color: #50575e;
-    font-size: 12.5px;
-    line-height: 20px;
-    b {
-      min-width: 20px;
-      padding: 0 6px;
-      background: #2f64f5;
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-align: center;
-    }
-    &:empty {
-      display: none;
-    }
-  }
   input {
     width: 100%;
     height: 42px;

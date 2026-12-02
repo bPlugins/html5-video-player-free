@@ -37,7 +37,7 @@ class MetaboxSearch
 			if ($post_type !== $screen->post_type) {
 				continue;
 			}
-			echo '<div class="csf-search h5vp-metabox-search" data-box="' . esc_attr($box) . '" hidden><input type="text" placeholder="' . esc_attr__('Search…', 'html5-video-player') . '" autocomplete="off" aria-label="' . esc_attr__('Search settings', 'html5-video-player') . '" /><div class="h5vp-search-count" role="status"></div></div>';
+			echo '<div class="csf-search h5vp-metabox-search" data-box="' . esc_attr($box) . '" hidden><input type="text" placeholder="' . esc_attr__('Search…', 'html5-video-player') . '" autocomplete="off" aria-label="' . esc_attr__('Search settings', 'html5-video-player') . '" /></div>';
 		}
 	}
 }

@@ -39,7 +39,6 @@ import isVimeoLink from "./utils/isVimeoLink";
         // (the sections of the other tabs are hidden by the page, so "visible on screen" is not the test).
         const isShown = (field: HTMLElement) =>
           !field.classList.contains("csf-section-description") && !field.classList.contains("csf-metabox-hide") && !field.classList.contains("csf-depend-on");
-        const count = input.closest(".csf-search")?.querySelector<HTMLElement>(".h5vp-search-count") || null;
         const update = () => {
           const word = input.value.trim();
           const searching = word.length >= 4;
@@ -51,7 +50,6 @@ import isVimeoLink from "./utils/isVimeoLink";
             total += hits;
             section.classList.toggle("h5vp-has-hit", searching && hits > 0);
           });
-          if (count) count.innerHTML = searching ? (total ? "<b>" + total + "</b>" + (total === 1 ? " setting found" : " settings found") : "No setting found") : "";
           if (!word) {
             note.hidden = true;
             return;

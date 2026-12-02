@@ -60,6 +60,7 @@ if (!class_exists('H5VPAdmin')) {
 				wp_localize_script('h5vp-admin-script', 'h5vpDashboard', [
 					'dir' => H5VP_PLUGIN_DIR,
 				]);
+				wp_set_script_translations('h5vp-admin-script', 'html5-video-player', H5VP_PLUGIN_PATH . 'languages');
 			}
 		}
 

@@ -323,3 +323,9 @@ body.h5vp-lpm-open {
 	color: #646970;
 	font-size: 12px;
 }
+
+/* Icons are inline SVG, so a theme or another plugin cannot change how they sit in the buttons. */
+.h5vp-lp__icon {
+	display: block;
+	flex: none;
+}

@@ -65,7 +65,7 @@ class LivePreview
 		<div class="h5vp-lp">
 			<div class="h5vp-lp__bar">
 				<span class="h5vp-lp__status" aria-live="polite"></span>
-				<button type="button" class="button h5vp-lp__open" title="<?php esc_attr_e('See the player at the width of a desktop, tablet or phone', 'html5-video-player'); ?>"><span class="dashicons dashicons-smartphone" aria-hidden="true"></span><?php esc_html_e('Device Preview', 'html5-video-player'); ?></button>
+				<button type="button" class="button h5vp-lp__open" title="<?php esc_attr_e('See the player at the width of a desktop, tablet or phone', 'html5-video-player'); ?>"><svg class="h5vp-lp__icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg><?php esc_html_e('Device Preview', 'html5-video-player'); ?></button>
 				<button type="button" class="button h5vp-lp__refresh"><svg class="h5vp-lp__refresh-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><?php esc_html_e('Refresh', 'html5-video-player'); ?></button>
 			</div>
 			<div class="h5vp-lp__stage">
@@ -91,13 +91,13 @@ class LivePreview
 				<div class="h5vp-lpm__head">
 					<strong class="h5vp-lpm__title"><?php esc_html_e('Device Preview', 'html5-video-player'); ?></strong>
 					<div class="h5vp-lpm__devices" role="group" aria-label="<?php esc_attr_e('Device', 'html5-video-player'); ?>">
-						<button type="button" class="h5vp-lpm__device is-active" data-device="desktop" aria-pressed="true"><span class="dashicons dashicons-desktop" aria-hidden="true"></span><?php esc_html_e('Desktop', 'html5-video-player'); ?></button>
-						<button type="button" class="h5vp-lpm__device" data-device="tablet" aria-pressed="false"><span class="dashicons dashicons-tablet" aria-hidden="true"></span><?php esc_html_e('Tablet', 'html5-video-player'); ?></button>
-						<button type="button" class="h5vp-lpm__device" data-device="mobile" aria-pressed="false"><span class="dashicons dashicons-smartphone" aria-hidden="true"></span><?php esc_html_e('Mobile', 'html5-video-player'); ?></button>
+						<button type="button" class="h5vp-lpm__device is-active" data-device="desktop" aria-pressed="true"><svg class="h5vp-lp__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><?php esc_html_e('Desktop', 'html5-video-player'); ?></button>
+						<button type="button" class="h5vp-lpm__device" data-device="tablet" aria-pressed="false"><svg class="h5vp-lp__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg><?php esc_html_e('Tablet', 'html5-video-player'); ?></button>
+						<button type="button" class="h5vp-lpm__device" data-device="mobile" aria-pressed="false"><svg class="h5vp-lp__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg><?php esc_html_e('Mobile', 'html5-video-player'); ?></button>
 					</div>
 					<span class="h5vp-lpm__size" aria-live="polite"></span>
 					<button type="button" class="button h5vp-lpm__refresh"><?php esc_html_e('Refresh', 'html5-video-player'); ?></button>
-					<button type="button" class="h5vp-lpm__close" aria-label="<?php esc_attr_e('Close', 'html5-video-player'); ?>"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></button>
+					<button type="button" class="h5vp-lpm__close" aria-label="<?php esc_attr_e('Close', 'html5-video-player'); ?>"><svg class="h5vp-lp__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
 				</div>
 				<div class="h5vp-lpm__body" data-device="desktop">
 					<div class="h5vp-lpm__screen"><span class="h5vp-lpm__chrome" aria-hidden="true"></span><iframe class="h5vp-lpm__frame" title="<?php esc_attr_e('Player preview on a device', 'html5-video-player'); ?>"></iframe></div>
