@@ -149,7 +149,7 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
             type: 'fix',
             list: [
                 '<strong>Security:</strong> Stricter permission checks for the plugin\'s settings tools, shortcodes and saved videos',
-                '<strong>Improvement:</strong> Nothing is loaded from other servers in the admin (fonts, icons, images, plans); hls.js updated to 1.7.5',
+                '<strong>Improvement:</strong> Nothing is loaded from other servers in the admin (fonts, icons, images, plans); Plyr updated to 3.8.5 and hls.js to 1.7.5',
                 '<strong>Improvement:</strong> The player post is no longer locked to one block; the admin menu keeps WordPress\'s default position',
                 '<strong>Removed:</strong> The ended Black Friday banner and page, and the unused extension manager',
                 '<strong>Fixed:</strong> Uninstall (when you choose to delete data) also removes the plugin\'s cached video data and notice settings'

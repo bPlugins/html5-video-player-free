@@ -124,7 +124,7 @@ class ProNotice
 	 */
 	public function sections($sections)
 	{
-		if (!is_array($sections) || $this->is_premium()) {
+		if (!is_array($sections)) {
 			return $sections;
 		}
 
@@ -160,14 +160,6 @@ class ProNotice
 			$sections[$i] = $section;
 		}
 		return $sections;
-	}
-
-	/**
-	 * @return bool True when the Pro code is the one running (nothing to advertise).
-	 */
-	private function is_premium()
-	{
-		return function_exists('h5vp_fs') && is_object(h5vp_fs()) && method_exists(h5vp_fs(), 'can_use_premium_code') && h5vp_fs()->can_use_premium_code();
 	}
 
 	/**

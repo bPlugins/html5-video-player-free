@@ -216,7 +216,7 @@ How to build it:
 
 == Third-Party Libraries ==
 
-* **Plyr 3.8.4** – the video player interface. Source: https://github.com/sampotts/plyr. License: MIT. `public/js/plyr-v3.8.4.polyfilled.js` is the official `dist/plyr.polyfilled.min.js` of Plyr 3.8.4 with a small bPlugins security patch, described in the comment at the top of the file: menu labels that contain `<` are written as text instead of HTML, Vimeo caption cues are parsed with an inert DOMParser, and the player keeps its own copy in `window.h5vpPlyr` so it does not replace another plugin's Plyr.
+* **Plyr 3.8.5** – the video player interface. Source: https://github.com/sampotts/plyr. License: MIT. `public/js/plyr-v3.8.5.polyfilled.js` is the official `dist/plyr.polyfilled.min.js` of Plyr 3.8.5 with a small bPlugins security patch, described in the comment at the top of the file: menu labels that contain `<` are written as text instead of HTML, Vimeo caption cues are parsed with an inert DOMParser, and the player keeps its own copy in `window.h5vpPlyr` so it does not replace another plugin's Plyr. `public/css/h5vp.css` is the plugin's own styling based on Plyr's CSS.
 * **hls.js 1.7.5** – HLS (.m3u8) streaming. Source: https://github.com/video-dev/hls.js. License: Apache-2.0. `public/js/hls.min.js` is the official `dist/hls.min.js` of the hls.js 1.7.5 npm package, unchanged except that the source map comment is removed. It is only loaded on pages that contain an HLS source.
 * **Codestar Framework 2.3.1** – the options framework of the player settings, Quick Player and Settings screens. Source: https://github.com/Codestar/codestar-framework. License: GPL-2.0-or-later. Only the fields this plugin uses are included, Font Awesome 5.15.4 (Font Awesome Free License: icons CC BY 4.0, code MIT) is bundled in `vendor/codestar-framework/assets/vendor/fontawesome`, and nothing is loaded from other servers (no Google Fonts, no CDN files).
 * **bpl-tools 2.3.0** – bPlugins' shared library for the admin dashboard and editor controls. Source: https://github.com/bPlugins/bpl-tools/tree/v2.3.0. License: GPL-2.0-or-later. Compiled into `build/`.
@@ -248,7 +248,7 @@ Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugi
 
 = 2.15.1 - 17 December, 2026 =
 * **Security:** Stricter permission checks for the plugin's settings tools, shortcodes and saved videos
-* **Improved:** Nothing is loaded from other servers in the admin (fonts, icons, images, plans); hls.js updated to 1.7.5
+* **Improved:** Nothing is loaded from other servers in the admin (fonts, icons, images, plans); Plyr updated to 3.8.5 and hls.js to 1.7.5
 * **Improved:** The player post is no longer locked to one block; the admin menu keeps WordPress's default position
 * **Removed:** The ended Black Friday banner and page, and the unused extension manager
 * **Fixed:** Uninstall (when you choose to delete data) also removes the plugin's cached video data and notice settings

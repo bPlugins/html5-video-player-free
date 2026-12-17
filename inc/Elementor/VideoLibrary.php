@@ -75,10 +75,12 @@ class VideoLibrary extends Widget_Base
 			'grid' => esc_html__('Grid', 'html5-video-player'),
 			'list' => esc_html__('List', 'html5-video-player'),
 		];
-		// "Playlist" is part of the Pro version.
-		if (function_exists('h5vp_can_use_premium_code') && h5vp_can_use_premium_code()) {
-			$layouts['playlist'] = esc_html__('Playlist (one player, the list beside it)', 'html5-video-player');
-		}
+		/**
+		 * Lets another plugin add a layout (it renders it through the h5vp_library_layout filter).
+		 *
+		 * @param array<string,string> $layouts Layout key => label.
+		 */
+		$layouts = (array) apply_filters('h5vp_library_layouts', $layouts);
 		$this->add_control(
 			'layout',
 			[

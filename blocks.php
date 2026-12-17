@@ -32,7 +32,7 @@ if (!class_exists(__NAMESPACE__ . '\H5VP_Block')) {
             // Front-end scripts never block rendering: `defer` keeps them in <head> but runs them after parsing.
             $defer = ['strategy' => 'defer', 'in_footer' => false];
 
-            wp_register_script('h5vp-plyr', plugin_dir_url(__FILE__) . 'public/js/plyr-v3.8.4.polyfilled.js', [], H5VP_VER, $defer);
+            wp_register_script('h5vp-plyr', plugin_dir_url(__FILE__) . 'public/js/plyr-v3.8.5.polyfilled.js', [], H5VP_VER, $defer);
             wp_register_script('bplugins-hls', plugin_dir_url(__FILE__) . 'public/js/hls.min.js', [], '1.7.5', $defer);
             // No wp-util: the front-end bundle never calls wp.ajax, and wp-util pulled jQuery, jQuery Migrate and Underscore onto every page with a player.
             wp_register_script('h5vp-view', plugin_dir_url(__FILE__) . 'build/blocks/view.js', ['react', 'react-dom', 'h5vp-plyr'], $this->asset_version('blocks/view'), $defer);
