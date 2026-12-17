@@ -48,8 +48,8 @@ add_action('wp_ajax_h5vp_pro_grab_slider_list_ajax', 'h5vp_pro_grab_slider_list_
 if (!function_exists('h5vp_pro_reg_script')) {
 	function h5vp_pro_reg_script()
 	{
-		wp_register_style('h5vp-tinymcecss', plugins_url('tinymce/tinymce.css', dirname(__FILE__)), false, H5VP_VER, 'all');
-		wp_register_script('h5vp-tinymcejs', plugins_url('tinymce/tinymce.js', dirname(__FILE__)), false, H5VP_VER, true);
+		wp_register_style('h5vp-tinymcecss', plugins_url('tinymce/tinymce.css', dirname(__FILE__)), array('thickbox'), H5VP_VER, 'all');
+		wp_register_script('h5vp-tinymcejs', plugins_url('tinymce/tinymce.js', dirname(__FILE__)), array('jquery', 'thickbox'), H5VP_VER, true);
 		wp_localize_script('h5vp-tinymcejs', 'h5vp_tinymce_vars', array(
 			'ajax_url' => admin_url('admin-ajax.php'),
 			'nonce' => wp_create_nonce('h5vp_ajax'),

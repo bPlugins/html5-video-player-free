@@ -53,7 +53,6 @@ const Edit = ({ clientId, isSelected }: ParentEditProps) => {
     "html5-player/video",
     "html5-player/vimeo",
     "html5-player/youtube",
-    "html5-player/popup-trigger",
     "html5-player/audio",
     "html5-player/playlist",
   ];

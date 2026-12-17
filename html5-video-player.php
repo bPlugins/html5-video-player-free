@@ -98,7 +98,8 @@ if (function_exists('h5vp_fs')) {
     // Install the custom DB table at activation, and run schema upgrades on
     // admin_init after a plugin update — instead of checking the schema
     // version on every front-end request.
-    register_activation_hook(__FILE__, ['H5VP\\Database\\Init', 'install']);
+    register_activation_hook(__FILE__, ['H5VP\\Database\\Init', 'activate']);
+    add_action('wp_initialize_site', ['H5VP\\Database\\Init', 'install_new_site'], 200);
     add_action('admin_init', ['H5VP\\Database\\Init', 'maybe_upgrade']);
 
 

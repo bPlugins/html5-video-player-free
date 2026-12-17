@@ -37,6 +37,7 @@ const entry = {
   onboarding: "./src/dashboard/onboarding.js",
   "blocks/blocks": "./src/blocks/blocks.ts",
   "blocks/view": "./src/blocks/view.tsx",
+  "blocks/video-library": "./src/blocks/video-library/index.js",
 };
 
 module.exports = {

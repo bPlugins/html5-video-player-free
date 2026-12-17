@@ -685,7 +685,9 @@ if (!function_exists('h5vp_embed_provider')) {
         if (in_array($provider, ['youtube', 'vimeo'], true)) {
             return $provider;
         }
-        if (!empty($provider) && 'library' !== $provider) {
+        // "library", "self-hosted" or any other provider plays the source as a file, like the player does
+        // (useVideoSource): only a player without a provider is detected from the URL.
+        if (!empty($provider)) {
             return '';
         }
         if (h5vp_youtube_id($source)) {
@@ -699,6 +701,25 @@ if (!function_exists('h5vp_embed_provider')) {
     }
 }
 
+if (!function_exists('h5vp_link_embed_provider')) {
+    /**
+     * 'youtube' or 'vimeo' when a link given without a provider is a YouTube/Vimeo page (or a bare id), '' when
+     * it is a video file. A direct file address (Vimeo's .mp4 links included) stays a file.
+     */
+    function h5vp_link_embed_provider($source)
+    {
+        $source = is_string($source) ? trim($source) : '';
+        if ('' === $source) {
+            return '';
+        }
+        $path = (string) wp_parse_url($source, PHP_URL_PATH);
+        if (preg_match('/\.(mp4|m4v|webm|ogv|ogg|mov|m3u8|mpd)$/i', $path)) {
+            return '';
+        }
+        return h5vp_embed_provider($source, '');
+    }
+}
+
 if (!function_exists('h5vp_youtube_id')) {
     /** Extract the 11-character video id from a YouTube URL or bare id. */
     function h5vp_youtube_id($source)
@@ -706,8 +727,10 @@ if (!function_exists('h5vp_youtube_id')) {
         if (!is_string($source) || '' === $source) {
             return '';
         }
-        if (preg_match('/^[a-zA-Z0-9_-]{11}$/', $source)) {
-            return $source;
+        // A bare id, also after esc_url_raw() has turned it into "http://<id>" (the player strips that too).
+        $bare = preg_replace('#^https?://#i', '', $source);
+        if (preg_match('/^[a-zA-Z0-9_-]{11}$/', $bare)) {
+            return $bare;
         }
         if (preg_match('#^(?:https?:)?//(?:www\.|m\.|music\.)?(?:youtube(?:-nocookie)?\.com/(?:watch\?(?:[^\#\s]*&)?v=|embed/|v/|shorts/|live/)|youtu\.be/)([a-zA-Z0-9_-]{11})#i', $source, $match)) {
             return $match[1];
@@ -721,6 +744,10 @@ if (!function_exists('h5vp_vimeo_id')) {
     /** Extract the numeric video id from a Vimeo URL. */
     function h5vp_vimeo_id($source)
     {
+        // A bare numeric id, also after esc_url_raw() has turned it into "http://<id>" (like getVimeoId()).
+        if (is_string($source) && preg_match('#^(?:https?://)?(\d+)$#i', trim($source), $match)) {
+            return $match[1];
+        }
         if (is_string($source) && preg_match('#^(?:https?:)?//(?:www\.)?(?:player\.)?vimeo\.com/(?:.*/)?(\d+)#i', $source, $match)) {
             return $match[1];
         }

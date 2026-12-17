@@ -50,7 +50,6 @@ class ProNotice
 					__('Custom Download URL', 'html5-video-player') => __('Give the Download button its own link.', 'html5-video-player'),
 				],
 				'General' => [
-					__('Pro controls', 'html5-video-player') => __('More control buttons: Restart, Rewind, Fast Forward, Download, Airplay and more.', 'html5-video-player'),
 					__('Seek Time & Start Time', 'html5-video-player') => __('Set how far fast forward and rewind skip, and the second where the video starts.', 'html5-video-player'),
 					__('Disable Pause', 'html5-video-player') => __('Stop viewers from pausing the video.', 'html5-video-player'),
 					__('Save State', 'html5-video-player') => __('Resume playback where the viewer stopped.', 'html5-video-player'),

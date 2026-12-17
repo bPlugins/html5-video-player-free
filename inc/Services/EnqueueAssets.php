@@ -53,13 +53,6 @@ class EnqueueAssets
 
         wp_enqueue_script('h5vp-admin', H5VP_PLUGIN_DIR . 'build/admin.js', array('jquery', 'react', 'react-dom', 'wp-util'), H5VP_VER, true);
         wp_enqueue_style('h5vp-admin', H5VP_PLUGIN_DIR . 'build/admin.css', array(), H5VP_VER);
-
-        wp_localize_script('h5vp-admin', 'h5vpAdmin', array(
-            'ajaxUrl' => admin_url('admin-ajax.php'),
-            'website' => site_url(),
-            'email' => get_option('admin_email'),
-            'nonce' => wp_create_nonce('h5vp_admin'),
-        ));
     }
 
     /**

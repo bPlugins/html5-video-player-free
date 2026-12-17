@@ -211,8 +211,6 @@ class LivePreview
 
 		wp_print_footer_scripts();
 
-		// A preview must not count as a view in Analytics.
-		wp_print_inline_script_tag('window.H5VP_ANALYTICS = null;');
 ?>
 </body>
 </html>

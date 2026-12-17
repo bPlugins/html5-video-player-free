@@ -48,6 +48,7 @@ function h5vp_uninstall_site()
         'h5vp_onboarding_completed',    // Guided-setup completion marker.
         'h5vp_onboarding_redirect',     // Guided-setup one-time redirect flag.
         'h5vp_db_version',              // Version of the last database upgrade.
+        'h5vp_video_cat_children',      // WordPress's cached hierarchy of the video categories.
     ];
     foreach ($options as $option) {
         delete_option($option);

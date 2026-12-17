@@ -113,20 +113,23 @@ if (!$h5vp_first_thumb && !$h5vp_first_is_library) {
     }
 }
 $h5vp_data['placeholderThumb'] = $h5vp_first_thumb;
+
+// The playlist's colour, through WordPress's style queue instead of a <style> tag in the block markup.
+// It targets .plyr itself, so it wins over the colour each player sets on its own wrapper (Style.tsx).
+$h5vp_color_handle = 'h5vp-playlist-' . $h5vp_unique_id;
+wp_register_style($h5vp_color_handle, false, array(), H5VP_VER);
+wp_enqueue_style($h5vp_color_handle);
+wp_add_inline_style(
+    $h5vp_color_handle,
+    sprintf(
+        '.h5vp_playlist.%1$s,.h5vp_playlist.%1$s .plyr{--h5vp-accent:%2$s;--plyr-color-main:%2$s}',
+        $h5vp_unique_id,
+        $h5vp_brand_color
+    )
+);
 ?>
 
 <div <?php echo wp_kses_data(get_block_wrapper_attributes()); ?>>
-    <style>
-        .h5vp_playlist.<?php echo esc_attr($h5vp_unique_id); ?>,
-        .h5vp_playlist.<?php echo esc_attr($h5vp_unique_id); ?> .plyr {
-            --h5vp-accent:
-                <?php echo esc_attr($h5vp_brand_color); ?>
-            ;
-            --plyr-color-main:
-                <?php echo esc_attr($h5vp_brand_color); ?>
-            ;
-        }
-    </style>
     <div class="h5vp_playlist <?php echo esc_attr($h5vp_unique_id); ?>"
         data-attributes="<?php echo esc_attr(wp_json_encode($h5vp_data)); ?>"
         data-nonce="<?php echo esc_attr(wp_create_nonce('wp_ajax')); ?>"><?php

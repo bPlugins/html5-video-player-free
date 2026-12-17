@@ -228,12 +228,12 @@ How to build it:
 This plugin connects to the services below. No fonts, images or scripts are loaded from bPlugins or any CDN: the dashboard's logo, banner, plans and "Our Plugins" list are bundled with the plugin.
 
 = YouTube =
-When a player uses a YouTube video, the page first shows the video's thumbnail from YouTube's image server (`https://i.ytimg.com/vi/{video id}/hqdefault.jpg`); the visitor's browser sends its IP address and browser details to YouTube when the thumbnail loads. When the visitor presses play, the YouTube player (`https://www.youtube.com/iframe_api` and the embedded video from youtube.com or youtube-nocookie.com) is loaded, and the player asks noembed.com for the video's title (`https://noembed.com/embed?url=...`, the video address is sent). When an editor saves a player with a YouTube source, the site's server sends the video ID to YouTube's oEmbed endpoint (`https://www.youtube.com/oembed`) to get the title for the admin list; the answer is cached for 24 hours.
+When a player uses a YouTube video, the page first shows the video's thumbnail from YouTube's image server (`https://i.ytimg.com/vi/{video id}/hqdefault.jpg`); the visitor's browser sends its IP address and browser details to YouTube when the thumbnail loads. When the visitor presses play, the YouTube player (`https://www.youtube.com/iframe_api` and the embedded video from youtube.com or youtube-nocookie.com) is loaded, and the player asks noembed.com for the video's title (`https://noembed.com/embed?url=...`, the video address is sent).
 YouTube Terms of Service: https://www.youtube.com/t/terms – Google Privacy Policy: https://policies.google.com/privacy
 noembed.com: https://noembed.com/ (no separate terms or privacy policy are published; the service only receives the video address and the visitor's IP address)
 
 = Vimeo =
-When a player uses a Vimeo video, the site's server asks Vimeo for the video's thumbnail (`https://vimeo.com/api/v2/video/{id}.json`, with `https://vimeo.com/api/oembed.json` as the fallback) the first time the player is shown, and caches the answer for a week. Only the video ID is sent, from the server, not the visitor's browser. The visitor's browser then loads the thumbnail image from Vimeo's image server, and the Vimeo player (`https://player.vimeo.com`, which may also ask `https://vimeo.com/api/oembed.json` for the poster) when the visitor presses play. When an editor saves a player with a Vimeo source, the server sends the video ID to `https://vimeo.com/api/v2/video/{id}.json` to get the title for the admin list; the answer is cached for 24 hours.
+When a player uses a Vimeo video, the site's server asks Vimeo for the video's thumbnail (`https://vimeo.com/api/v2/video/{id}.json`, with `https://vimeo.com/api/oembed.json` as the fallback) the first time the player is shown, and caches the answer for a week. Only the video ID is sent, from the server, not the visitor's browser. The visitor's browser then loads the thumbnail image from Vimeo's image server, and the Vimeo player (`https://player.vimeo.com`, which may also ask `https://vimeo.com/api/oembed.json` for the poster) when the visitor presses play.
 Vimeo Terms of Service: https://vimeo.com/terms – Vimeo Privacy Policy: https://vimeo.com/privacy
 
 = Freemius =
@@ -250,7 +250,8 @@ Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugi
 * **Security:** Stricter permission checks for the plugin's settings tools, shortcodes and saved videos
 * **Improved:** Nothing is loaded from other servers in the admin (fonts, icons, images, plans); Plyr updated to 3.8.5 and hls.js to 1.7.5
 * **Improved:** The player post is no longer locked to one block; the admin menu keeps WordPress's default position
-* **Removed:** The ended Black Friday banner and page, and the unused extension manager
+* **Removed:** The ended Black Friday banner and page, the unused extension manager and the old [video] shortcode column
+* **Fixed:** YouTube/Vimeo links in the Elementor widget, players saved with a bare YouTube/Vimeo ID, and the Video Library block before WordPress 7.0
 * **Fixed:** Uninstall (when you choose to delete data) also removes the plugin's cached video data and notice settings
 
 = 2.15.0 - 02 Dec, 2026 =

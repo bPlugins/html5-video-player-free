@@ -52,7 +52,7 @@ class VideoLibrary extends Widget_Base
 			]
 		);
 
-		$categories = ['' => esc_html__('All categories', 'html5-video-player')];
+		$categories = ['' => esc_html__('— Choose a category —', 'html5-video-player')];
 		$terms = get_terms(['taxonomy' => 'h5vp_video_cat', 'hide_empty' => false]);
 		if (!is_wp_error($terms)) {
 			foreach ($terms as $term) {

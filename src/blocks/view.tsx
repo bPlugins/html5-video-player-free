@@ -20,7 +20,8 @@ const REACT_WAIT_TRIES = 25;
 const isEmbed = (attributes: any): boolean => {
   const { provider, source } = attributes || {};
   if (provider === "youtube" || provider === "vimeo") return true;
-  if (provider && provider !== "library") return false;
+  // "library"/"self-hosted" play the source as a file (useVideoSource), so only a missing provider is detected from the URL.
+  if (provider) return false;
   return !!isYoutubeURL(source) || !!isVimeoLink(source);
 };
 

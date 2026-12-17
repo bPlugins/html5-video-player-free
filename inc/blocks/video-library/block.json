@@ -11,8 +11,7 @@
 	"style": "h5vp-library",
 	"supports": {
 		"html": false,
-		"align": [ "wide", "full" ],
-		"autoRegister": true
+		"align": [ "wide", "full" ]
 	},
 	"attributes": {
 		"category": { "type": "string", "default": "" },

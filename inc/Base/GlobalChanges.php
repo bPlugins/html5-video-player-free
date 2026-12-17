@@ -12,7 +12,7 @@ class GlobalChanges
     {
         if (is_admin()) {
             add_filter('post_row_actions', [$this, 'removeRowAction'], 10, 2);
-            add_filter('gettext', [$this, 'changePublishText'], 10, 2);
+            add_filter('gettext', [$this, 'changePublishText'], 10, 3);
             add_filter('post_updated_messages', [$this, 'changeUpdateMessage']);
 
             add_filter('block_categories_all', [$this, 'wpdocs_add_new_block_category'], 10, 2);
@@ -31,12 +31,14 @@ class GlobalChanges
         return $row;
     }
 
-    public function changePublishText($translation, $text)
+    public function changePublishText($translation, $text, $domain = 'default')
     {
-        if ('videoplayer' == get_post_type()) {
-            if ($text == 'Publish') {
-                return 'Save';
-            }
+        // Cheap checks first: this filter runs for every translated string in wp-admin.
+        if ('Publish' !== $text || 'default' !== $domain) {
+            return $translation;
+        }
+        if ('videoplayer' === get_post_type()) {
+            return __('Save', 'html5-video-player');
         }
         return $translation;
     }

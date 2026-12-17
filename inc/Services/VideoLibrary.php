@@ -241,9 +241,20 @@ class VideoLibrary
 		if (!is_readable($dir . '/block.json')) {
 			return;
 		}
+		// The block's settings and preview in the editor (src/blocks/video-library).
+		$asset_file = H5VP_PLUGIN_PATH . 'build/blocks/video-library.asset.php';
+		$editor_handles = array();
+		if (is_readable($asset_file)) {
+			$asset = include $asset_file;
+			wp_register_script('h5vp-video-library-editor', H5VP_PLUGIN_DIR . 'build/blocks/video-library.js', $asset['dependencies'] ?? array(), $asset['version'] ?? H5VP_VER, true);
+			wp_set_script_translations('h5vp-video-library-editor', 'html5-video-player', H5VP_PLUGIN_PATH . 'languages');
+			$editor_handles[] = 'h5vp-video-library-editor';
+		}
+
 		register_block_type(
 			$dir,
 			array(
+				'editor_script_handles' => $editor_handles,
 				'render_callback' => function ($attributes) {
 					return $this->render(array(
 						'category' => $attributes['category'] ?? '',
