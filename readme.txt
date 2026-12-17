@@ -247,12 +247,17 @@ Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugi
 == Changelog ==
 
 = 2.15.1 - 17 December, 2026 =
-* **Security:** Stricter permission checks for the plugin's settings tools, shortcodes and saved videos
-* **Improved:** Nothing is loaded from other servers in the admin (fonts, icons, images, plans); Plyr updated to 3.8.5 and hls.js to 1.7.5
-* **Improved:** The player post is no longer locked to one block; the admin menu keeps WordPress's default position
-* **Removed:** The ended Black Friday banner and page, the unused extension manager and the old [video] shortcode column
-* **Fixed:** YouTube/Vimeo links in the Elementor widget, players saved with a bare YouTube/Vimeo ID, and the Video Library block before WordPress 7.0
-* **Fixed:** Uninstall (when you choose to delete data) also removes the plugin's cached video data and notice settings
+* **Security:** Settings export, import and reset are limited to administrators
+* **Security:** Private players show only to users who can read them; [html5_video] renders only the player block
+* **Security:** A user can no longer change another user's saved video
+* **Fixed:** YouTube/Vimeo links in the Elementor widget played as broken files
+* **Fixed:** Players saved with a bare YouTube/Vimeo ID showed no thumbnail
+* **Fixed:** The Video Library block could not be added before WordPress 7.0
+* **Fixed:** Uninstall left some data behind; a network activation now sets up every site
+* **Improved:** No fonts, icons, images or plans are loaded from other servers in the admin; no title requests to YouTube/Vimeo when a player is saved
+* **Improved:** The player post can hold other blocks; the admin menu uses WordPress's default position
+* **Updated:** Plyr 3.8.5 (with our security patch) and hls.js 1.7.5
+* **Removed:** The ended Black Friday banner and page, the extension manager, the old [video] shortcode column and unused Pro code
 
 = 2.15.0 - 02 Dec, 2026 =
 * **New:** Live Preview in the player editor, with a Device Preview window for desktop, tablet and mobile

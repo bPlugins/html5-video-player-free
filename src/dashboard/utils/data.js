@@ -147,12 +147,17 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
             version: '2.15.1 - 17 Dec, 2026',
             type: 'fix',
             list: [
-                '<strong>Security:</strong> Stricter permission checks for the plugin\'s settings tools, shortcodes and saved videos',
-                '<strong>Improvement:</strong> Nothing is loaded from other servers in the admin (fonts, icons, images, plans); Plyr updated to 3.8.5 and hls.js to 1.7.5',
-                '<strong>Improvement:</strong> The player post is no longer locked to one block; the admin menu keeps WordPress\'s default position',
-                '<strong>Removed:</strong> The ended Black Friday banner and page, the unused extension manager and the old [video] shortcode column',
-                '<strong>Fixed:</strong> YouTube/Vimeo links in the Elementor widget, players saved with a bare YouTube/Vimeo ID, and the Video Library block before WordPress 7.0',
-                '<strong>Fixed:</strong> Uninstall (when you choose to delete data) also removes the plugin\'s cached video data and notice settings'
+                '<strong>Security:</strong> Settings export, import and reset are limited to administrators',
+                '<strong>Security:</strong> Private players show only to users who can read them; [html5_video] renders only the player block',
+                '<strong>Security:</strong> A user can no longer change another user\'s saved video',
+                '<strong>Fixed:</strong> YouTube/Vimeo links in the Elementor widget played as broken files',
+                '<strong>Fixed:</strong> Players saved with a bare YouTube/Vimeo ID showed no thumbnail',
+                '<strong>Fixed:</strong> The Video Library block could not be added before WordPress 7.0',
+                '<strong>Fixed:</strong> Uninstall left some data behind; a network activation now sets up every site',
+                '<strong>Improvement:</strong> No fonts, icons, images or plans are loaded from other servers in the admin; no title requests to YouTube/Vimeo when a player is saved',
+                '<strong>Improvement:</strong> The player post can hold other blocks; the admin menu uses WordPress\'s default position',
+                '<strong>Update:</strong> Plyr 3.8.5 (with our security patch) and hls.js 1.7.5',
+                '<strong>Removed:</strong> The ended Black Friday banner and page, the extension manager, the old [video] shortcode column and unused Pro code'
             ]
         },
         {
