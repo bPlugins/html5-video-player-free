@@ -4,7 +4,6 @@ if (!defined('ABSPATH'))
 use H5VP\Elementor\VideoPlayer;
 use H5VP\Elementor\H5VPSelectFile;
 
-if (!class_exists('H5VP_Free_Elementor_Addons', false)) {
 
 final class H5VP_Free_Elementor_Addons
 {
@@ -69,5 +68,3 @@ final class H5VP_Free_Elementor_Addons
 }
 
 H5VP_Free_Elementor_Addons::instance();
-
-}

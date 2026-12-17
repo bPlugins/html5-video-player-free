@@ -170,6 +170,9 @@ class LivePreview
 			return $value;
 		}, 10, 3);
 
+		// The preview draws unsaved settings: nothing it looks up (Vimeo thumbnail, video row id) is fetched or stored.
+		add_filter('h5vp_store_lookups', '__return_false');
+
 		// Register the theme and plugin assets the front end would load.
 		do_action('wp_enqueue_scripts'); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Core hook, fired so the preview loads the same assets as the front end.
 

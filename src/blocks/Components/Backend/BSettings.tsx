@@ -135,7 +135,7 @@ const BSettings = ({ attributes, setAttributes, clientId, name }: BSettingsProps
           )}
         </TabPanel>
         <hr />
-        <PremiumPanel description="Multiple Subtitles, Popup, Watermark, SEO, Overlay, Protection is available in premium version" title="Premium Features" pricingUrl={window.h5vpBlock.adminUrl + `edit.php?post_type=videoplayer&page=html5-video-player#/pricing`} buttonLabel="Get Pro">{' '}</PremiumPanel>
+        <PremiumPanel description={__('Multiple subtitles, popup player, watermark, SEO, overlay and password protection are available in the Pro version.', 'html5-video-player')} title={__('Pro Features', 'html5-video-player')} pricingUrl={window.h5vpBlock.adminUrl + `edit.php?post_type=videoplayer&page=html5-video-player#/pricing`} buttonLabel={__('Get Pro', 'html5-video-player')}>{' '}</PremiumPanel>
         <br />
       </InspectorControls>
       <BlockControls>

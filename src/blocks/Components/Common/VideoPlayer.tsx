@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 
 import './style.scss';
-import './skins.scss';
 import Video from './Video';
 import isYoutubeURL from '../../../../../wp-utils/v1/isYoutubeURL';
 import Youtube from './Youtube';

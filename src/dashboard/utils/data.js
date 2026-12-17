@@ -47,7 +47,7 @@ export const dashboardInfo = (info) => {
 
 
 export const welcomeInfo = (adminUrl, editor = '') => ({
-    keywords: ['MP4', 'YouTube', 'Vimeo', 'HLS', 'VAST Ads', 'Chapters'],
+    keywords: ['MP4', 'YouTube', 'Vimeo', 'HLS', 'Playlist', 'Subtitles'],
     keywordsLabel: 'Formats & Features',
     gettingStarted: {
         // Opens on the workflow chosen during guided setup; falls back to the
@@ -103,7 +103,7 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
                     {
                         num: 3,
                         title: 'Configure Settings',
-                        body: 'Select the block and adjust settings like Autoplay, Mute, Loop, Watermark, and Subtitles in the inspector sidebar.'
+                        body: 'Select the block and adjust settings like Autoplay, Mute, Loop, Controls and Subtitles in the inspector sidebar.'
                     },
                     {
                         num: 4,
@@ -150,13 +150,15 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
                 '<strong>Security:</strong> Settings export, import and reset are limited to administrators',
                 '<strong>Security:</strong> Private players show only to users who can read them; [html5_video] renders only the player block',
                 '<strong>Security:</strong> A user can no longer change another user\'s saved video',
+                '<strong>Security:</strong> AJAX requests read only the fields they need; previews of unsaved settings store nothing',
                 '<strong>Fixed:</strong> YouTube/Vimeo links in the Elementor widget played as broken files',
                 '<strong>Fixed:</strong> Players saved with a bare YouTube/Vimeo ID showed no thumbnail',
                 '<strong>Fixed:</strong> The Video Library block could not be added before WordPress 7.0',
                 '<strong>Fixed:</strong> Uninstall left some data behind; a network activation now sets up every site',
+                '<strong>Fixed:</strong> The Feature Comparison, readme and settings boxes listed free features as Pro and Pro features as free',
                 '<strong>Improvement:</strong> No fonts, icons, images or plans are loaded from other servers in the admin; no title requests to YouTube/Vimeo when a player is saved',
                 '<strong>Improvement:</strong> The player post can hold other blocks; the admin menu uses WordPress\'s default position',
-                '<strong>Update:</strong> Plyr 3.8.5 (with our security patch) and hls.js 1.7.5',
+                '<strong>Update:</strong> Plyr 3.8.5 (with our security patch), hls.js 1.7.5, React Router 7, Immer 11 and lucide-react 1',
                 '<strong>Removed:</strong> The ended Black Friday banner and page, the extension manager, the old [video] shortcode column and unused Pro code'
             ]
         },
@@ -236,12 +238,12 @@ export const demoInfo = {
             icon: <svg width="20" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path d='M0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM188.3 147.1c-7.6 4.2-12.3 12.3-12.3 20.9V344c0 8.7 4.7 16.7 12.3 20.9s16.8 4.1 24.3-.5l144-88c7.1-4.4 11.5-12.1 11.5-20.5s-4.4-16.1-11.5-20.5l-144-88c-7.4-4.5-16.7-4.7-24.3-.5z' /></svg>
         },
         {
-            title: "Password Protected Video",
+            title: "Password Protected Video (Pro)",
             url: "https://wpvideoplayer.com/demo/demo-5-password-protected-video-password-demo/",
             icon: <svg width="20" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path d='M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0z' /></svg>
         },
         {
-            title: "Google Ads Support (VAST)",
+            title: "Google Ads Support (VAST) (Pro)",
             url: "https://wpvideoplayer.com/demo/demo-6-google-ads-support-vast-support/",
             icon: <svg width="20" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 512'><path d='M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z' /></svg>
         },
@@ -256,12 +258,12 @@ export const demoInfo = {
             icon: <svg width="20" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'><path d='M447.8 153.6c-2 43.6-32.4 103.3-91.4 179.1-60.9 79.2-112.4 118.8-154.6 118.8-26.1 0-48.2-24.1-66.3-72.3C100.3 250 85.3 174.3 56.2 174.3c-3.4 0-15.1 7.1-35.2 21.1L0 168.2c51.6-45.3 100.9-95.7 131.8-98.5 34.9-3.4 56.3 20.5 64.4 71.5 28.7 181.5 41.4 208.9 93.6 126.7 18.7-29.6 28.8-52.1 30.2-67.6 4.8-45.9-35.8-42.8-63.3-31 22-72.1 64.1-107.1 126.2-105.1 45.8 1.2 67.5 31.1 64.9 89.4z' /></svg>
         },
         {
-            title: "Sticky Video Player",
+            title: "Sticky Video Player (Pro)",
             url: "https://wpvideoplayer.com/demo/demo-9-sticky-video-player-scroll-to-see/",
             icon: <svg width="20" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' id='pip'><path d='M0 3.5A1.5 1.5 0 0 1 1.5 2h13A1.5 1.5 0 0 1 16 3.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 12.5zM1.5 3a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5z' /><path d='M8 8.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5h-5a.5.5 0 0 1-.5-.5z' /></svg>
         },
         {
-            title: "Streaming DASH.js",
+            title: "Streaming DASH.js (Pro)",
             url: "https://wpvideoplayer.com/demo/demo-10-streaming-dash-js/",
             icon: <svg width="20" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path d='M192 32c0-17.7 14.3-32 32-32C383.1 0 512 128.9 512 288c0 17.7-14.3 32-32 32s-32-14.3-32-32C448 164.3 347.7 64 224 64c-17.7 0-32-14.3-32-32zM60.6 220.6L164.7 324.7l28.4-28.4c-.7-2.6-1.1-5.4-1.1-8.3c0-17.7 14.3-32 32-32s32 14.3 32 32s-14.3 32-32 32c-2.9 0-5.6-.4-8.3-1.1l-28.4 28.4L291.4 451.4c14.5 14.5 11.8 38.8-7.3 46.3C260.5 506.9 234.9 512 208 512C93.1 512 0 418.9 0 304c0-26.9 5.1-52.5 14.4-76.1c7.5-19 31.8-21.8 46.3-7.3zM224 96c106 0 192 86 192 192c0 17.7-14.3 32-32 32s-32-14.3-32-32c0-70.7-57.3-128-128-128c-17.7 0-32-14.3-32-32s14.3-32 32-32z' /></svg>
         },
@@ -281,12 +283,12 @@ export const demoInfo = {
             icon: <svg width="20" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 576 512'><path d='M512 80c8.8 0 16 7.2 16 16V416c0 8.8-7.2 16-16 16H64c-8.8 0-16-7.2-16-16V96c0-8.8 7.2-16 16-16H512zM64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H512c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64zM200 208c14.2 0 27 6.1 35.8 16c8.8 9.9 24 10.7 33.9 1.9s10.7-24 1.9-33.9c-17.5-19.6-43.1-32-71.5-32c-53 0-96 43-96 96s43 96 96 96c28.4 0 54-12.4 71.5-32c8.8-9.9 8-25-1.9-33.9s-25-8-33.9 1.9c-8.8 9.9-21.6 16-35.8 16c-26.5 0-48-21.5-48-48s21.5-48 48-48zm144 48c0-26.5 21.5-48 48-48c14.2 0 27 6.1 35.8 16c8.8 9.9 24 10.7 33.9 1.9s10.7-24 1.9-33.9c-17.5-19.6-43.1-32-71.5-32c-53 0-96 43-96 96s43 96 96 96c28.4 0 54-12.4 71.5-32c8.8-9.9 8-25-1.9-33.9s-25-8-33.9 1.9c-8.8 9.9-21.6 16-35.8 16c-26.5 0-48-21.5-48-48z' /></svg>
         },
         {
-            title: "Multiple Chapter",
+            title: "Multiple Chapter (Pro)",
             url: "https://wpvideoplayer.com/demo/demo-15-chapter/",
             icon: <svg width="20" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><path d='M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120V256c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2V120c0-13.3-10.7-24-24-24s-24 10.7-24 24z' /></svg>
         },
         {
-            title: "Autoplay \u0026 Text Watermark",
+            title: "Autoplay \u0026 Text Watermark (Pro)",
             url: "https://wpvideoplayer.com/demo/demo-16-autoplay-and-overlay-text/",
             icon: <svg width="20" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' id='window-desktop'><path d='M3.5 11a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h9a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z' /><path d='M2.375 1A2.366 2.366 0 0 0 0 3.357v9.286A2.366 2.366 0 0 0 2.375 15h11.25A2.366 2.366 0 0 0 16 12.643V3.357A2.366 2.366 0 0 0 13.625 1zM1 3.357C1 2.612 1.611 2 2.375 2h11.25C14.389 2 15 2.612 15 3.357V4H1zM1 5h14v7.643c0 .745-.611 1.357-1.375 1.357H2.375A1.366 1.366 0 0 1 1 12.643z' /></svg>
         }
@@ -328,7 +330,7 @@ export const productInfo = {
                     "title": "Responsive design"
                 },
                 {
-                    "title": "Shortcodes to use the HTML5 Video Player anywhere"
+                    "title": "Shortcodes, a block and an Elementor widget to use the player anywhere"
                 },
                 {
                     "title": "Cross-Browser compatibility"
@@ -340,22 +342,46 @@ export const productInfo = {
                     "title": "Autoplay, Loop &amp; Mute options"
                 },
                 {
-                    "title": "Skins &amp; Color customization"
+                    "title": "Brand color"
                 },
                 {
-                    "title": "Supports multiple(MP4, WebM, OGG, and FLV) formats"
+                    "title": "Supports MP4, WebM, OGG and MOV files"
                 },
                 {
-                    "title": "Preview for Paid content"
+                    "title": "Lightweight &amp; Compact"
                 },
                 {
-                    "title": "Lightweight &amp; CompactS"
+                    "title": "Restart, Rewind, Fast Forward and Download buttons"
                 },
                 {
-                    "title": "Custom CSS support"
+                    "title": "Show/Hide every Controls button"
                 },
                 {
-                    "title": "SEO Optimized"
+                    "title": "Playback speed control"
+                },
+                {
+                    "title": "Allow Inline Playback on iOS"
+                },
+                {
+                    "title": "Preload Options"
+                },
+                {
+                    "title": "Lazy loading: YouTube/Vimeo load on play, players load as they scroll into view"
+                },
+                {
+                    "title": "HLS streaming"
+                },
+                {
+                    "title": "One subtitle track"
+                },
+                {
+                    "title": "Video Playlist block"
+                },
+                {
+                    "title": "Audio Player block"
+                },
+                {
+                    "title": "Video Library"
                 }
             ]
         },
@@ -395,7 +421,7 @@ export const productInfo = {
                     "title": "Responsive design"
                 },
                 {
-                    "title": "Shortcodes to use the HTML5 Video Player anywhere"
+                    "title": "Shortcodes, a block and an Elementor widget to use the player anywhere"
                 },
                 {
                     "title": "Cross-Browser compatibility"
@@ -407,28 +433,49 @@ export const productInfo = {
                     "title": "Autoplay, Loop &amp; Mute options"
                 },
                 {
-                    "title": "Skins &amp; Color customization"
+                    "title": "Brand color"
                 },
                 {
-                    "title": "Supports multiple(MP4, WebM, OGG, and FLV) formats"
+                    "title": "Supports MP4, WebM, OGG and MOV files"
                 },
                 {
-                    "title": "Preview for Paid content"
+                    "title": "Lightweight &amp; Compact"
                 },
                 {
-                    "title": "Lightweight &amp; CompactS"
+                    "title": "Restart, Rewind, Fast Forward and Download buttons"
                 },
                 {
-                    "title": "Custom CSS support"
+                    "title": "Show/Hide every Controls button"
                 },
                 {
-                    "title": "SEO Optimized"
+                    "title": "Playback speed control"
                 },
                 {
-                    "title": "Color Picker"
+                    "title": "Allow Inline Playback on iOS"
                 },
                 {
-                    "title": "External Hosting support"
+                    "title": "Preload Options"
+                },
+                {
+                    "title": "Lazy loading: YouTube/Vimeo load on play, players load as they scroll into view"
+                },
+                {
+                    "title": "HLS streaming"
+                },
+                {
+                    "title": "One subtitle track"
+                },
+                {
+                    "title": "Video Playlist block"
+                },
+                {
+                    "title": "Audio Player block"
+                },
+                {
+                    "title": "Video Library"
+                },
+                {
+                    "title": "External Hosting support (Amazon S3)"
                 },
                 {
                     "title": "Multiple Subtitles support"
@@ -437,19 +484,7 @@ export const productInfo = {
                     "title": "Video Quality switcher"
                 },
                 {
-                    "title": "Page Load Optimizer"
-                },
-                {
-                    "title": "Restart, Rewind, Fast Forward buttons."
-                },
-                {
-                    "title": "Download Button toggle"
-                },
-                {
-                    "title": "Show/Hide every Controls button"
-                },
-                {
-                    "title": "Speed &amp; Quality control"
+                    "title": "DASH streaming"
                 },
                 {
                     "title": "Advanced Shortcode Generator"
@@ -464,9 +499,6 @@ export const productInfo = {
                     "title": "Disable Pause"
                 },
                 {
-                    "title": "Allow Inline Playback on iOS"
-                },
-                {
                     "title": "Show Thumbnail on Pause"
                 },
                 {
@@ -477,9 +509,6 @@ export const productInfo = {
                 },
                 {
                     "title": "Start Time"
-                },
-                {
-                    "title": "Preload Options"
                 },
                 {
                     "title": "Google VAST Tag URL"
@@ -497,16 +526,19 @@ export const productInfo = {
                     "title": "Password Protected"
                 },
                 {
-                    "title": "Accessibility Ready"
-                },
-                {
                     "title": "Enable Popup Player"
                 },
                 {
                     "title": "Watermark Support"
                 },
                 {
-                    "title": "Additional ID/CSS Class"
+                    "title": "Additional ID/CSS Class and Custom CSS"
+                },
+                {
+                    "title": "More player skins"
+                },
+                {
+                    "title": "Video SEO (schema markup)"
                 }
             ]
         }

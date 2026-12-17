@@ -24,9 +24,9 @@ export const onboardingInfo = () => [
         // belong on the first screen a free user sees.
         bullets: [
             __('Embed MP4, WebM, and OGG files, or a YouTube or Vimeo link', 'html5-video-player'),
-            __('Match the player to your brand with skins and color customization', 'html5-video-player'),
+            __('Match the player to your brand color and choose its control buttons', 'html5-video-player'),
             __('Add players with Gutenberg blocks, the Elementor widget, or a shortcode', 'html5-video-player'),
-            __('Responsive, mobile-friendly, and SEO-optimized out of the box', 'html5-video-player')
+            __('Responsive and mobile-friendly out of the box', 'html5-video-player')
         ],
         nextLabel: __("Let's Get Started", 'html5-video-player')
     },
@@ -70,15 +70,14 @@ export const onboardingInfo = () => [
     {
         key: 'features',
         title: __("What's included with HTML5 Video Player", 'html5-video-player'),
-        subtitle: __('Everything marked Included works right now on the free version. Pro unlocks the rest whenever you need it.', 'html5-video-player'),
+        subtitle: __('Everything below works right now on the free version. The Pro version adds multiple subtitles, a quality switcher, chapters, a watermark, password protection, sticky and popup players, VAST ads and more.', 'html5-video-player'),
         skipLabel: __('Skip', 'html5-video-player'),
         secondaryAction: {
             label: __('Upgrade to Pro', 'html5-video-player'),
             url: `https://bplugins.com/products/${slug}/pricing/`
         },
-        // Free/Pro split mirrors the plan matrix at
-        // api.bplugins.com/wp-json/bpl/v1/products/14259 — the same source the
-        // Feature Comparison page renders. Keep them in step if plans change.
+        // Free features only; what Pro adds is one sentence in the subtitle, next to the Upgrade button.
+        // Keep in step with productInfo in data.js (the Feature Comparison page).
         features: [
             {
                 title: __('MP4, WebM & OGG, plus YouTube and Vimeo', 'html5-video-player'),
@@ -86,9 +85,9 @@ export const onboardingInfo = () => [
                 description: __('Embed a self-hosted file or paste a link — no re-encoding, no third-party account.', 'html5-video-player')
             },
             {
-                title: __('Skins & Color Customization', 'html5-video-player'),
+                title: __('Brand Color & Controls', 'html5-video-player'),
                 badge: __('Included', 'html5-video-player'),
-                description: __('Match the player to your brand, and set autoplay, loop, and mute per video.', 'html5-video-player')
+                description: __('Your brand color, every control button, playback speed, and autoplay, loop and mute per video.', 'html5-video-player')
             },
             {
                 title: __('Gutenberg, Elementor & Shortcodes', 'html5-video-player'),
@@ -96,27 +95,9 @@ export const onboardingInfo = () => [
                 description: __('Insert a player with a block, the Elementor widget, or a shortcode anywhere.', 'html5-video-player')
             },
             {
-                title: __('Responsive, Mobile & SEO Ready', 'html5-video-player'),
+                title: __('Responsive & Mobile Ready', 'html5-video-player'),
                 badge: __('Included', 'html5-video-player'),
-                description: __('Adapts to any screen, works across every major browser, and outputs video schema.', 'html5-video-player')
-            },
-            {
-                title: __('Multiple Subtitles & Quality Switcher', 'html5-video-player'),
-                badge: __('Pro', 'html5-video-player'),
-                locked: true,
-                description: __('Multilingual captions, plus YouTube-style resolution and playback speed control.', 'html5-video-player')
-            },
-            {
-                title: __('Chapters, Watermark & Password Protection', 'html5-video-player'),
-                badge: __('Pro', 'html5-video-player'),
-                locked: true,
-                description: __('Timestamp markers, your logo over the video, and gated private content.', 'html5-video-player')
-            },
-            {
-                title: __('And much more', 'html5-video-player'),
-                badge: __('Pro', 'html5-video-player'),
-                locked: true,
-                description: __('Sticky on scroll, popup player, VAST ads, end screens, external hosting, and download control.', 'html5-video-player')
+                description: __('Adapts to any screen and works across every major browser.', 'html5-video-player')
             }
         ]
     },

@@ -121,35 +121,6 @@ class QuickPlayer
                     'desc' => 'Specify how the video file should be loaded when the page loads.',
                     'default' => 'metadata',
                 ),
-                array(
-                    'type' => 'content',
-                    'content' => '
-                    <div class="h5vp-pro-notice-box">
-                        <h4 class="h5vp-pro-notice-title">🚀 Get More with Premium Version</h4>
-                        <p class="h5vp-pro-notice-desc">The following features are available in the Premium Version:</p>
-                        <ul class="h5vp-pro-notice-list">
-                            <li><strong>Apply Html5 Video Player for all previous videos</strong></li>
-                            <li><strong>Subtitles support:</strong> Add multiple subtitle/caption tracks.</li>
-                            <li><strong>Video Quality switcher:</strong> Let viewers switch between multiple video qualities.</li>
-                            <li><strong>Page Load Optimizer:</strong> Improve page speed by optimizing video loading.</li>
-                            <li><strong>Custom Download URL:</strong> Set a custom URL for the download button.</li>
-                            <li><strong>Autoplay when visible on screen:</strong> Start playback when the player scrolls into view.</li>
-                            <li><strong>Disable Pause:</strong> Prevent viewers from pausing the video.</li>
-                            <li><strong>Show Thumbnail on Pause:</strong> Display a thumbnail when the video is paused.</li>
-                            <li><strong>Sticky on Scroll:</strong> Keep the player visible while scrolling.</li>
-                            <li><strong>Google VAST Tag URL:</strong> Show video ads via Google VAST tags.</li>
-                            <li><strong>Chapters:</strong> Add chapter markers to navigate the video.</li>
-                            <li><strong>Display Overlay before or after playback:</strong> Show a custom overlay before or after the video.</li>
-                            <li><strong>Enable End Screen:</strong> Show an end screen when the video finishes.</li>
-                            <li><strong>Password Protected:</strong> Restrict video access with a password.</li>
-                            <li><strong>Enable Popup Player:</strong> Play video in a popup/modal window.</li>
-                            <li><strong>Watermark Support:</strong> Add a watermark to your video.</li>
-                            <li><strong>Additional ID/CSS Class:</strong> Add custom ID and CSS classes for styling.</li>
-                        </ul>
-                        <a href="https://bplugins.com/products/html5-video-player/pricing/" target="_blank" class="h5vp-pro-notice-button">Get Premium Version</a>
-                    </div>
-                ',
-                )
             ),
         ));
     }

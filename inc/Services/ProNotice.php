@@ -54,7 +54,7 @@ class ProNotice
 					__('Disable Pause', 'html5-video-player') => __('Stop viewers from pausing the video.', 'html5-video-player'),
 					__('Save State', 'html5-video-player') => __('Resume playback where the viewer stopped.', 'html5-video-player'),
 					__('Sticky Mode', 'html5-video-player') => __('Keep the player on screen while the page scrolls.', 'html5-video-player'),
-					__('Reset On End & Thumbnail on pause', 'html5-video-player') => __('Go back to the start when it ends, and show the thumbnail while paused.', 'html5-video-player'),
+					__('Thumbnail on pause', 'html5-video-player') => __('Show the thumbnail while the video is paused.', 'html5-video-player'),
 					__('Google VAST Ads', 'html5-video-player') => __('Show video ads from a VAST tag.', 'html5-video-player'),
 					__('Hide YouTube UI', 'html5-video-player') => __('Hide the YouTube controls on YouTube videos.', 'html5-video-player'),
 					__('Custom Play Button', 'html5-video-player') => __('Start the player from a button of your own (CSS selector).', 'html5-video-player'),
@@ -81,13 +81,10 @@ class ProNotice
 					__('Seek Time', 'html5-video-player') => __('Set how many seconds fast forward and rewind skip.', 'html5-video-player'),
 					__('Hide YouTube UI', 'html5-video-player') => __('Hide the YouTube controls on YouTube videos.', 'html5-video-player'),
 				],
-				'Controls' => [
-					__('Pro controls', 'html5-video-player') => __('More control buttons, such as Restart, Rewind, Fast Forward and Download.', 'html5-video-player'),
-				],
 			],
 			'h5vp_option' => [
 				'General' => [
-					__('Default player settings', 'html5-video-player') => __('Set Repeat, Muted, Auto Play, Width, Seek Time, Preload and the control buttons once, for every shortcode player.', 'html5-video-player'),
+					__('Default player settings', 'html5-video-player') => __('Set Repeat, Muted, Auto Play, Seek Time and the control buttons once, for every shortcode player.', 'html5-video-player'),
 					__('Speed & Captions', 'html5-video-player') => __('Choose the speed list, and the caption size, color and background.', 'html5-video-player'),
 					__('Player Translation', 'html5-video-player') => __('Translate every text of the player.', 'html5-video-player'),
 					__('Subtitle converter', 'html5-video-player') => __('Convert SRT subtitles to .vtt, and allow .vtt uploads.', 'html5-video-player'),
@@ -171,7 +168,7 @@ class ProNotice
 		$url = admin_url('edit.php?post_type=videoplayer&page=html5-video-player#/pricing');
 
 		$html = '<div class="h5vp-pro-box">';
-		$html .= '<h4 class="h5vp-pro-box__title"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span>' . esc_html__('Unlock More with HTML5 Video Player Pro', 'html5-video-player') . '</h4>';
+		$html .= '<h4 class="h5vp-pro-box__title"><span class="dashicons dashicons-star-filled" aria-hidden="true"></span>' . esc_html__('See what HTML5 Video Player Pro adds', 'html5-video-player') . '</h4>';
 		$html .= '<p class="h5vp-pro-box__desc">' . esc_html__('Upgrade to use these settings in this tab:', 'html5-video-player') . '</p>';
 		$html .= '<ul class="h5vp-pro-box__list">';
 		$new = $this->new_names();

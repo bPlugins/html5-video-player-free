@@ -11,10 +11,10 @@
     "lint:js": "wp-scripts lint-js",
     "format": "wp-scripts format",
     "build": "wp-scripts build --webpack-copy-php && npm run i18n && npm run zip",
-    "i18n-pot": "node scripts/wp-cli.js i18n make-pot . languages/html5-video-player.pot --exclude=src && node -e \"require('fs').copyFileSync('languages/html5-video-player.pot','languages/html5-video-player-en_US.po')\"",
+    "i18n-pot": "node scripts/wp-cli.js i18n make-pot . languages/html5-video-player.pot --exclude=src",
     "i18n-json": "node scripts/wp-cli.js i18n make-json languages/ --no-purge",
     "i18n-mo": "node scripts/wp-cli.js i18n make-mo languages/",
-    "i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
+    "i18n": "npm run i18n-pot",
     "zip": "node scripts/zip.js",
     "test": "npx playwright test",
     "test:ui": "npx playwright test --ui",
@@ -53,9 +53,9 @@
     "@wordpress/data": "^10.41.0",
     "bp-utils": "^0.0.13",
     "hls.js": "^1.7.0",
-    "immer": "^10.2.0",
-    "lucide-react": "^0.539.0",
+    "immer": "^11.2.15",
+    "lucide-react": "^1.94.0",
     "react-hot-toast": "^2.6.0",
-    "react-router-dom": "^6.30.3"
+    "react-router-dom": "^7.18.8"
   }
 }

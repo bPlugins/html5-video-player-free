@@ -14,6 +14,8 @@ class Shortcodes
   public function __construct()
   {
     add_shortcode('video_player', [$this, 'video_player'], 10, 2);
+    // Prefixed name of the same shortcode; [video_player] stays for the content that already uses it.
+    add_shortcode('h5vp_video_player', [$this, 'video_player'], 10, 2);
     add_shortcode('html5_video', [$this, 'html5_video'], 10, 2);
   }
 
@@ -28,7 +30,7 @@ class Shortcodes
       return '';
     }
 
-    $isGutenberg = get_post_meta($id, 'isGutenberg', true);
+    $isGutenberg = h5vp_is_block_player($id);
 
     if (post_password_required($post)) {
       return get_the_password_form($post);

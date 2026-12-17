@@ -164,6 +164,10 @@ class Video
         }
 
         $src = esc_url_raw($raw_src);
+        // Nothing to store without a video address (the block editor asks once before a source is set).
+        if ('' === $src) {
+            return null;
+        }
         $title = sanitize_text_field($args['title']);
         $post_id = $args['post_id'] !== null ? absint($args['post_id']) : null;
         $user_id = get_current_user_id();
@@ -274,7 +278,10 @@ class Video
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom plugin table; no WP API.
         $video = $wpdb->get_row($wpdb->prepare("SELECT id FROM %i WHERE src=%s", $table_name, $src));
         $id = $video ? (int) $video->id : 0;
-        wp_cache_set($cache_key, $id, 'h5vp_videos');
+        // Previews of unsaved settings do not store lookups.
+        if (apply_filters('h5vp_store_lookups', true)) {
+            wp_cache_set($cache_key, $id, 'h5vp_videos');
+        }
 
         return $id ?: null;
     }

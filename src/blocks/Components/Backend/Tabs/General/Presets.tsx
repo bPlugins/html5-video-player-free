@@ -27,7 +27,7 @@ const Presets = ({ presetId, setAttributes }: { presetId: number | string | null
             ))}
         </div>
 
-        <Notice isIcon={true} status={"premium"}>{__('Add custom preset availabel in premium version', 'html5-video-player')}</Notice>
+        <Notice isIcon={true} status={"premium"}>{__('Custom presets are available in the Pro version', 'html5-video-player')}</Notice>
     </PanelBody>
 }
 

@@ -63,8 +63,16 @@ class Onboarding
             wp_send_json_error('403 Forbidden', 403);
         }
 
-        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by check_ajax_referer() above.
-        wp_send_json_success($this->save(wp_unslash($_POST)));
+        // Only the wizard's own fields are read from the request, one by one.
+        $params = [];
+        foreach (array_merge(array_keys($this->fields()), ['completed']) as $key) {
+            // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by check_ajax_referer() above.
+            if (isset($_POST[$key]) && is_scalar($_POST[$key])) {
+                // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Verified by check_ajax_referer() above.
+                $params[$key] = sanitize_text_field(wp_unslash($_POST[$key]));
+            }
+        }
+        wp_send_json_success($this->save($params));
     }
 
     /**

@@ -37,12 +37,8 @@ class EnqueueAssets
         $post_type = ($screen && $screen->post_type) ? $screen->post_type : get_post_type();
 
         $isInPages = in_array($hook_suffix, array(
-            'videoplayer_page_h5vp-support',
             'videoplayer_page_html5vp_settings',
             'videoplayer_page_html5vp_quick_player',
-            'videoplayer_page_free-plugins-from-bplugins',
-            'videoplayer_page_premium-plugins',
-            'videoplayer_page_analytics',
         ), true);
         $isInPostType = in_array($hook_suffix, array('post.php', 'post-new.php', 'edit.php'), true)
             && 'videoplayer' === $post_type;
@@ -72,24 +68,7 @@ class EnqueueAssets
             return;
         }
 
-        $script = <<<'JS'
-jQuery(function ($) {
-    var postId = $('#post_ID').val();
-    if (!postId) return;
-    $('.csf-metabox .csf-nav-metabox').each(function () {
-        var $links = $(this).find('a');
-        var key = 'h5vp_csf_tab_' + postId + '_' + ($(this).closest('.postbox').attr('id') || '');
-        var saved = NaN;
-        try { saved = parseInt(window.sessionStorage.getItem(key), 10); } catch (e) {}
-        if (saved > 0 && saved < $links.length) {
-            $links.eq(saved).trigger('click');
-        }
-        $links.on('click', function () {
-            try { window.sessionStorage.setItem(key, String($links.index(this))); } catch (e) {}
-        });
-    });
-});
-JS;
-        wp_add_inline_script('csf', $script, 'after');
+        // Same handle order as before: runs after Codestar's main.js has bound its tabs.
+        wp_enqueue_script('h5vp-metabox-tab', H5VP_PLUGIN_DIR . 'admin/js/metabox-tab.js', array('jquery', 'csf'), H5VP_VER, true);
     }
 }

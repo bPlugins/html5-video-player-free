@@ -131,8 +131,7 @@ wp_add_inline_style(
 
 <div <?php echo wp_kses_data(get_block_wrapper_attributes()); ?>>
     <div class="h5vp_playlist <?php echo esc_attr($h5vp_unique_id); ?>"
-        data-attributes="<?php echo esc_attr(wp_json_encode($h5vp_data)); ?>"
-        data-nonce="<?php echo esc_attr(wp_create_nonce('wp_ajax')); ?>"><?php
+        data-attributes="<?php echo esc_attr(wp_json_encode($h5vp_data)); ?>"><?php
         // Static copy of what the playlist app renders (same classes, same box), so the page doesn't
         // shift when it mounts. Replaced on scroll-in, or when the placeholder is clicked.
         // Only a plain CSS length goes into the static copy's inline style.

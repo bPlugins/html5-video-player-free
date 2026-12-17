@@ -104,7 +104,7 @@ class VideoPlayer
     public function forceGutenberg($use, $post)
     {
         if ($this->post_type === $post->post_type) {
-            $isGutenberg = get_post_meta($post->ID, 'isGutenberg', true);
+            $isGutenberg = h5vp_is_block_player($post->ID);
             $gutenberg = get_option('h5vp_option', ['h5vp_gutenberg_enable' => true]);
             if (isset($gutenberg['h5vp_gutenberg_enable'])) {
                 $gutenberg = (bool) $gutenberg['h5vp_gutenberg_enable'];
@@ -114,7 +114,7 @@ class VideoPlayer
 
             if ($gutenberg) {
                 if ($post->post_status == 'auto-draft') {
-                    update_post_meta($post->ID, 'isGutenberg', true);
+                    h5vp_mark_block_player($post->ID);
                     return true;
                 }
                 if ($isGutenberg) {
@@ -189,20 +189,6 @@ class VideoPlayer
             default:
                 false;
         }
-    }
-
-    public function allowedTypes($allowed_block_types, $post)
-    {
-        if ($post->post_type !== $this->post_type) {
-            return $allowed_block_types;
-        }
-
-        return [
-            'html5-player/parent',
-            'html5-player/video',
-            'html5-player/vimeo',
-            'html5-player/youtube'
-        ];
     }
 
     /**

@@ -23,7 +23,7 @@ https://youtube.com/watch?v=rOVr8TX5C70
 
 **HTML5 Video Player** is a flexible, fully responsive video player plugin for WordPress. Embed MP4 and other video formats with ease, customize the player to match your site design, and enjoy smooth playback across all major browsers and devices.
 
-Add players to posts, pages, or widgets using shortcodes or the Gutenberg block – no code needed. Built-in options let you control video behavior such as autoplay, loop, mute, and more, while schema markup helps search engines understand and index your videos.
+Add players to posts, pages, or widgets using shortcodes or the Gutenberg block – no code needed. Built-in options let you control video behavior such as autoplay, loop, mute, playback speed and every control button.
 
 ### Free Features
 
@@ -34,18 +34,17 @@ Add players to posts, pages, or widgets using shortcodes or the Gutenberg block 
 - **Autoplay, Loop & Mute Options:** Customize how your videos behave.
 - **Preload Options:** Choose how much of the video loads up front (metadata, auto, none) to balance speed and bandwidth.
 - **Inline iOS Playback:** Play videos inline on iOS devices instead of forcing fullscreen.
-- **Skins & Color Customization:** Style the player to match your brand.
+- **Brand Color:** Give the player your brand's color.
+- **Every Control Button:** Show or hide Play, Restart, Rewind, Fast Forward, Progress, Time, Mute, Volume, Captions, Settings, PIP, AirPlay, Download and Fullscreen.
+- **Playback Speed:** Choose the speeds viewers can pick from.
 - **Supports Multiple Formats:** Embed MP4, WebM, OGG, and MOV files.
-- **Preview for Paid Content:** Great for selling digital video files with previews.
 - **Lightweight & Compact:** Doesn't take up unnecessary space on your page.
 - **Fast by Default:** YouTube and Vimeo load only when played, players below the fold load as they scroll into view, and the page never jumps while a player loads.
-- **Custom CSS Support:** Fine-tune your player with custom styles.
-- **SEO Optimized:** Schema markup helps search engines understand and index your videos.
 - **Video Playlist Block:** Build a playlist of videos with a simple list layout, auto-play next with a 5-second "Up Next" countdown, custom thumbnails, and duration badges.
 - **HLS Streaming:** Play `.m3u8` adaptive streams, with automatic quality levels.
 - **Subtitles & Captions:** Add a `.vtt` caption track to any player, with your own language label.
 - **Player Alignment:** Align the player left, centre or right from the block editor, the classic metabox, the Quick Player settings, the shortcode or Elementor.
-- **Audio Player Block:** A skinnable audio player with four skins — Modern Bar, Waveform, Podcast Card and Compact Pill — plus speed, skip, volume and download controls.
+- **Audio Player Block:** An audio player with three skins — Modern Bar, Waveform and Compact Pill — plus speed, skip, volume and download controls.
 - **Default Volume:** Start every player at the volume you choose.
 - **Video Fit:** Fill the player and crop the video instead of showing black bars.
 - **Convert YouTube & Vimeo Embeds:** Turn the embeds already on your site into this player with one switch.
@@ -57,17 +56,12 @@ Add players to posts, pages, or widgets using shortcodes or the Gutenberg block 
 
 The [**Pro version**](https://bplugins.com/products/html5-video-player/pricing/) adds more flexibility and advanced controls for managing video playback and customization:
 
-- **Color Picker:** Change player colors to match your site perfectly.
 - **External Hosting Support:** Embed videos from Amazon S3 and other sources.
 - **Multiple Subtitles Support:** Add more than one caption track and let viewers choose the language.
 - **Advanced Playlists:** Three extra playlist layouts (List With Thumb, List on Right Side, Grid), a live search filter, prev/next arrows, plus a playlist post type and `[video_playlist]` shortcode.
 - **DASH Streaming:** Play `.mpd` adaptive streams alongside HLS.
 - **Quality Switcher:** Viewers can toggle video quality like on YouTube.
-- **Page Load Optimizer:** Defer player assets and video loading for better page speed scores.
-- **Restart, Rewind, Fast Forward:** Full playback control buttons.
-- **Download Button Toggle & Custom Download URL:** Enable, hide, or redirect video downloads.
-- **Customize Every Control:** Show/hide any button or control.
-- **Speed & Quality Control:** Let users adjust playback speed and resolution.
+- **Custom Download URL:** Give the Download button its own link.
 - **Advanced Shortcode Generator:** Right inside your post/page text editor.
 - **Autoplay When Visible on Screen:** Smart autoplay triggers only when the video enters the viewport.
 - **Disable Pause:** Prevent viewers from pausing the video.
@@ -80,7 +74,7 @@ The [**Pro version**](https://bplugins.com/products/html5-video-player/pricing/)
 - **Watermark Support:** Add branding or copyright with a watermark.
 - **Additional ID/CSS Class:** Add unique IDs or CSS classes for advanced custom styling.
 
-[**Try the Pro Version**](https://bplugins.com/products/html5-video-player/pricing/) – Unlock all premium features today!
+[**See the Pro Version**](https://bplugins.com/products/html5-video-player/pricing/) – see everything Pro adds.
 
 ### How to Use HTML5 Video Player – Quick Start
 
@@ -94,7 +88,7 @@ https://youtube.com/watch?v=58P9jOzn7M4
 
 **Prefer the block editor?** Add the **HTML5 Video Player** block, select your player, and publish – your video is live!
 
-**Quick Player shortcode:**
+**Quick Player shortcode** (also available as `[h5vp_video_player]`, with the same attributes):
 
 ***`[video_player src="video src"]`***
 
@@ -119,7 +113,6 @@ More attributes you can use:
 - **Courses & Tutorials:** Display video tutorials and course content.
 - **Testimonials:** Showcase client testimonial videos.
 - **Portfolios:** Build a video portfolio of your work.
-- **Digital Sales:** Add previews for paid video content.
 
 ### What Users Say
 
@@ -191,19 +184,20 @@ Please report security bugs found in the source code of the HTML5 Video Player p
 
 == Screenshots ==
 
-1. Add New Video
+1. All Players and their shortcodes
 2. Preview
-3. Password Protected Video
-4. Popup Player
+3. Password Protected Video (Pro)
+4. Popup Player (Pro)
 5. Video From YouTube
 6. Video From Vimeo
-7. VAST Ads
+7. VAST Ads (Pro)
 8. Gutenberg Block
 9. Settings
-10. Playlist Settings
-11. Analytics
+10. Playlist Settings (Pro)
+11. Analytics (Pro)
 12. Quick Player Settings
 13. Gutenberg Block Settings
+14. Classic Player Settings
 
 == Source Code ==
 
@@ -212,16 +206,18 @@ The full, human-readable source code of this plugin (including the React/TypeScr
 How to build it:
 
 1. The plugin uses the shared library bpl-tools 2.3.0 (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools/tree/v2.3.0) for its admin dashboard and some editor controls. Place it in `wp-content/plugins/bpl-tools`, next to this plugin (`wp-content/plugins/html5-video-player`).
-2. In the plugin folder run `npm ci`, then `npm run build`. This compiles `src/` into `build/`, makes the translation files and the zip.
+2. In the plugin folder run `composer install --no-dev --prefer-dist` (the Freemius SDK; the modified Codestar Framework is in the repository).
+3. Run `npm ci`, then `npm run build`. This compiles `src/` into `build/`, makes the translation template and the zip.
 
 == Third-Party Libraries ==
 
-* **Plyr 3.8.5** – the video player interface. Source: https://github.com/sampotts/plyr. License: MIT. `public/js/plyr-v3.8.5.polyfilled.js` is the official `dist/plyr.polyfilled.min.js` of Plyr 3.8.5 with a small bPlugins security patch, described in the comment at the top of the file: menu labels that contain `<` are written as text instead of HTML, Vimeo caption cues are parsed with an inert DOMParser, and the player keeps its own copy in `window.h5vpPlyr` so it does not replace another plugin's Plyr. `public/css/h5vp.css` is the plugin's own styling based on Plyr's CSS.
+* **Plyr 3.8.5** – the video player interface. Source: https://github.com/sampotts/plyr. License: MIT. `public/js/plyr-v3.8.5.polyfilled.js` is the official `dist/plyr.polyfilled.min.js` of Plyr 3.8.5 with a small bPlugins security patch: menu labels that contain `<` are written as text instead of HTML, Vimeo caption cues are parsed with an inert DOMParser, and the player keeps its own copy in `window.h5vpPlyr` so it does not replace another plugin's Plyr. The patch is made by `scripts/patch-plyr.py` in the repository (https://github.com/bPlugins/html5-video-player-free/blob/v2.15.1/scripts/patch-plyr.py), where each change is one readable replacement. `public/css/h5vp.css` is the plugin's own styling based on Plyr's CSS.
 * **hls.js 1.7.5** – HLS (.m3u8) streaming. Source: https://github.com/video-dev/hls.js. License: Apache-2.0. `public/js/hls.min.js` is the official `dist/hls.min.js` of the hls.js 1.7.5 npm package, unchanged except that the source map comment is removed. It is only loaded on pages that contain an HLS source.
-* **Codestar Framework 2.3.1** – the options framework of the player settings, Quick Player and Settings screens. Source: https://github.com/Codestar/codestar-framework. License: GPL-2.0-or-later. Only the fields this plugin uses are included, Font Awesome 5.15.4 (Font Awesome Free License: icons CC BY 4.0, code MIT) is bundled in `vendor/codestar-framework/assets/vendor/fontawesome`, and nothing is loaded from other servers (no Google Fonts, no CDN files).
+* **Codestar Framework 2.3.1 (Premium edition)** – the options framework of the player settings, Quick Player and Settings screens. Source: http://codestarframework.com/ (free edition: https://github.com/Codestar/codestar-framework). License: GPL-2.0-or-later. Only the classes and fields this plugin uses are included, changes are marked "bPlugins" in the code, and nothing is loaded from other servers (no Google Fonts, no CDN files).
+* **Font Awesome Free 5.15.4** – the icons of the Codestar screens, in `vendor/codestar-framework/assets/vendor/fontawesome`. License: icons CC BY 4.0, fonts OFL 1.1, code MIT. Version 5 is kept on purpose: Codestar 2.3.1 writes Font Awesome 5 class names (`fas`, `far`, `fab`), and the v4 shims keep older names working.
 * **bpl-tools 2.3.0** – bPlugins' shared library for the admin dashboard and editor controls. Source: https://github.com/bPlugins/bpl-tools/tree/v2.3.0. License: GPL-2.0-or-later. Compiled into `build/`.
-* **Freemius WordPress SDK 2.13.5** – opt-in usage data and the upgrade/checkout flow. Source: https://github.com/Freemius/wordpress-sdk. License: GPL-3.0. In `vendor/freemius/wordpress-sdk`.
-* **React Router 6.30.3** (MIT, https://github.com/remix-run/react-router), **Immer 10.2.0** (MIT, https://github.com/immerjs/immer), **lucide-react 0.539.0** (ISC, https://github.com/lucide-icons/lucide) and **bp-utils 0.0.13** (MIT, https://github.com/shehabulislam/bp-utils) – compiled into `build/`.
+* **Freemius WordPress SDK 2.13.5** – opt-in usage data and the upgrade/checkout flow. Source: https://github.com/Freemius/wordpress-sdk. License: GPL-3.0. In `vendor/freemius/wordpress-sdk`, installed from its release archive.
+* **React Router 7.18.8** (MIT, https://github.com/remix-run/react-router), **Immer 11.2.15** (MIT, https://github.com/immerjs/immer), **lucide-react 1.94.0** (ISC, https://github.com/lucide-icons/lucide) and **bp-utils 0.0.13** (MIT, https://github.com/shehabulislam/bp-utils) – compiled into `build/`.
 
 == External Services ==
 
@@ -250,13 +246,15 @@ Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugi
 * **Security:** Settings export, import and reset are limited to administrators
 * **Security:** Private players show only to users who can read them; [html5_video] renders only the player block
 * **Security:** A user can no longer change another user's saved video
+* **Security:** AJAX requests read only the fields they need; previews of unsaved settings store nothing
 * **Fixed:** YouTube/Vimeo links in the Elementor widget played as broken files
 * **Fixed:** Players saved with a bare YouTube/Vimeo ID showed no thumbnail
 * **Fixed:** The Video Library block could not be added before WordPress 7.0
 * **Fixed:** Uninstall left some data behind; a network activation now sets up every site
+* **Fixed:** The Feature Comparison, readme and settings boxes listed free features as Pro and Pro features as free
 * **Improved:** No fonts, icons, images or plans are loaded from other servers in the admin; no title requests to YouTube/Vimeo when a player is saved
 * **Improved:** The player post can hold other blocks; the admin menu uses WordPress's default position
-* **Updated:** Plyr 3.8.5 (with our security patch) and hls.js 1.7.5
+* **Updated:** Plyr 3.8.5 (with our security patch), hls.js 1.7.5, React Router 7, Immer 11 and lucide-react 1
 * **Removed:** The ended Black Friday banner and page, the extension manager, the old [video] shortcode column and unused Pro code
 
 = 2.15.0 - 02 Dec, 2026 =

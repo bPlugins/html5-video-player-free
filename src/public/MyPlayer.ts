@@ -101,7 +101,6 @@ class MyPlayer extends EventEmitter {
   private seekFixBound = false;
   private destroyed = false;
   private stopMediaWatch: (() => void) | null = null;
-  private globalKeydown: ((e: KeyboardEvent) => void) | null = null;
 
   constructor(media: HTMLVideoElement, attributes: any, config: PlayerConstructorOptions) {
     super();
@@ -528,15 +527,6 @@ class MyPlayer extends EventEmitter {
       }
     });
 
-    // Premium client: global space-key toggle
-    if (window.location.host.includes("dvrg") && !this.globalKeydown) {
-      this.globalKeydown = (e: KeyboardEvent) => {
-        if (e.key === " " && this.player) {
-          this.player.playing ? this.player.pause() : this.player.play();
-        }
-      };
-      window.document.addEventListener("keydown", this.globalKeydown);
-    }
 
 
 
@@ -961,10 +951,6 @@ class MyPlayer extends EventEmitter {
     if (this.hls) {
       this.hls.destroy();
       this.hls = null;
-    }
-    if (this.globalKeydown) {
-      window.document.removeEventListener("keydown", this.globalKeydown);
-      this.globalKeydown = null;
     }
     // Drop the instance from the shared registry so the dead Plyr can be garbage-collected.
     if (Array.isArray(window.instance)) {

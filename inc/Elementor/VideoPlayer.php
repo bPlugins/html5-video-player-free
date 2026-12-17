@@ -10,9 +10,6 @@ use Elementor\Controls_Manager;
 if (!defined('ABSPATH'))
 	exit; // Exit if accessed directly
 
-if (class_exists(__NAMESPACE__ . '\VideoPlayer')) {
-	return;
-}
 
 /**
  * Elementor Hello World
@@ -706,9 +703,10 @@ class VideoPlayer extends Widget_Base
 			$options['fit'] = 'cover';
 		}
 
+		// Only a number with a known unit goes into the width (it ends up in inline CSS).
 		$width = '100%';
-		if (isset($s['width']['size'], $s['width']['unit']) && '' !== $s['width']['size']) {
-			$width = $s['width']['size'] . $s['width']['unit'];
+		if (isset($s['width']['size'], $s['width']['unit']) && is_numeric($s['width']['size']) && in_array($s['width']['unit'], ['px', '%', 'em', 'rem', 'vw'], true)) {
+			$width = (0 + $s['width']['size']) . $s['width']['unit'];
 		}
 
 		$subtitles = [];
@@ -777,7 +775,10 @@ class VideoPlayer extends Widget_Base
 				return;
 			}
 
+			// The editor preview draws unsaved settings: nothing it looks up is stored.
+			add_filter('h5vp_store_lookups', '__return_false');
 			$preview_attributes = apply_filters('h5vp_block_attributes', h5vp_process_block_attributes($options));
+			remove_filter('h5vp_store_lookups', '__return_false');
 			?>
 			<div class="<?php echo esc_attr($preview_class) ?>"
 				data-video-id="<?php echo esc_attr($preview_attributes['video_id'] ?? ''); ?>"

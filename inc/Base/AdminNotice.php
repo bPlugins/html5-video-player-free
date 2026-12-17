@@ -39,11 +39,22 @@ class AdminNotice
             return;
         }
 
+        // Only on the plugin's own screens, and only on sites that already have players (a fresh install never
+        // used the old shortcode).
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if (!$screen || 'videoplayer' !== $screen->post_type) {
+            return;
+        }
+        $counts = wp_count_posts('videoplayer');
+        if (!$counts || 0 === array_sum(array_map('intval', (array) $counts))) {
+            return;
+        }
+
         $message = sprintf(
             /* translators: 1: removed shortcode, 2: replacement shortcode. */
-            __('HTML5 Video Player: the %1$s shortcode has been removed. Please use %2$s instead.', 'html5-video-player'),
-            '<code>[video]</code>',
-            '<code>[html5_video]</code>'
+            __('HTML5 Video Player: the plugin\'s old %1$s shortcode has been removed (WordPress\'s own [video] shortcode is not affected). Please use %2$s instead.', 'html5-video-player'),
+            '<code>[video id=…]</code>',
+            '<code>[html5_video id=…]</code>'
         );
 
         printf(

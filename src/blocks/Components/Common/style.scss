@@ -382,44 +382,6 @@
   }
 }
 
-.bar {
-  position: relative;
-  width: 100%;
-  height: 0.5rem;
-  margin-bottom: 0.5rem;
-  overflow: hidden;
-  border-radius: 5px;
-  background-color: #d0d8dd;
-}
-
-.bar:last-child {
-  margin-bottom: 0;
-}
-
-.bar:after {
-  content: "";
-  display: block;
-  position: absolute;
-  height: 100%;
-  width: 6rem;
-  top: 0;
-  animation: load 2s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
-  background-image: linear-gradient(to right,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.5) 50%,
-      rgba(255, 255, 255, 0) 100%);
-}
-
-@keyframes load {
-  from {
-    left: -100px;
-  }
-
-  to {
-    left: 100%;
-  }
-}
-
 /* ======================================================== Animations ======================================== */
 @keyframes fadeInFromNone {
   0% {
@@ -593,78 +555,6 @@
 .html5_video_players.alignright .plyr_wrapper {
   margin-left: auto !important;
   margin-right: 0 !important;
-}
-
-.password_form {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 999999;
-  width: 100%;
-  height: 100%;
-  text-align: center;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  form {
-    width: 300px;
-
-    .password_form_input {
-      width: 100%;
-      padding: 10px 15px;
-      margin-bottom: 10px;
-      border-radius: 3px;
-      font-size: 16px;
-      line-height: 100%;
-      background-color: #fff;
-    }
-
-    .password_form_button {
-      padding: 10px 26px;
-      outline: none;
-      border: 1px solid #444;
-      background: #ffffffe3;
-      color: #222;
-      border-radius: 3px;
-      cursor: pointer;
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      margin-top: 10px;
-
-      &:disabled {
-        background: #ffffffd1;
-        color: #333;
-        cursor: 'auto'
-      }
-    }
-
-    .password_form_heading {
-      color: #fff;
-      font-size: 18px;
-      font-weight: normal;
-      margin-bottom: 15px;
-    }
-
-    .password_form_error {
-      color: red;
-      font-weight: 600;
-      margin-top: 10px;
-    }
-  }
-}
-
-.password_form_overlay {
-  width: 100%;
-  height: 100%;
-  background: #000;
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 9999;
-  opacity: 0.7;
 }
 
 .h5vp_progressbar_up {

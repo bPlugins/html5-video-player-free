@@ -1,0 +1,43 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php-lint:
+    name: PHP syntax (${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['7.4', '8.3']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
+      - name: Lint every PHP file
+        run: find . -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+
+  version:
+    name: Version and readme
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plugin header version matches readme.txt Stable tag
+        run: |
+          v=$(grep -m1 -E '^[[:space:]*]*Version:' html5-video-player.php | sed -E 's/.*Version:[[:space:]]*//' | tr -d '\r ')
+          s=$(grep -m1 -i 'Stable tag:' readme.txt | sed -E 's/.*:[[:space:]]*//' | tr -d '\r ')
+          echo "Plugin header: $v / readme Stable tag: $s"
+          test -n "$v" && test "$v" = "$s"
+      - name: readme.txt changelog has an entry for this version
+        run: |
+          s=$(grep -m1 -i 'Stable tag:' readme.txt | sed -E 's/.*:[[:space:]]*//' | tr -d '\r ')
+          grep -q -E "^= ?${s//./\\.}( |=)" readme.txt
