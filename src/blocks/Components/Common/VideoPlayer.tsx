@@ -2,13 +2,13 @@ import { useMemo } from 'react';
 
 import './style.scss';
 import Video from './Video';
-import isYoutubeURL from '../../../../../wp-utils/v1/isYoutubeURL';
+import isYoutubeURL from 'src/utils/isYoutubeURL';
 import Youtube from './Youtube';
 import isVimeoLink from '../../../utils/isVimeoLink';
 import Style from './Style';
 import Vimeo from './Vimeo';
 import SourceMismatchNotice from './SourceMismatchNotice';
-import generateUniqueID from '../../../../../wp-utils/v1/generateUniqueId';
+import generateUniqueID from 'src/utils/generateUniqueID';
 import useVideoSource from '../../../hooks/useVideoSource';
 import usePlayerLifecycle from '../../../hooks/usePlayerLifecycle';
 import { VideoPlayerAttributes } from '../../../interfaces/MyPlayerInterface';

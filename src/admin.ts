@@ -1,5 +1,5 @@
 import "./admin/style.scss";
-import isYoutubeURL from "../../wp-utils/v1/isYoutubeURL";
+import isYoutubeURL from 'src/utils/isYoutubeURL';
 import isVimeoLink from "./utils/isVimeoLink";
 // import { Chart } from "chart.js";
 (function ($) {

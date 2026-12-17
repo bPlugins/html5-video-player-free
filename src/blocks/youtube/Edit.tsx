@@ -1,5 +1,5 @@
 import EditBlock from "../Components/Backend/EditBlock";
-import isYoutubeURL from "../../../../wp-utils/v1/isYoutubeURL";
+import isYoutubeURL from 'src/utils/isYoutubeURL';
 import type { EditProps } from "../types";
 import { youtubeIcon } from "../constants";
 

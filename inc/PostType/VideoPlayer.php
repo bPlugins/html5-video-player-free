@@ -10,7 +10,6 @@ use H5VP\Helper\Functions as Utils;
 class VideoPlayer
 {
     protected $post_type = 'videoplayer';
-    protected $taxonomy = 'html5_video_tag';
     private static $_instance = null;
 
     public function __construct()

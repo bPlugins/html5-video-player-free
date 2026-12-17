@@ -68,26 +68,6 @@
     }
 }
 
-.h5vp-upgrade-panel {
-    background: #f9f9f9;
-    padding: 10px 15px;
-    border-radius: 3px;
-
-    border: 1px solid rgb(224 189 148);
-
-    h2 {
-        margin-top: 0;
-    }
-
-    .button {
-        border: none;
-
-        &:focus {
-            box-shadow: none !important;
-        }
-    }
-}
-
 .h5vp_player_temp.h5vp_popup_enabled .plyr_wrapper {
     padding: 50px 70px;
     background: rgb(0 0 0 / 82%);

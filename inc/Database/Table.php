@@ -85,23 +85,4 @@ class Table
 
         update_option("{$name}_database_version", $version);
     }
-
-    /**
-     * Drops the table and database option
-     *
-     * @param string $name
-     * @return void
-     */
-    public function drop($name)
-    {
-        global $wpdb;
-
-        $name = esc_sql($this->sanitize_identifier($name));
-
-        // Table names cannot be passed through $wpdb->prepare(); the identifier
-        // is sanitized above. DDL queries are uncacheable by nature.
-        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
-        $wpdb->query("DROP TABLE IF EXISTS $name;");
-        // delete_option("{$name}_database_version");
-    }
 }

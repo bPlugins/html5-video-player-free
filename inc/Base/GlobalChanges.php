@@ -84,6 +84,11 @@ class GlobalChanges
 
     function h5vp_shortcode_button()
     {
+        if (h5vp_tinymce_is_player_screen()) {
+            return;
+        }
+        h5vp_tinymce_editor_assets();
+
         $img = H5VP_PLUGIN_DIR . 'img/icn.png';
         $context = sprintf(
             '<a class="thickbox button" id="h5vp_shortcode_button" title="%s"><img src="%s" alt="" width="20" height="20"> %s</a>',

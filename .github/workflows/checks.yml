@@ -41,3 +41,57 @@ jobs:
         run: |
           s=$(grep -m1 -i 'Stable tag:' readme.txt | sed -E 's/.*:[[:space:]]*//' | tr -d '\r ')
           grep -q -E "^= ?${s//./\\.}( |=)" readme.txt
+
+  phpcs:
+    name: PHPCS (security, database, i18n, PHP 7.4+)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: none
+      - name: Install PHPCS, WordPress Coding Standards and PHPCompatibilityWP
+        run: |
+          composer global config --no-interaction allow-plugins.dealerdirect/phpcodesniffer-composer-installer true
+          composer global require --no-interaction --no-progress wp-coding-standards/wpcs:^3 phpcompatibility/phpcompatibility-wp:"*"
+      - name: Run PHPCS (rules in phpcs.xml.dist)
+        run: "$(composer global config bin-dir --absolute --quiet)/phpcs"
+
+  plugin-check:
+    name: Plugin Check on the release files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: html5-video-player
+      # The build reads the shared bpl-tools library from a sibling folder, at the tag named in readme.txt.
+      - name: Check out bpl-tools at the tag named in readme.txt
+        run: |
+          tag=$(grep -oE 'bpl-tools/tree/v[0-9.]+' html5-video-player/readme.txt | head -1 | sed 's#.*/tree/##')
+          test -n "$tag"
+          git clone --depth 1 --branch "$tag" https://github.com/bPlugins/bpl-tools.git bpl-tools
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer
+      - name: Build
+        working-directory: html5-video-player
+        run: |
+          composer install --no-dev --prefer-dist --no-interaction --no-progress
+          npm ci
+          npx wp-scripts build --webpack-copy-php
+      - name: Copy the files that ship (the INCLUDE and EXCLUDE lists of scripts/zip.js)
+        working-directory: html5-video-player
+        run: |
+          mkdir -p ../dist/html5-video-player
+          node -e "const s=require('fs').readFileSync('scripts/zip.js','utf8');const g=n=>JSON.parse(s.match(new RegExp('const '+n+' = (\\\\[[^\\\\]]*\\\\])'))[1].replace(/'/g,'\"'));console.log(g('INCLUDE').join('\n'));console.error(g('EXCLUDE').join('\n'))" > ../include.txt 2> ../exclude.txt
+          rsync -a --exclude-from=../exclude.txt --files-from=../include.txt -r ./ ../dist/html5-video-player/
+      - uses: wordpress/plugin-check-action@v1
+        with:
+          build-dir: dist/html5-video-player

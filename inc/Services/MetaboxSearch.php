@@ -20,7 +20,7 @@ class MetaboxSearch
 	/**
 	 * Metabox id (the Codestar unique) => the post type it belongs to.
 	 */
-	const BOXES = ['_h5vp_' => 'videoplayer', 'h5vp_playlist' => 'h5vpplaylist'];
+	const BOXES = ['_h5vp_' => 'videoplayer'];
 
 	public function register()
 	{

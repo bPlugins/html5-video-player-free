@@ -6,11 +6,11 @@ import { BlockControls, InspectorControls } from "@wordpress/block-editor";
 
 import BControls from "./BControls";
 import Settings from "./Tabs/General/Settings";
-import panelBodyController from "../../../../../wp-utils/v1/panelBodyController";
+import panelBodyController from 'src/utils/panelBodyController';
 
 import RefactorDataStructure from "./RefactorDataStructure";
 
-import isYoutubeURL from "../../../../../wp-utils/v1/isYoutubeURL";
+import isYoutubeURL from 'src/utils/isYoutubeURL';
 import { extractFileNamesWithoutExtension } from "../../../public/MyPlayer";
 
 import isVimeoLink from "../../../utils/isVimeoLink";

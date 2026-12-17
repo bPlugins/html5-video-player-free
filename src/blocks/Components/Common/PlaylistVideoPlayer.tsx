@@ -1,7 +1,7 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { PlaylistVideo, PlaylistRuntimeOptions } from "src/blocks/playlist/types";
 import MyPlayer from "src/public/MyPlayer";
-import isYoutubeURL from "../../../../../wp-utils/v1/isYoutubeURL";
+import isYoutubeURL from 'src/utils/isYoutubeURL';
 import isVimeoLink from "src/utils/isVimeoLink";
 import UpNextCountdown from "./playlist/UpNextCountdown";
 import { formatDuration, setCachedDuration } from "./playlist/useVideoDuration";

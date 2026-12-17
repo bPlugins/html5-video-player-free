@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { TextControl, SelectControl, PanelBody, RangeControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 
-import isYoutubeURL from "../../../../../../../wp-utils/v1/isYoutubeURL";
+import isYoutubeURL from 'src/utils/isYoutubeURL';
 import Notice from "./../../../../../../../bpl-tools/Components/Notice";
 import BToggleControl from "../../BToggleControl";
 import { helpText } from "../../../../../utils/constant";

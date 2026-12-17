@@ -14,6 +14,20 @@ class H5VP_Block
         add_action('enqueue_block_assets', [$this, 'enqueue_script']);
         add_action('enqueue_block_assets', [$this, 'localize_audio_block']);
         add_action('enqueue_block_assets', [$this, 'localize_playlist_block']);
+        add_filter('rest_request_before_callbacks', [$this, 'no_lookups_in_block_renderer'], 10, 3);
+    }
+
+    /**
+     * The block editor's server-side preview (GET /wp/v2/block-renderer/html5-player/...) renders a player from
+     * attributes sent with the request, not from a saved post. Like Live Preview, it stores nothing: no Vimeo
+     * thumbnail transient and no cached video id. Published pages keep caching as before.
+     */
+    public function no_lookups_in_block_renderer($response, $handler, $request)
+    {
+        if ($request instanceof \WP_REST_Request && 0 === strpos($request->get_route(), '/wp/v2/block-renderer/html5-player/')) {
+            add_filter('h5vp_store_lookups', '__return_false');
+        }
+        return $response;
     }
 
     function register_block()
@@ -108,7 +122,6 @@ class H5VP_Block
         $get_option = h5vp_get_option();
 
         $localize_data = [
-            'siteUrl' => site_url(),
             'userId' => get_current_user_id(),
             'pauseOther' => (bool) \H5VP\Helper\Functions::getOptionDeep("h5vp_option", "h5vp_pause_other_player", false),
             'plugin_url' => H5VP_PLUGIN_DIR,

@@ -29,7 +29,9 @@ function h5vp_tinymce_player_list()
 	$myposts = get_posts($args);
 	foreach ($myposts as $post):
 		setup_postdata($post);
-		$list[$post->ID] = array('val' => $post->ID, 'title' => esc_html($post->post_title));
+		// Plain text: the list builds each option with jQuery .text(), which escapes it. Titles saved by users without
+		// unfiltered_html are stored with entities (&amp;), so they are decoded first instead of being escaped a second time.
+		$list[$post->ID] = array('val' => $post->ID, 'title' => html_entity_decode(wp_strip_all_tags($post->post_title), ENT_QUOTES, get_bloginfo('charset')));
 	endforeach;
 
 	echo wp_json_encode($list); //Send to Option List ( Array )
@@ -55,25 +57,30 @@ function h5vp_tinymce_register_assets()
 add_action('admin_init', 'h5vp_tinymce_register_assets');
 
 /*-------------------------------------------------------------------------------*/
-/*   Editor Assets — classic post editor only, for non-videoplayer post types.
-/*   Uses the current screen instead of matching against $_SERVER['REQUEST_URI'].
+/*   Editor Assets — only where a classic editor prints its media buttons (the
+/*   "Html5 video player" button sits there), never on the player's own screen.
+/*   Called by \H5VP\Base\GlobalChanges::h5vp_shortcode_button().
 /*-------------------------------------------------------------------------------*/
 function h5vp_tinymce_editor_assets()
 {
-	$screen = get_current_screen();
-	if (!$screen || 'post' !== $screen->base) {
-		return;
-	}
-	if ('videoplayer' === $screen->post_type) {
-		return;
-	}
-
 	wp_enqueue_style('h5vp-tinymcecss');
 	wp_enqueue_script('h5vp-tinymcejs');
 
-	add_action('admin_footer', 'h5vp_tinymce_popup_content');
+	if (!has_action('admin_footer', 'h5vp_tinymce_popup_content')) {
+		add_action('admin_footer', 'h5vp_tinymce_popup_content');
+	}
 }
-add_action('current_screen', 'h5vp_tinymce_editor_assets');
+
+/**
+ * Whether the current admin screen is the player's own edit screen, where the button is not offered.
+ *
+ * @return bool
+ */
+function h5vp_tinymce_is_player_screen()
+{
+	$screen = function_exists('get_current_screen') ? get_current_screen() : null;
+	return $screen && 'videoplayer' === $screen->post_type;
+}
 
 /*-------------------------------------------------------------------------------*/
 /*   Popup Content — registered to admin_footer only by h5vp_tinymce_editor_assets()

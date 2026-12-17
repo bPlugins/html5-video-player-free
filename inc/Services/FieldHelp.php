@@ -19,7 +19,7 @@ class FieldHelp
 	/**
 	 * Settings screens this applies to (Codestar unique ids).
 	 */
-	const SCREENS = ['_h5vp_', 'h5vp_quick', 'h5vp_option', 'h5vp_playlist', 'h5vp_playlist_options'];
+	const SCREENS = ['_h5vp_', 'h5vp_quick', 'h5vp_option'];
 
 	/**
 	 * Field types that only show something and have no value to explain.

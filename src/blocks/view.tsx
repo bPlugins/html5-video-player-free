@@ -2,7 +2,7 @@
 import { version } from "react-dom"; // don't remove it, to add react-dom as dependency on view.asset.php, this line is crucial
 
 import VideoPlayer from "./Components/Common/VideoPlayer";
-import isYoutubeURL from "../../../wp-utils/v1/isYoutubeURL";
+import isYoutubeURL from 'src/utils/isYoutubeURL';
 import isVimeoLink from "../utils/isVimeoLink";
 import { watchReservedSpace } from "../public/reservedSpace";
 import { playMounted, whenNearViewport } from "../utils/lazyMount";

@@ -581,7 +581,7 @@ class VideoPlayer extends Widget_Base
 		$this->add_control(
 			'download',
 			[
-				'label' => __('Downlaod', 'html5-video-player'),
+				'label' => __('Download', 'html5-video-player'),
 				'type' => Controls_Manager::SWITCHER,
 				'return_value' => 'download',
 				'separator' => 'before',

@@ -69,7 +69,7 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
                     {
                         num: 2,
                         title: 'Upload & Configure',
-                        body: 'Add video sources, adjust dimensions, player theme colors, and setup features.'
+                        body: 'Add the video source and thumbnail, then set the width, alignment, controls and playback options.'
                     },
                     {
                         num: 3,
@@ -130,19 +130,30 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
                     },
                     {
                         num: 3,
-                        title: 'Select Video/Player',
-                        body: 'Input your video URL, or select a pre-configured video player ID from the dropdown list.'
+                        title: 'Select Video',
+                        body: 'Paste a video URL or ID, or pick a video from the media library.'
                     },
                     {
                         num: 4,
-                        title: 'Style & Save',
-                        body: 'Use the Style tab to adjust margins, background color, responsive visibility, and save your changes.'
+                        title: 'Set Options & Save',
+                        body: 'Set the controls and playback options, then save. Margins and visibility are in Elementor\'s Advanced tab.'
                     }
                 ]
             }
         ]
     },
     changelogs: [
+        {
+            version: '2.15.2 - 17 Dec, 2026',
+            type: 'fix',
+            list: [
+                '<strong>Security:</strong> The block editor\'s server-side preview of a player stores no cache entries or transients',
+                '<strong>Fixed:</strong> Ads stay off in the block editor as well; the free version has no ads',
+                '<strong>Fixed:</strong> The Welcome steps describe only what the free version can do, and Guided Setup has no locked rows',
+                '<strong>Improved:</strong> The classic editor\'s player button loads its files only where it is shown, and player titles show correctly in its list',
+                '<strong>Improved:</strong> The build needs only bpl-tools, ships the licence notices of its libraries, and unused code is removed'
+            ]
+        },
         {
             version: '2.15.1 - 17 Dec, 2026',
             type: 'fix',

@@ -23,7 +23,8 @@ function h5vp_uninstall_site()
 {
     global $wpdb;
 
-    // Keep everything when the Pro version is present (shared options, "videoplayer" posts and
+    // Keep everything when the Pro version is present: it uses the same options, "videoplayer" posts and
+    // video table.
     if (!function_exists('is_plugin_active')) {
         require_once ABSPATH . 'wp-admin/includes/plugin.php';
     }

@@ -14,7 +14,7 @@ import { ColorControl } from "../../../../bpl-tools/Components/ColorControl/Colo
 import { InlineMediaUpload } from "../../../../bpl-tools/Components/MediaControl/MediaControl";
 import PremiumPanel from "../../../../bpl-tools/ProControls/PremiumPanel";
 import CopyShortcode from "../Components/Backend/CopyShortcode";
-import panelBodyController from "../../../../wp-utils/v1/panelBodyController";
+import panelBodyController from 'src/utils/panelBodyController';
 
 import { mediaIcon, skinIcon, playbackIcon, controlsIcon, dimensionsIcon, colorsIcon } from "./icons";
 

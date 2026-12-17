@@ -177,6 +177,9 @@ class MyPlayer extends EventEmitter {
         draft.speed = { options: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2] };
       }
 
+      // Ads are a Pro feature: the free player never loads an ad SDK, even for a block saved with Pro.
+      draft.ads = { enabled: false };
+
       // Fullscreen
       draft.fullscreen = { container: ".plyr_wrapper", iosNative: true };
 
@@ -588,7 +591,7 @@ class MyPlayer extends EventEmitter {
 
     // Block playback in wp-admin
     this.player.on("play", () => {
-      if (window.location.pathname.includes("/wp-admin")) {
+      if (this.isBackend || document.body.classList.contains("wp-admin")) {
         this.player.pause();
         this.player.currentTime = 0;
       }
