@@ -28,7 +28,7 @@ function h5vp_uninstall_site()
         require_once ABSPATH . 'wp-admin/includes/plugin.php';
     }
     $pro_plugin = 'html5-video-player-pro/html5-video-player.php';
-    if (is_plugin_active($pro_plugin) || file_exists(WP_PLUGIN_DIR . '/' . $pro_plugin)) {
+    if (is_plugin_active($pro_plugin) || array_key_exists($pro_plugin, get_plugins())) {
         return;
     }
 
@@ -47,6 +47,7 @@ function h5vp_uninstall_site()
         'h5vp_videos_database_version', // Custom table schema version.
         'h5vp_onboarding_completed',    // Guided-setup completion marker.
         'h5vp_onboarding_redirect',     // Guided-setup one-time redirect flag.
+        'h5vp_db_version',              // Version of the last database upgrade.
     ];
     foreach ($options as $option) {
         delete_option($option);
@@ -60,6 +61,16 @@ function h5vp_uninstall_site()
     );
     foreach ($propagans as $option) {
         delete_option($option);
+    }
+
+    // Cached YouTube/Vimeo titles and Vimeo thumbnails (transients and their timeouts).
+    foreach (['h5vp_yt_', 'h5vp_vimeo_'] as $prefix) {
+        $like = $wpdb->esc_like('_transient_' . $prefix) . '%';
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        $transients = $wpdb->get_col($wpdb->prepare("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s", $like));
+        foreach ($transients as $transient) {
+            delete_transient(substr($transient, strlen('_transient_')));
+        }
     }
 
     // 3. Delete every "videoplayer" custom post type entry (and its post meta).
@@ -81,6 +92,11 @@ function h5vp_uninstall_site()
         foreach ($category_ids as $category_id) {
             wp_delete_term((int) $category_id, 'h5vp_video_cat');
         }
+    }
+
+    // Notice and banner dismissals stored per user.
+    foreach (['h5vp_dismissed_video_shortcode_notice', 'h5vp_dismissed_onboarding_notice', 'h5vp_promo_banner_dismissed_permanent'] as $meta_key) {
+        delete_metadata('user', 0, $meta_key, '', true);
     }
 
     // 4. Drop the custom videos table.

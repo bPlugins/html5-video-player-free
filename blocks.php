@@ -33,7 +33,7 @@ if (!class_exists(__NAMESPACE__ . '\H5VP_Block')) {
             $defer = ['strategy' => 'defer', 'in_footer' => false];
 
             wp_register_script('h5vp-plyr', plugin_dir_url(__FILE__) . 'public/js/plyr-v3.8.4.polyfilled.js', [], H5VP_VER, $defer);
-            wp_register_script('bplugins-hls', plugin_dir_url(__FILE__) . 'public/js/hls.min.js', [], '1.7.0', $defer);
+            wp_register_script('bplugins-hls', plugin_dir_url(__FILE__) . 'public/js/hls.min.js', [], '1.7.5', $defer);
             // No wp-util: the front-end bundle never calls wp.ajax, and wp-util pulled jQuery, jQuery Migrate and Underscore onto every page with a player.
             wp_register_script('h5vp-view', plugin_dir_url(__FILE__) . 'build/blocks/view.js', ['react', 'react-dom', 'h5vp-plyr'], $this->asset_version('blocks/view'), $defer);
             wp_register_script('h5vp-blocks', plugin_dir_url(__FILE__) . 'build/blocks/blocks.js', [], $this->asset_version('blocks/blocks'), false);
@@ -110,7 +110,7 @@ if (!class_exists(__NAMESPACE__ . '\H5VP_Block')) {
                 'plugin_url' => H5VP_PLUGIN_DIR,
                 'brandColor' => $get_option('h5vp_player_primary_color', '#00b2ff'),
                 'iconUrl' => H5VP_PLUGIN_DIR . 'img/plyr.svg',
-                'hlsUrl' => plugin_dir_url(__FILE__) . 'public/js/hls.min.js',
+                'hlsUrl' => plugin_dir_url(__FILE__) . 'public/js/hls.min.js?ver=1.7.5',
                 'postId' => is_singular() ? (int) get_the_ID() : 0,
                 // Shown on a player whose video file can't be loaded (src/utils/mediaError.ts).
                 'mediaError' => [

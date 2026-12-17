@@ -72,7 +72,6 @@ class VideoPlayer
                 ),
                 'public' => false,
                 'show_ui' => true,
-                'menu_position' => 14,
                 'menu_icon' => H5VP_PLUGIN_DIR . 'admin/img/logo.svg',
                 'has_archive' => false,
                 'hierarchical' => false,
@@ -80,8 +79,11 @@ class VideoPlayer
                 'rewrite' => false,
                 'show_in_rest' => true,
                 'supports' => array('title', 'editor'),
-                'template' => [['html5-player/parent']],
-                'template_lock' => 'all',
+                // A new player starts with the player block. The post is not
+                // locked, so other blocks can be added too; only the player
+                // block itself cannot be removed by mistake. [html5_video id]
+                // renders only the player block.
+                'template' => [['html5-player/parent', ['lock' => ['remove' => true]]]],
             )
         );
     }

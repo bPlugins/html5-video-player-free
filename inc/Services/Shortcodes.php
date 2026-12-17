@@ -37,7 +37,7 @@ class Shortcodes
       case 'publish':
         return $this->video_player_shortcode_content($post, $isGutenberg);
       case 'private':
-        if (current_user_can('read_private_posts')) {
+        if (current_user_can('read_post', $post->ID)) {
           return $this->video_player_shortcode_content($post, $isGutenberg);
         }
         return '';
@@ -56,9 +56,12 @@ class Shortcodes
   public function video_player_shortcode_content($post, $isGutenberg)
   {
     if ($isGutenberg) {
-      $blocks = parse_blocks($post->post_content);
-      if (isset($blocks[0])) {
-        return render_block($blocks[0]);
+      // The player post is no longer locked to one block, so render only
+      // this plugin's own player block (the first one), never other blocks.
+      foreach (parse_blocks($post->post_content) as $block) {
+        if (!empty($block['blockName']) && strpos($block['blockName'], 'html5-player/') === 0) {
+          return render_block($block);
+        }
       }
       return null;
     }

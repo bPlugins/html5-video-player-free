@@ -1,8 +1,8 @@
 === HTML5 Video Player – embed fast, responsive videos with ease ===
 Contributors: bplugins, abuhayat, freemius, shamim10, farazi1
 Tags: html5 video player, mp4 player, plyr, video, video player
-Tested up to: 7.1
-Stable tag: 2.15.0
+Tested up to: 7.2
+Stable tag: 2.15.1
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -207,60 +207,51 @@ Please report security bugs found in the source code of the HTML5 Video Player p
 
 == Source Code ==
 
-You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
-[**HTML5 Video Player on GitHub**](https://github.com/bPlugins/html5-video-player-free)
+The full, human-readable source code of this plugin (including the React/TypeScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/html5-video-player-free (release tag `v2.15.1`: https://github.com/bPlugins/html5-video-player-free/releases/tag/v2.15.1). You can report bugs and contribute there too.
+
+How to build it:
+
+1. The plugin uses the shared library bpl-tools 2.3.0 (GPL-2.0-or-later, https://github.com/bPlugins/bpl-tools/tree/v2.3.0) for its admin dashboard and some editor controls. Place it in `wp-content/plugins/bpl-tools`, next to this plugin (`wp-content/plugins/html5-video-player`).
+2. In the plugin folder run `npm ci`, then `npm run build`. This compiles `src/` into `build/`, makes the translation files and the zip.
 
 == Third-Party Libraries ==
 
-This plugin bundles the following third-party library:
-
-= Codestar Framework =
-
-* **Source:** [http://codestarframework.com/](http://codestarframework.com/)
-* **GitHub:** [https://github.com/Codestar/codestar-framework](https://github.com/Codestar/codestar-framework)
-* **License:** GPLv2 or later – [https://github.com/Codestar/codestar-framework/blob/master/LICENSE](https://github.com/Codestar/codestar-framework/blob/master/LICENSE.md)
-* **Purpose:** Provides the options framework for the plugin's settings and shortcode generator.
-
-**Plyr**
-- Version: 3.8.4
-- Purpose: Provides the customizable HTML5, YouTube, and Vimeo media player interface used to render videos.
-- License: MIT
-- Website: https://plyr.io
-- Source code: https://github.com/sampotts/plyr
-- Bundled file: public/js/plyr-v3.8.4.polyfilled.js
-
-**hls.js**
-- Version: 1.7.0
-- Purpose: Adds HLS (.m3u8) streaming playback with automatic quality levels; only loaded on pages that actually contain an HLS source.
-- License: Apache-2.0
-- Website: https://github.com/video-dev/hls.js
-- Bundled file: public/js/hls.min.js
-
-= bpl-tools =
-* Source / GitHub: https://github.com/bPlugins/bpl-tools
-* License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
-* Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made
-
-= Freemius SDK =
-
-* **Source:** [https://freemius.com/](https://freemius.com/)
-* **GitHub:** [https://github.com/Freemius/wordpress-sdk](https://github.com/Freemius/wordpress-sdk)
-* **License:** GPLv3 – [https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt](https://github.com/Freemius/wordpress-sdk/blob/master/LICENSE.txt)
-* **Purpose:** Provides opt-in usage tracking and analytics to help improve the plugin.
+* **Plyr 3.8.4** – the video player interface. Source: https://github.com/sampotts/plyr. License: MIT. `public/js/plyr-v3.8.4.polyfilled.js` is the official `dist/plyr.polyfilled.min.js` of Plyr 3.8.4 with a small bPlugins security patch, described in the comment at the top of the file: menu labels that contain `<` are written as text instead of HTML, Vimeo caption cues are parsed with an inert DOMParser, and the player keeps its own copy in `window.h5vpPlyr` so it does not replace another plugin's Plyr.
+* **hls.js 1.7.5** – HLS (.m3u8) streaming. Source: https://github.com/video-dev/hls.js. License: Apache-2.0. `public/js/hls.min.js` is the official `dist/hls.min.js` of the hls.js 1.7.5 npm package, unchanged except that the source map comment is removed. It is only loaded on pages that contain an HLS source.
+* **Codestar Framework 2.3.1** – the options framework of the player settings, Quick Player and Settings screens. Source: https://github.com/Codestar/codestar-framework. License: GPL-2.0-or-later. Only the fields this plugin uses are included, Font Awesome 5.15.4 (Font Awesome Free License: icons CC BY 4.0, code MIT) is bundled in `vendor/codestar-framework/assets/vendor/fontawesome`, and nothing is loaded from other servers (no Google Fonts, no CDN files).
+* **bpl-tools 2.3.0** – bPlugins' shared library for the admin dashboard and editor controls. Source: https://github.com/bPlugins/bpl-tools/tree/v2.3.0. License: GPL-2.0-or-later. Compiled into `build/`.
+* **Freemius WordPress SDK 2.13.5** – opt-in usage data and the upgrade/checkout flow. Source: https://github.com/Freemius/wordpress-sdk. License: GPL-3.0. In `vendor/freemius/wordpress-sdk`.
+* **React Router 6.30.3** (MIT, https://github.com/remix-run/react-router), **Immer 10.2.0** (MIT, https://github.com/immerjs/immer), **lucide-react 0.539.0** (ISC, https://github.com/lucide-icons/lucide) and **bp-utils 0.0.13** (MIT, https://github.com/shehabulislam/bp-utils) – compiled into `build/`.
 
 == External Services ==
 
-This plugin connects to the following third-party services:
+This plugin connects to the services below. No fonts, images or scripts are loaded from bPlugins or any CDN: the dashboard's logo, banner, plans and "Our Plugins" list are bundled with the plugin.
 
-= YouTube oEmbed =
-When you save a video player whose source is a YouTube URL, the plugin sends the video ID to YouTube's public oEmbed endpoint (`https://www.youtube.com/oembed`) to fetch the video's title for display in the admin list and Video Manager. No personal data is sent — only the video ID. This request is cached for 24 hours and is not made on page views by site visitors. YouTube Terms of Service: https://www.youtube.com/t/terms
+= YouTube =
+When a player uses a YouTube video, the page first shows the video's thumbnail from YouTube's image server (`https://i.ytimg.com/vi/{video id}/hqdefault.jpg`); the visitor's browser sends its IP address and browser details to YouTube when the thumbnail loads. When the visitor presses play, the YouTube player (`https://www.youtube.com/iframe_api` and the embedded video from youtube.com or youtube-nocookie.com) is loaded, and the player asks noembed.com for the video's title (`https://noembed.com/embed?url=...`, the video address is sent). When an editor saves a player with a YouTube source, the site's server sends the video ID to YouTube's oEmbed endpoint (`https://www.youtube.com/oembed`) to get the title for the admin list; the answer is cached for 24 hours.
+YouTube Terms of Service: https://www.youtube.com/t/terms – Google Privacy Policy: https://policies.google.com/privacy
+noembed.com: https://noembed.com/ (no separate terms or privacy policy are published; the service only receives the video address and the visitor's IP address)
 
-= Vimeo API =
-When you save a video player whose source is a Vimeo URL, the plugin sends the video ID to Vimeo's public oEmbed-style endpoint (`https://vimeo.com/api/v2/video/{id}.json`) to fetch the video's title, the same way as above. Vimeo Terms of Service: https://vimeo.com/terms
+= Vimeo =
+When a player uses a Vimeo video, the site's server asks Vimeo for the video's thumbnail (`https://vimeo.com/api/v2/video/{id}.json`, with `https://vimeo.com/api/oembed.json` as the fallback) the first time the player is shown, and caches the answer for a week. Only the video ID is sent, from the server, not the visitor's browser. The visitor's browser then loads the thumbnail image from Vimeo's image server, and the Vimeo player (`https://player.vimeo.com`, which may also ask `https://vimeo.com/api/oembed.json` for the poster) when the visitor presses play. When an editor saves a player with a Vimeo source, the server sends the video ID to `https://vimeo.com/api/v2/video/{id}.json` to get the title for the admin list; the answer is cached for 24 hours.
+Vimeo Terms of Service: https://vimeo.com/terms – Vimeo Privacy Policy: https://vimeo.com/privacy
+
+= Freemius =
+The Freemius SDK shows an opt-in screen after activation. Only if the site owner opts in, it sends the site's address, WordPress and PHP versions, plugin version, the admin's name and email and plugin events (activation, deactivation, uninstall) to Freemius. If the owner skips, nothing is sent. Buying the Pro version on the Pricing page opens Freemius checkout (`https://checkout.freemius.com`) in a new tab only after a click.
+Freemius Terms: https://freemius.com/terms/ – Freemius Privacy Policy: https://freemius.com/privacy/
+
+= Live demos on the dashboard page =
+The Demos tab of the admin-only dashboard links to live demos on wpvideoplayer.com. Nothing is loaded from the demo site inside WordPress; a demo opens in a new tab only when you click its link, and the demo site then receives your IP address and browser details. wpvideoplayer.com is run by bPlugins.
+Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugins.com/privacy-policy/
 
 == Changelog ==
 
+= 2.15.1 - 17 December, 2026 =
+* **Security:** Stricter permission checks for the plugin's settings tools, shortcodes and saved videos
+* **Improved:** Nothing is loaded from other servers in the admin (fonts, icons, images, plans); hls.js updated to 1.7.5
+* **Improved:** The player post is no longer locked to one block; the admin menu keeps WordPress's default position
+* **Removed:** The ended Black Friday banner and page, and the unused extension manager
+* **Fixed:** Uninstall (when you choose to delete data) also removes the plugin's cached video data and notice settings
 
 = 2.15.0 - 02 Dec, 2026 =
 * **New:** Live Preview in the player editor, with a Device Preview window for desktop, tablet and mobile
@@ -313,282 +304,4 @@ When you save a video player whose source is a Vimeo URL, the plugin sends the v
 * **Fixed:** The download button color
 * **Fixed:** A narrower, centered player briefly showed at full width while loading (Elementor)
 
-= 2.13.1 - 16 September, 2026 =
-* **Fix:** The Elementor widget did not appear in the Elementor editor.
-
-= 2.13.0 - 22 August, 2026 =
-* Added: Video Playlist block — simple list layout, auto-play next with a 5-second "Up Next" countdown, duration badges, custom thumbnails, and Library/YouTube/Vimeo sources
-* Added: Audio Player block with four skins (Modern Bar, Waveform, Podcast Card, Compact Pill), plus playback speed, 10-second skip, volume, download, and title/artist/artwork fields
-* Added: HLS (`.m3u8`) streaming with automatic quality levels
-* Added: Subtitle/caption support — attach a `.vtt` track with your own language label from the block editor, the classic metabox, the `[video_player]` shortcode or Elementor
-* Added: Player alignment (left/center/right) in the block editor, the classic metabox, the Quick Player settings, the shortcode and Elementor
-* Added: Preload option (none/metadata/auto), moved down from the Pro version
-* Added: "Allow Inline Playback on iOS" option, moved down from the Pro version
-* Fixed: the Elementor widget never rendered a player inside the Elementor editor preview
-* Fixed: block-level classes and styles were dropped from the video block's front-end markup, because the wrapper emitted two `class` attributes and the browser kept only one
-* Fixed: a poster image passed to the player was ignored unless it was re-applied by hand after the player was created
-* Improved: the block's "Choose a Video Type" screen now uses icon cards for Video, YouTube, Vimeo and Audio instead of plain buttons
-* Improved: the video block's start screen now supports drag-and-drop uploads, the media library and pasting a URL, all in one place
-* Improved: player, poster, thumbnail and artwork URLs are now sanitized before rendering
-* Changed: the "Delete data during uninstall" option moved to a new storage key — if you had it switched on, switch it on again after updating
-
-= 2.12.0 - 3 August, 2026 =
-* Added: Extensions & Modules manager for managing plugin add-ons
-* Added: Guided setup wizard shown after activation — walks you through choosing an editor, setting player defaults, and creating your first player
-* Added: "Guided Setup" link in the plugin dashboard so you can re-run it any time
-* Improved: Site-wide settings changes now require the manage_options capability
-
-= 2.11.4 - 11 July, 2026 =
-* Update: Freemius WordPress SDK
-
-= 2.11.3 - 16 June, 2026 =
-* Improved: Updated admin dashboard design
-* Improved: Removed unused code, dead asset registrations, and leftover images
-* Improved: Code quality and general maintenance
-* Fixed: Custom poster not showing for Vimeo player
-
-= 2.11.2 - 20 May, 2026 =
-* Fixed: Player does not showing
-* Fixed: Block encounter error
-
-= 2.11.1 - 18 May, 2026 =
-* Removed: Locked premium-only fields
-* Improved: Security hardening for video data storage and AJAX request handling
-* Improved: Code cleanup — removed unused code
-
-= 2.11.0 - 26 Apr, 2026 =
-* New: Added 6 Skin (Default, Stacked, Modern, Floating Pill, Classic Minimal, Stacked Dual-Row, Modern Mobile Stack) (Pro)
-* New: Email Capture (Default, Mailchimp, MailerLite, ActiveCampaign, Webhook, FluentCRM) (Pro)
-* New: Save State option in Classic Shortcode Generator
-* Update: Added Popup options in Classic Shortcode Generator
-* Fixed: Watermark issue
-
-
-= 2.10.1 - 05 Apr, 2026 =
-* Improved: PHP Compatibility
-* Fixed: Security Vulnerabilities
-* Fixed: Video Fullscreen Orientation on mobile (Only the last video works correctly)
-* Fixed: Duplicate caption for vimeo video
-* Improved Code
-
-= 2.10.0 - 15 Mar, 2026 =
-* New: Add logo in admin menu
-* New: Add Presets
-* Update: Freemius SDK
-
-= 2.9.1 - 05 Mar, 2026 =
-* Fixed: Cross origin issue
-
-= 2.9.0 - 03 Mar, 2026 =
-* New: Integrate Google Analytics GA4 (Premium)
-* Fixed: Duplicate Video Player
-* Update: Help & Demo page
-* Update: Move shortcode area to top
-
-= 2.8.1 - 18 Feb, 2026 =
-* Fixed: crashed the WooCommerce order view page
-* Fixed: Loading your CSS everywhere.
-
-= 2.8.0 - 17 Feb, 2026 =
-* New: Custom Play Button (Premium)
-* New: Display video based on user role — logged-in users, logged-out users, or everyone (Premium).
-* New: Edit Icon in toolbar to change/upload new video
-* Update: Icons before each PanelBody title in the Gutenberg block
-* Update: Help text for control fields
-* Update: Remove Extra menus (affiliate, contact)
-* Update: Move the shortcode area from the top to the right in the classic editor
-* Update: SVG icons now loading from the self-host
-* Improved: Gutenberg Block Settings UI
-* Improved: Classic Shortcode Generator UI
-* Improved: Overall UI consistency and clarity
-* Fixed: Analytics issue and added new information to get accurate analytics
-* Fixed: Play/Pause icon does not work in playlist video list
-* Fixed: hasBtn enable/disable getting error on block (Popup)
-
-
-= 2.7.2 - 25 Oct, 2025 =
-* Fixed: Stream Video does not play on iPhone (Premium)
-* Update: Dashboard
-* Feature: Change Brand Color
-
-= 2.7.1 - 24 Sep, 2025 =
-* Fixed: Stream video does not play on playlist
-
-= 2.7.1 - 16 Aug, 2025 =
-* Fixed: Video does not play when Gutenberg plugin installed
-
-
-= 2.7.0 - 12 Aug, 2025 =
-* Fixed: Elementor issue
-* Fixed: Box shadow in progressbar
-* New Page: Dashboard
-* New Block: Vimeo Player
-* New Block: Youtube Player
-* Improved: Code
-
-= 2.6.2 - 3 July, 2025 =
-* Fixed: Not initialized properly when metadata is set to none
-* Feature: Hide/Encoded Stream Video URL
-
-= 2.6.1 - 26 May, 2025 =
-* Fixed: Error on update Ratio
-
-= 2.6.0 - 23 May, 2025 =
-* Feature: Index video on google
-* Feature: Autoplay when visible on Screen (Elementor) - (Premium)
-* Security: Improved Security
-* Update: WordPress SDK
-
-= 2.5.39 - 8 May, 2025 =
-* Fixed: progressbar does not update
-* Fixed: Function _load_textdomain_just_in_time was called incorrectly.
-
-= 2.5.38 - 27 Jan, 2025 =
-* Update: Freemius SDK Update
-
-= 2.5.37 - 18 Jan, 2025 =
-* Fixed: Undefined array key â€œpasswordProtectedâ€
-
-= 2.5.36 - 11 Jan, 2025 =
-* Fixed: Vulnerability
-
-= 2.5.35 - 4 Sep, 2024 =
-* Improved: Security
-
-= 2.5.34 - 24 Aug, 2024 =
-* Fixed: Video only showing  for administrator
-
-= 2.5.33 - 22 Aug, 2024 =
-* Fixed: Security Issue
-
-= 2.5.32 - 3 Aug, 2024 =
-* Tried to Fixed: Unknown Error when activate (not for everyone)
-
-= 2.5.31 - 29 July, 2024 =
-* Improved: Removed extra code
-
-= 2.5.30 - 23 June, 2024 =
-* Fixed: brand color
-* Fixed: Caption font-size
-
-= 2.5.28 - 17 March, 2024 =
-* Improved: Password Protected
-* Fixed: Thumbnail on Safari
-
-= 2.5.27 - 4 Feb, 2024 =
-* Improved: Security issues
-
-= 2.5.26 - 24 Jan, 2024 =
-* Fixed: aws.png not found in backend
-
-= 2.5.25 - 23 Jan, 2024 =
-* Improved: Security
-
-= 2.5.24 - 11 Jan, 2024 =
-* Fixed: Removed CDN URL
-
-= 2.5.23 - 9 Jan, 2024 =
-* Fixed: 404 not found
-
-= 2.5.22 -27 Dec, 2023 =
-* Fixed: Undefined property: stdClass::$plan_id
-
-= 2.5.21 - 25 Dec, 2023 =
-* Fixed: download button
-* Fixed: 404 not found error
-
-= 2.5.20 - 24 Dec, 2023 =
-* Fixed: Added Quick Player
-
-= 2.5.19 - 30 Nov, 2023 =
-* Fixed: AWS picker is not working
-
-= 2.5.17 - 24 Nov, 2023 =
-* Feature: Set Default Ratio
-
-= 2.5.15 - 28 Sep, 2023 =
-* fixed: str_contains issue
-
-= 2.5.14 - 24 Sep, 2023 =
-* Improved: Autoplay in all devices
-
-= 2.5.13 - 23 Sep, 2023 =
-* Fix the aspect ratio issue
-
-= 2.5.12 - 22 Sep, 2023 =
-* Fix the iOS video height issue.
-
-= 2.5.8 - 29/09/2022 =
-* issue fixed: autoplay on mobile
-
-= 2.5.7 - 22/08/2022 =
-* Codestar framework updated
-
-= 2.5.6 - 16/04/2022 =
-* Added an option to pause other players on play video
-
-= 2.5.5 - 16/04/2022 =
-* pause other players on play
-
-= 2.5.4 - 23/03/2022 =
-* Solved the fullscreen issue on Safari
-
-= 2.5.3 - 22/03/2022 =
-* rotate screen automatically when entering fullscreen
-
-= 2.5.2 - 08/02/2022 =
-* option to disable [video] shortcode to avoid conflict
-
-= 2.5.0 - 08/02/2022 =
-* removed black background before load.
-
-= 2.4.9 =
-* Removed unnecessary text
-
-= 2.4.6 =
-* Fixed Elementor Addon mobile issue
-
-= 2.4.5 =
-* Option to disable Gutenberg shortcode generator
-
-= 2.4.3 =
-* Fullscreen issue fixed.
-
-= 2.4.1 =
-* Advanced Shortcode Generator
-
-= 2.3.7 =
-* Ability To Customize ALL Controls
-* Added Elemenotor Addons
-* Added Gutenberg Block
-* Improved code quality
-* Fixed Security issue
-
-= 1.5.0 =
-* Added Fast Forward Button
-* Added Fast Rewind Button
-* Added Fast Reset Button
-* Fixed a minor bug
-
-= 1.4 =
-* Fix Volume issue
-* Enable Direct Download with file name.
-* Improved performance
-
-= 1.3 =
-* Add support for Gutenberg Block
-
-= 1.2 =
-* Add modern player skin
-* Improved performance
-
-= 1.1 =
-* Fix player position issue
-
-= 1.0 =
-* Initial Release
-
-== Upgrade Notice ==
-
-= 2.11.1 =
-The [video] shortcode has been removed. If you embedded players using [video], switch to the [video_player] shortcode or the HTML5 Video Player block. Existing [video_player] shortcodes and Gutenberg blocks are unaffected.
+The changes in 2.13.1 and earlier are in changelog.txt in the plugin folder.

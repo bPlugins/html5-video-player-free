@@ -133,7 +133,9 @@ class Block
         $quick = h5vp_get_option('h5vp_quick');
         $get_attr = $this->get_attr($attrs);
 
-        $block_name = $get_attr('source', 'library') == 'library' ? 'video' : $get_attr('source', 'library');
+        // Only the player blocks this plugin registers can be built from the shortcode's "source".
+        $source = $get_attr('source', 'library');
+        $block_name = in_array($source, ['youtube', 'vimeo'], true) ? $source : 'video';
         // A shortcode-supplied width flows into an inline CSS value; constrain
         // it to a number with an explicit unit, falling back to a responsive
         // 100% when it is unset or malformed.
@@ -176,7 +178,7 @@ class Block
         $block = [
             'blockName' => "html5-player/$block_name",
             'attrs' => [
-                "provider" => $get_attr('source'),
+                "provider" => in_array($source, ['library', 'youtube', 'vimeo'], true) ? $get_attr('source') : 'library',
                 "uniqueId" => wp_unique_id('h5vp'),
                 "source" => $get_attr('file', $get_attr('src', $get_attr('mp4'))),
                 "poster" => $get_attr('poster'),

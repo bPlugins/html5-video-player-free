@@ -3,7 +3,7 @@
  * Plugin Name: HTML5 Video Player – embed fast, responsive videos with ease
  * Description: You can easily integrate html5 Video player in your WordPress website using this plugin.
  * Plugin URI:  https://bplugins.com/html5-video-player/
- * Version:     2.15.0
+ * Version:     2.15.1
  * Author:      bPlugins
  * Author URI:  http://bplugins.com
  * Requires at least: 6.5
@@ -35,7 +35,7 @@ if (function_exists('h5vp_fs')) {
     define('H5VP_PLUGIN_DIR_BASENAME', plugin_basename(__DIR__));
     // A fixed version so browsers can cache assets; time() under WP_DEBUG forced a re-download on every page view.
     // The block scripts/styles carry their own content-hash version (see H5VP_Block::asset_version()).
-    define('H5VP_VER', '2.15.0');
+    define('H5VP_VER', '2.15.1');
 
     // Create a helper function for easy SDK access.
     function h5vp_fs()
@@ -105,32 +105,10 @@ if (function_exists('h5vp_fs')) {
     /*-------------------------------------------------------------------------------*/
     /* TinyMce
     /*-------------------------------------------------------------------------------*/
-    require_once 'tinymce/h5vp-tinymce.php';
+    require_once __DIR__ . '/tinymce/h5vp-tinymce.php';
 
-    $h5vp_bpem_bootstrap = H5VP_PLUGIN_PATH . 'vendor/bp-extension-manager/bootstrap.php';
-    if (file_exists($h5vp_bpem_bootstrap)) {
-        require_once $h5vp_bpem_bootstrap;
-    }
-
-
-    add_action('bpem_loaded', function () {
-        if (class_exists('\\BPEM\\Manager')) {
-            \BPEM\Manager::boot(array(
-                'slug' => 'html5-video-player',           // unique; namespaces everything
-                'name' => 'HTML5 Video Player',
-                'version' => (string) H5VP_VER,
-                'menu_parent' => 'edit.php?post_type=videoplayer',
-                'freemius' => function_exists('h5vp_fs') ? h5vp_fs() : null,
-                'max_plan_id' => 'max',
-                'catalog_file' => __DIR__ . '/public/extensions.php',
-                'menu_badge' => true,
-                'menu_badge_persist' => true,
-                'enable_freemius_checkout' => true,
-                'enable_extensions' => false
-
-            ));
-        }
-    });
+    // The free build does not load the bp-extension-manager library: it could install add-on code from
+    // outside WordPress.org, which the plugin guidelines do not allow. Its only module was a Pro module.
 
 
 }

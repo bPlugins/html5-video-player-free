@@ -271,6 +271,12 @@ class Video
         }
 
         if ($video) {
+            // A row found by src alone (no post_id) may belong to another
+            // user. Reuse its id, but only its owner or an editor may change
+            // its title/type.
+            if (!$post_id && (int) $video->user_id !== (int) $user_id && !current_user_can('edit_others_posts')) {
+                return $video->id;
+            }
             // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom plugin table; no WP API.
             $wpdb->update(
                 $table_name,
