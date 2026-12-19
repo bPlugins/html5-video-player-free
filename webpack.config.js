@@ -1,6 +1,7 @@
 const defaultConfig = require("@wordpress/scripts/config/webpack.config.js");
 const path = require("path");
 const webpack = require("webpack");
+const TerserPlugin = require("terser-webpack-plugin");
 
 // import ESLintPlugin from "eslint-webpack-plugin";
 const ESLintPlugin = require("eslint-webpack-plugin");
@@ -125,5 +126,9 @@ module.exports = {
     },
   },
   plugins: [...plugins, new ESLintPlugin(), new StripRemoteFontImports(), freeOnboardingStep, new StripLockedOnboardingRules(), new BundledLicenses()],
-  optimization: {},
+  optimization: {
+    // Webpack's default minifier, but keep the "translators:" comments so the
+    // translation template explains each placeholder.
+    minimizer: [new TerserPlugin({ terserOptions: { compress: { passes: 2 }, format: { comments: /translators:/i } } })],
+  },
 };
