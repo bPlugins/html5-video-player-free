@@ -144,33 +144,25 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
     },
     changelogs: [
         {
-            version: '2.15.2 - 17 Dec, 2026',
-            type: 'fix',
-            list: [
-                '<strong>Security:</strong> The block editor\'s server-side preview of a player stores no cache entries or transients',
-                '<strong>Fixed:</strong> Ads stay off in the block editor as well; the free version has no ads',
-                '<strong>Fixed:</strong> The Welcome steps describe only what the free version can do, and Guided Setup has no locked rows',
-                '<strong>Improved:</strong> The classic editor\'s player button loads its files only where it is shown, and player titles show correctly in its list',
-                '<strong>Improved:</strong> The build needs only bpl-tools, ships the licence notices of its libraries, and unused code is removed'
-            ]
-        },
-        {
             version: '2.15.1 - 17 Dec, 2026',
             type: 'fix',
             list: [
                 '<strong>Security:</strong> Settings export, import and reset are limited to administrators',
                 '<strong>Security:</strong> Private players show only to users who can read them; [html5_video] renders only the player block',
                 '<strong>Security:</strong> A user can no longer change another user\'s saved video',
-                '<strong>Security:</strong> AJAX requests read only the fields they need; previews of unsaved settings store nothing',
+                '<strong>Security:</strong> AJAX requests read only the fields they need; previews (Live Preview and the block editor) store no cache entries',
                 '<strong>Fixed:</strong> YouTube/Vimeo links in the Elementor widget played as broken files',
                 '<strong>Fixed:</strong> Players saved with a bare YouTube/Vimeo ID showed no thumbnail',
                 '<strong>Fixed:</strong> The Video Library block could not be added before WordPress 7.0',
                 '<strong>Fixed:</strong> Uninstall left some data behind; a network activation now sets up every site',
-                '<strong>Fixed:</strong> The Feature Comparison, readme and settings boxes listed free features as Pro and Pro features as free',
+                '<strong>Fixed:</strong> The Feature Comparison, readme, Welcome steps and settings boxes listed free features as Pro and Pro features as free; Guided Setup has no locked rows',
+                '<strong>Fixed:</strong> Ads stay off in the block editor as well; the free version has no ads',
                 '<strong>Improvement:</strong> No fonts, icons, images or plans are loaded from other servers in the admin; no title requests to YouTube/Vimeo when a player is saved',
                 '<strong>Improvement:</strong> The player post can hold other blocks; the admin menu uses WordPress\'s default position',
+                '<strong>Improvement:</strong> The classic editor\'s player button loads its files only where it is shown, and player titles show correctly in its list',
+                '<strong>Improvement:</strong> The build needs only bpl-tools and ships the licence notices of its libraries',
                 '<strong>Update:</strong> Plyr 3.8.5 (with our security patch), hls.js 1.7.5, React Router 7, Immer 11 and lucide-react 1',
-                '<strong>Removed:</strong> The ended Black Friday banner and page, the extension manager, the old [video] shortcode column and unused Pro code'
+                '<strong>Removed:</strong> The ended Black Friday banner and page, the extension manager, the old [video] shortcode column and unused code'
             ]
         },
         {

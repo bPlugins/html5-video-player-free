@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, shamim10, farazi1
 Tags: html5 video player, mp4 player, plyr, video, video player
 Tested up to: 7.2
-Stable tag: 2.15.2
+Stable tag: 2.15.1
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -201,7 +201,7 @@ Please report security bugs found in the source code of the HTML5 Video Player p
 
 == Source Code ==
 
-The full, human-readable source code of this plugin (including the React/TypeScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/html5-video-player-free (release tag `v2.15.2`: https://github.com/bPlugins/html5-video-player-free/releases/tag/v2.15.2; a release tag is never moved). You can report bugs and contribute there too.
+The full, human-readable source code of this plugin (including the React/TypeScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/html5-video-player-free (release tag `v2.15.1`: https://github.com/bPlugins/html5-video-player-free/releases/tag/v2.15.1). You can report bugs and contribute there too.
 
 How to build it:
 
@@ -211,7 +211,7 @@ How to build it:
 
 == Third-Party Libraries ==
 
-* **Plyr 3.8.5** – the video player interface. Source: https://github.com/sampotts/plyr. License: MIT. `public/js/plyr-v3.8.5.polyfilled.js` is the official `dist/plyr.polyfilled.min.js` of Plyr 3.8.5 with a small bPlugins security patch: menu labels that contain `<` are written as text instead of HTML, Vimeo caption cues are parsed with an inert DOMParser, and the player keeps its own copy in `window.h5vpPlyr` so it does not replace another plugin's Plyr. The patch is made by `scripts/patch-plyr.py` in the repository (https://github.com/bPlugins/html5-video-player-free/blob/v2.15.2/scripts/patch-plyr.py), where each change is one readable replacement. `public/css/h5vp.css` is the plugin's own styling based on Plyr's CSS.
+* **Plyr 3.8.5** – the video player interface. Source: https://github.com/sampotts/plyr. License: MIT. `public/js/plyr-v3.8.5.polyfilled.js` is the official `dist/plyr.polyfilled.min.js` of Plyr 3.8.5 with a small bPlugins security patch: menu labels that contain `<` are written as text instead of HTML, Vimeo caption cues are parsed with an inert DOMParser, and the player keeps its own copy in `window.h5vpPlyr` so it does not replace another plugin's Plyr. The patch is made by `scripts/patch-plyr.py` in the repository (https://github.com/bPlugins/html5-video-player-free/blob/v2.15.1/scripts/patch-plyr.py), where each change is one readable replacement. `public/css/h5vp.css` is the plugin's own styling based on Plyr's CSS.
 * **hls.js 1.7.5** – HLS (.m3u8) streaming. Source: https://github.com/video-dev/hls.js. License: Apache-2.0. `public/js/hls.min.js` is the official `dist/hls.min.js` of the hls.js 1.7.5 npm package, unchanged except that the source map comment is removed. It is only loaded on pages that contain an HLS source.
 * **Codestar Framework 2.3.1 (Premium edition)** – the options framework of the player settings, Quick Player and Settings screens. Source: http://codestarframework.com/ (free edition: https://github.com/Codestar/codestar-framework). License: GPL-2.0-or-later. Only the classes and fields this plugin uses are included, changes are marked "bPlugins" in the code, and nothing is loaded from other servers (no Google Fonts, no CDN files).
 * **Font Awesome Free 5.15.4** – the icons of the Codestar screens, in `vendor/codestar-framework/assets/vendor/fontawesome`. License: icons CC BY 4.0, fonts OFL 1.1, code MIT. Version 5 is kept on purpose: Codestar 2.3.1 writes Font Awesome 5 class names (`fas`, `far`, `fab`), and the v4 shims keep older names working.
@@ -242,27 +242,23 @@ Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugi
 
 == Changelog ==
 
-= 2.15.2 - 17 December, 2026 =
-* **Security:** The block editor's server-side preview of a player stores no cache entries or transients
-* **Fixed:** Ads stay off in the block editor as well; the free version has no ads
-* **Fixed:** The Welcome steps describe only what the free version can do, and Guided Setup has no locked rows
-* **Improved:** The classic editor's player button loads its files only where it is shown, and player titles show correctly in its list
-* **Improved:** The build needs only bpl-tools, ships the licence notices of its libraries, and unused code is removed
-
 = 2.15.1 - 17 December, 2026 =
 * **Security:** Settings export, import and reset are limited to administrators
 * **Security:** Private players show only to users who can read them; [html5_video] renders only the player block
 * **Security:** A user can no longer change another user's saved video
-* **Security:** AJAX requests read only the fields they need; previews of unsaved settings store nothing
+* **Security:** AJAX requests read only the fields they need; previews (Live Preview and the block editor) store no cache entries
 * **Fixed:** YouTube/Vimeo links in the Elementor widget played as broken files
 * **Fixed:** Players saved with a bare YouTube/Vimeo ID showed no thumbnail
 * **Fixed:** The Video Library block could not be added before WordPress 7.0
 * **Fixed:** Uninstall left some data behind; a network activation now sets up every site
-* **Fixed:** The Feature Comparison, readme and settings boxes listed free features as Pro and Pro features as free
+* **Fixed:** The Feature Comparison, readme, Welcome steps and settings boxes listed free features as Pro and Pro features as free; Guided Setup has no locked rows
+* **Fixed:** Ads stay off in the block editor as well; the free version has no ads
 * **Improved:** No fonts, icons, images or plans are loaded from other servers in the admin; no title requests to YouTube/Vimeo when a player is saved
 * **Improved:** The player post can hold other blocks; the admin menu uses WordPress's default position
+* **Improved:** The classic editor's player button loads its files only where it is shown, and player titles show correctly in its list
+* **Improved:** The build needs only bpl-tools and ships the licence notices of its libraries
 * **Updated:** Plyr 3.8.5 (with our security patch), hls.js 1.7.5, React Router 7, Immer 11 and lucide-react 1
-* **Removed:** The ended Black Friday banner and page, the extension manager, the old [video] shortcode column and unused Pro code
+* **Removed:** The ended Black Friday banner and page, the extension manager, the old [video] shortcode column and unused code
 
 = 2.15.0 - 02 Dec, 2026 =
 * **New:** Live Preview in the player editor, with a Device Preview window for desktop, tablet and mobile
