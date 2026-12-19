@@ -111,7 +111,7 @@ const Step = (props) => {
 				<div className='footerStart'>
 					{!isFirst && <button type='button' className='onbButton ghost' onClick={onBack}>
 						{chevronLeftIcon}
-						{__('Back')}
+						{__('Back', 'html5-video-player')}
 					</button>}
 				</div>
 
@@ -141,7 +141,7 @@ const Step = (props) => {
 						disabled={isSaving}
 						onClick={() => onFinish(exitUrl)}
 					>
-						{__('Go to Dashboard')}
+						{__('Go to Dashboard', 'html5-video-player')}
 					</button>}
 
 					{/* The label never changes — swapping it out and back is what
@@ -153,7 +153,7 @@ const Step = (props) => {
 						disabled={isSaving}
 						onClick={() => isLast ? onFinish(finishButton?.url) : onNext()}
 					>
-						{isLast ? (finishButton?.label || __('Finish')) : (step.nextLabel || __('Continue'))}
+						{isLast ? (finishButton?.label || __('Finish', 'html5-video-player')) : (step.nextLabel || __('Continue', 'html5-video-player'))}
 						{isSaving
 							? <span className='onbSpinner' aria-hidden='true' />
 							: chevronRightIcon}

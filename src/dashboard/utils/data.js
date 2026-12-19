@@ -144,7 +144,7 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
     },
     changelogs: [
         {
-            version: '2.15.1 - 17 Dec, 2026',
+            version: '2.15.1 - 19 Dec, 2026',
             type: 'fix',
             list: [
                 '<strong>Security:</strong> Settings export, import and reset are limited to administrators',

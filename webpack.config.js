@@ -116,6 +116,9 @@ module.exports = {
   entry,
   resolve: {
     ...defaultConfig.resolve,
+    // bpl-tools sits next to this plugin and has no node_modules of its own in a clean
+    // checkout; its imports (for example @dnd-kit) resolve from this plugin's packages.
+    modules: [path.resolve(__dirname, "node_modules"), "node_modules"],
     alias: {
       ...defaultConfig.resolve?.alias,
       src: path.resolve(__dirname, "src"),

@@ -217,6 +217,7 @@ How to build it:
 * **Font Awesome Free 5.15.4** – the icons of the Codestar screens, in `vendor/codestar-framework/assets/vendor/fontawesome`. License: icons CC BY 4.0, fonts OFL 1.1, code MIT. Version 5 is kept on purpose: Codestar 2.3.1 writes Font Awesome 5 class names (`fas`, `far`, `fab`), and the v4 shims keep older names working.
 * **bpl-tools 2.3.0** – bPlugins' shared library for the admin dashboard and editor controls. Source: https://github.com/bPlugins/bpl-tools/tree/v2.3.0. License: GPL-2.0-or-later. Compiled into `build/`; for Guided Setup the build uses the plugin's own copy of its step component without the Pro lock state (`src/dashboard/onboarding/Step.js`).
 * **Freemius WordPress SDK 2.13.5** – opt-in usage data and the upgrade/checkout flow. Source: https://github.com/Freemius/wordpress-sdk. License: GPL-3.0. In `vendor/freemius/wordpress-sdk`, installed from its release archive.
+* **@dnd-kit** – core 6.3.1, sortable 10.0.0, utilities 3.2.2, modifiers 9.0.0 and accessibility 3.1.1 (MIT, https://github.com/clauderic/dnd-kit) – the drag-and-drop video list of the Playlist block (through bpl-tools' ItemsPanel), compiled into `build/blocks/playlist/index.js`. Installed by `npm ci` from this plugin's `package.json`.
 * **React Router 7.18.8** (MIT, https://github.com/remix-run/react-router), **Immer 11.2.15** (MIT, https://github.com/immerjs/immer), **lucide-react 1.94.0** (ISC, https://github.com/lucide-icons/lucide) and **bp-utils 0.0.13** (MIT, https://github.com/shehabulislam/bp-utils) – compiled into `build/`. The licence texts of the npm packages in each bundle are in the `.LICENSE.txt` file next to it (for example `build/dashboard.js.LICENSE.txt`).
 
 == External Services ==
@@ -242,7 +243,7 @@ Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugi
 
 == Changelog ==
 
-= 2.15.1 - 17 December, 2026 =
+= 2.15.1 - 19 December, 2026 =
 * **Security:** Settings export, import and reset are limited to administrators
 * **Security:** Private players show only to users who can read them; [html5_video] renders only the player block
 * **Security:** A user can no longer change another user's saved video
