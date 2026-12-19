@@ -79,13 +79,14 @@ jobs:
         with:
           php-version: '8.3'
           coverage: none
-          tools: composer
+          tools: composer, wp-cli
       - name: Build
         working-directory: html5-video-player
         run: |
           composer install --no-dev --prefer-dist --no-interaction --no-progress
           npm ci
           npx wp-scripts build --webpack-copy-php
+          npm run i18n
       - name: Copy the files that ship (the INCLUDE and EXCLUDE lists of scripts/zip.js)
         working-directory: html5-video-player
         run: |
