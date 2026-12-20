@@ -243,7 +243,7 @@ Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugi
 
 == Changelog ==
 
-= 2.15.1 - 19 December, 2026 =
+= 2.15.1 - 20 December, 2026 =
 * **Security:** Settings export, import and reset are limited to administrators
 * **Security:** Private players show only to users who can read them; [html5_video] renders only the player block
 * **Security:** A user can no longer change another user's saved video
@@ -254,6 +254,8 @@ Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugi
 * **Fixed:** Uninstall left some data behind; a network activation now sets up every site
 * **Fixed:** The Feature Comparison, readme, Welcome steps and settings boxes listed free features as Pro and Pro features as free; Guided Setup has no locked rows
 * **Fixed:** Ads stay off in the block editor as well; the free version has no ads
+* **Fixed:** On iPhone, Vimeo videos play in the page instead of opening in fullscreen
+* **Fixed:** Autoplay on iPhone: a video the browser won't start with sound now starts muted
 * **Improved:** No fonts, icons, images or plans are loaded from other servers in the admin; no title requests to YouTube/Vimeo when a player is saved
 * **Improved:** The player post can hold other blocks; the admin menu uses WordPress's default position
 * **Improved:** The classic editor's player button loads its files only where it is shown, and player titles show correctly in its list

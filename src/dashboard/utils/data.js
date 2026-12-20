@@ -144,7 +144,7 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
     },
     changelogs: [
         {
-            version: '2.15.1 - 19 Dec, 2026',
+            version: '2.15.1 - 20 Dec, 2026',
             type: 'fix',
             list: [
                 '<strong>Security:</strong> Settings export, import and reset are limited to administrators',
@@ -157,6 +157,8 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
                 '<strong>Fixed:</strong> Uninstall left some data behind; a network activation now sets up every site',
                 '<strong>Fixed:</strong> The Feature Comparison, readme, Welcome steps and settings boxes listed free features as Pro and Pro features as free; Guided Setup has no locked rows',
                 '<strong>Fixed:</strong> Ads stay off in the block editor as well; the free version has no ads',
+                '<strong>Fixed:</strong> On iPhone, Vimeo videos play in the page instead of opening in fullscreen',
+                '<strong>Fixed:</strong> Autoplay on iPhone: a video the browser won\'t start with sound now starts muted',
                 '<strong>Improvement:</strong> No fonts, icons, images or plans are loaded from other servers in the admin; no title requests to YouTube/Vimeo when a player is saved',
                 '<strong>Improvement:</strong> The player post can hold other blocks; the admin menu uses WordPress\'s default position',
                 '<strong>Improvement:</strong> The classic editor\'s player button loads its files only where it is shown, and player titles show correctly in its list',

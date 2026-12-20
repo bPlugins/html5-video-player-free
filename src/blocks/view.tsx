@@ -136,7 +136,7 @@ const setup = (el: HTMLElement) => {
 
   // iPhone/iPad: an embed built after the tap can't use that tap any more — YouTube refuses to start and
   // Vimeo starts muted. There YouTube/Vimeo load as they near the screen, so the visitor's tap reaches a
-  // ready player (see MyPlayer::letIosTapReachYouTube for YouTube).
+  // ready player (see MyPlayer::letIosTapReachEmbed).
   if (isEmbed(attributes) && !isIOS()) {
     // A placeholder that can't be seen can't be clicked either (e.g. markup filtered down to nothing): fall back to mounting.
     if (placeholder.offsetHeight === 0 && el.offsetParent !== null) mount(el);

@@ -386,10 +386,21 @@ class MyPlayer extends EventEmitter {
       plyrOpts.fullscreen = { ...plyrOpts.fullscreen, iosNative: false };
     }
 
+    // iPhone/iPad never autoplays a Vimeo embed with sound: asked to autoplay unmuted it just stays
+    // paused. Start it muted there (one tap on the volume button brings the sound back), and keep that
+    // out of Plyr's stored preference, which every player on the site reads.
+    if (plyrOpts.autoplay && !plyrOpts.muted && this.isVimeoMedia() && isIOS()) {
+      plyrOpts.muted = true;
+      plyrOpts.storage = { ...(plyrOpts.storage || {}), enabled: false };
+      // Plyr builds the embed URL before its own mute is applied; muted=true has to be in the URL itself.
+      plyrOpts.vimeo = { ...(plyrOpts.vimeo || {}), muted: true };
+    }
+
     // Plyr only ever *adds* the playsinline attribute, so hardcoding true here
     const playsinline = this.options?.playsinline !== false;
 
     this.player = new (getPlyr())(this.media, { ...plyrOpts, playsinline });
+    this.autoplayMutedWhenBlocked();
     applyDefaultVolume(this.player, this.options);
     applyFit(this.player, this.options);
     // Plyr has wrapped the <video> by now, so loading can start without being restarted by the move.
@@ -504,11 +515,13 @@ class MyPlayer extends EventEmitter {
     }
 
     // YouTube/Vimeo never fire loadedmetadata before playback, so init() hasn't run for them yet.
-    this.letIosTapReachYouTube();
+    this.letIosTapReachEmbed();
     this.syncVimeoMutedState();
     // The visitor pressed play on the YouTube/Vimeo thumbnail. Started here rather than through Plyr's
     // autoplay option, which becomes autoplay=1 in the embed URL — a Vimeo embed loaded that way plays muted on iOS.
-    if (this.playOnReady) {
+    // Not for Vimeo on iPhone/iPad: started from script it plays in the native fullscreen player there
+    // (see letIosTapReachEmbed), so the visitor's next tap on the embed starts it instead.
+    if (this.playOnReady && !(this.player?.isVimeo && isIOS())) {
       this.player?.play()?.catch?.(() => {});
     }
 
@@ -678,19 +691,53 @@ class MyPlayer extends EventEmitter {
   }
 
   /**
-   * On iPhone/iPad YouTube refuses to start from script (autoplay or playVideo()): the first tap has
-   * to land on YouTube's own player. Until playback starts, Plyr's big play button and poster —
-   * which sit on top of the iframe — are hidden, so that tap reaches YouTube.
+   * On iPhone/iPad the first play of a YouTube or Vimeo embed has to come from a tap on the embed's own
+   * player. YouTube refuses to start from script (autoplay or playVideo()); Vimeo started from script
+   * (Plyr's play button sends it a play() message) jumps to the iPhone's native fullscreen player instead
+   * of playing in the page. Until playback starts, Plyr's big play button and poster — which sit on top
+   * of the iframe — are hidden, so that tap reaches the embed, which then plays inline.
    */
-  private letIosTapReachYouTube(): void {
-    if (this.isBackend || !this.player?.isYouTube || !isIOS()) return;
+  private letIosTapReachEmbed(): void {
+    if (this.isBackend || !isIOS()) return;
+    const isYouTube = !!this.player?.isYouTube;
+    if (!isYouTube && !this.player?.isVimeo) return;
     const container = this.player.elements?.container as HTMLElement | undefined;
     if (!container) return;
     container.classList.add("h5vp-tap-through");
     // Plyr pauses YouTube again when it starts before Plyr itself ever played it ("restore paused
-    // state" in its YouTube plugin), which would undo exactly that tap.
-    if (this.player.embed) this.player.embed.hasPlayed = true;
+    // state" in its YouTube plugin), which would undo exactly that tap. Its Vimeo plugin has no such step.
+    if (isYouTube && this.player.embed) this.player.embed.hasPlayed = true;
     this.player.once("playing", () => container.classList.remove("h5vp-tap-through"));
+  }
+
+  /**
+   * Browsers (always on iPhone/iPad) only autoplay a video without sound; Plyr's own autoplay then fails
+   * silently and the video stays paused. Start it muted instead: one tap on the volume button brings the
+   * sound back. Plyr stores a mute as the visitor's own choice, which every player on the site reads, so
+   * this player stops storing it. Nothing changes where the browser lets the video play with sound.
+   */
+  private autoplayMutedWhenBlocked(): void {
+    if (this.isBackend || !this.options?.autoplay || !this.player?.isHTML5) return;
+    this.player.once("canplay", () => {
+      const started = this.player?.play?.();
+      if (!started || typeof started.catch !== "function") return;
+      started.catch((err: any) => {
+        if (err?.name !== "NotAllowedError" || !this.player || this.player.muted) return;
+        if (this.player.storage) this.player.storage.enabled = false;
+        this.player.muted = true;
+        this.player.play()?.catch?.((retryErr: any) => {
+          console.warn("Autoplay was blocked by browser policies. Video will load paused until user interaction.", retryErr);
+        });
+      });
+    });
+  }
+
+  /** The player is a Vimeo embed (checked before Plyr has built it). */
+  private isVimeoMedia(): boolean {
+    return (
+      !!this.media?.classList?.contains("player_vimeo") ||
+      /player\.vimeo\.com\/video/.test(this.media?.querySelector?.("iframe")?.src || "")
+    );
   }
 
   /**

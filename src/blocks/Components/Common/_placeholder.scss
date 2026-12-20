@@ -66,9 +66,17 @@
   }
 }
 
-/* iPhone/iPad + YouTube (MyPlayer::letIosTapReachYouTube): YouTube only starts from a tap on its own
+/* iPhone/iPad + YouTube/Vimeo (MyPlayer::letIosTapReachEmbed): the embed only plays inline from a tap on its own
    player, so until the first play nothing of Plyr's may cover the iframe. */
-.plyr.h5vp-tap-through .plyr__control--overlaid,
+.plyr.h5vp-tap-through:not(.plyr--vimeo) .plyr__control--overlaid,
 .plyr.h5vp-tap-through .plyr__poster {
   display: none !important;
+}
+
+/* Vimeo's own play button is cropped away by Plyr, so Plyr's stays as the visible cue, but lets the tap
+   through to the Vimeo player underneath. The control bar does the same until the first play: its play
+   button would start Vimeo from script, which on iPhone opens the native fullscreen player. */
+.plyr.h5vp-tap-through.plyr--vimeo .plyr__control--overlaid,
+.plyr.h5vp-tap-through.plyr--vimeo .plyr__controls {
+  pointer-events: none !important;
 }
