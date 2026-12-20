@@ -314,4 +314,282 @@ Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugi
 * **Fixed:** The download button color
 * **Fixed:** A narrower, centered player briefly showed at full width while loading (Elementor)
 
-The changes in 2.13.1 and earlier are in changelog.txt in the plugin folder.
+= 2.13.1 - 16 September, 2026 =
+* **Fix:** The Elementor widget did not appear in the Elementor editor.
+
+= 2.13.0 - 22 August, 2026 =
+* Added: Video Playlist block — simple list layout, auto-play next with a 5-second "Up Next" countdown, duration badges, custom thumbnails, and Library/YouTube/Vimeo sources
+* Added: Audio Player block with four skins (Modern Bar, Waveform, Podcast Card, Compact Pill), plus playback speed, 10-second skip, volume, download, and title/artist/artwork fields
+* Added: HLS (`.m3u8`) streaming with automatic quality levels
+* Added: Subtitle/caption support — attach a `.vtt` track with your own language label from the block editor, the classic metabox, the `[video_player]` shortcode or Elementor
+* Added: Player alignment (left/center/right) in the block editor, the classic metabox, the Quick Player settings, the shortcode and Elementor
+* Added: Preload option (none/metadata/auto), moved down from the Pro version
+* Added: "Allow Inline Playback on iOS" option, moved down from the Pro version
+* Fixed: the Elementor widget never rendered a player inside the Elementor editor preview
+* Fixed: block-level classes and styles were dropped from the video block's front-end markup, because the wrapper emitted two `class` attributes and the browser kept only one
+* Fixed: a poster image passed to the player was ignored unless it was re-applied by hand after the player was created
+* Improved: the block's "Choose a Video Type" screen now uses icon cards for Video, YouTube, Vimeo and Audio instead of plain buttons
+* Improved: the video block's start screen now supports drag-and-drop uploads, the media library and pasting a URL, all in one place
+* Improved: player, poster, thumbnail and artwork URLs are now sanitized before rendering
+* Changed: the "Delete data during uninstall" option moved to a new storage key — if you had it switched on, switch it on again after updating
+
+= 2.12.0 - 3 August, 2026 =
+* Added: Extensions & Modules manager for managing plugin add-ons
+* Added: Guided setup wizard shown after activation — walks you through choosing an editor, setting player defaults, and creating your first player
+* Added: "Guided Setup" link in the plugin dashboard so you can re-run it any time
+* Improved: Site-wide settings changes now require the manage_options capability
+
+= 2.11.4 - 11 July, 2026 =
+* Update: Freemius WordPress SDK
+
+= 2.11.3 - 16 June, 2026 =
+* Improved: Updated admin dashboard design
+* Improved: Removed unused code, dead asset registrations, and leftover images
+* Improved: Code quality and general maintenance
+* Fixed: Custom poster not showing for Vimeo player
+
+= 2.11.2 - 20 May, 2026 =
+* Fixed: Player does not showing
+* Fixed: Block encounter error
+
+= 2.11.1 - 18 May, 2026 =
+* Removed: Locked premium-only fields
+* Improved: Security hardening for video data storage and AJAX request handling
+* Improved: Code cleanup — removed unused code
+
+= 2.11.0 - 26 Apr, 2026 =
+* New: Added 6 Skin (Default, Stacked, Modern, Floating Pill, Classic Minimal, Stacked Dual-Row, Modern Mobile Stack) (Pro)
+* New: Email Capture (Default, Mailchimp, MailerLite, ActiveCampaign, Webhook, FluentCRM) (Pro)
+* New: Save State option in Classic Shortcode Generator
+* Update: Added Popup options in Classic Shortcode Generator
+* Fixed: Watermark issue
+
+
+= 2.10.1 - 05 Apr, 2026 =
+* Improved: PHP Compatibility
+* Fixed: Security Vulnerabilities
+* Fixed: Video Fullscreen Orientation on mobile (Only the last video works correctly)
+* Fixed: Duplicate caption for vimeo video
+* Improved Code
+
+= 2.10.0 - 15 Mar, 2026 =
+* New: Add logo in admin menu
+* New: Add Presets
+* Update: Freemius SDK
+
+= 2.9.1 - 05 Mar, 2026 =
+* Fixed: Cross origin issue
+
+= 2.9.0 - 03 Mar, 2026 =
+* New: Integrate Google Analytics GA4 (Premium)
+* Fixed: Duplicate Video Player
+* Update: Help & Demo page
+* Update: Move shortcode area to top
+
+= 2.8.1 - 18 Feb, 2026 =
+* Fixed: crashed the WooCommerce order view page
+* Fixed: Loading your CSS everywhere.
+
+= 2.8.0 - 17 Feb, 2026 =
+* New: Custom Play Button (Premium)
+* New: Display video based on user role — logged-in users, logged-out users, or everyone (Premium).
+* New: Edit Icon in toolbar to change/upload new video
+* Update: Icons before each PanelBody title in the Gutenberg block
+* Update: Help text for control fields
+* Update: Remove Extra menus (affiliate, contact)
+* Update: Move the shortcode area from the top to the right in the classic editor
+* Update: SVG icons now loading from the self-host
+* Improved: Gutenberg Block Settings UI
+* Improved: Classic Shortcode Generator UI
+* Improved: Overall UI consistency and clarity
+* Fixed: Analytics issue and added new information to get accurate analytics
+* Fixed: Play/Pause icon does not work in playlist video list
+* Fixed: hasBtn enable/disable getting error on block (Popup)
+
+
+= 2.7.2 - 25 Oct, 2025 =
+* Fixed: Stream Video does not play on iPhone (Premium)
+* Update: Dashboard
+* Feature: Change Brand Color
+
+= 2.7.1 - 24 Sep, 2025 =
+* Fixed: Stream video does not play on playlist
+
+= 2.7.1 - 16 Aug, 2025 =
+* Fixed: Video does not play when Gutenberg plugin installed
+
+
+= 2.7.0 - 12 Aug, 2025 =
+* Fixed: Elementor issue
+* Fixed: Box shadow in progressbar
+* New Page: Dashboard
+* New Block: Vimeo Player
+* New Block: Youtube Player
+* Improved: Code
+
+= 2.6.2 - 3 July, 2025 =
+* Fixed: Not initialized properly when metadata is set to none
+* Feature: Hide/Encoded Stream Video URL
+
+= 2.6.1 - 26 May, 2025 =
+* Fixed: Error on update Ratio
+
+= 2.6.0 - 23 May, 2025 =
+* Feature: Index video on google
+* Feature: Autoplay when visible on Screen (Elementor) - (Premium)
+* Security: Improved Security
+* Update: WordPress SDK
+
+= 2.5.39 - 8 May, 2025 =
+* Fixed: progressbar does not update
+* Fixed: Function _load_textdomain_just_in_time was called incorrectly.
+
+= 2.5.38 - 27 Jan, 2025 =
+* Update: Freemius SDK Update
+
+= 2.5.37 - 18 Jan, 2025 =
+* Fixed: Undefined array key â€œpasswordProtectedâ€
+
+= 2.5.36 - 11 Jan, 2025 =
+* Fixed: Vulnerability
+
+= 2.5.35 - 4 Sep, 2024 =
+* Improved: Security
+
+= 2.5.34 - 24 Aug, 2024 =
+* Fixed: Video only showing  for administrator
+
+= 2.5.33 - 22 Aug, 2024 =
+* Fixed: Security Issue
+
+= 2.5.32 - 3 Aug, 2024 =
+* Tried to Fixed: Unknown Error when activate (not for everyone)
+
+= 2.5.31 - 29 July, 2024 =
+* Improved: Removed extra code
+
+= 2.5.30 - 23 June, 2024 =
+* Fixed: brand color
+* Fixed: Caption font-size
+
+= 2.5.28 - 17 March, 2024 =
+* Improved: Password Protected
+* Fixed: Thumbnail on Safari
+
+= 2.5.27 - 4 Feb, 2024 =
+* Improved: Security issues
+
+= 2.5.26 - 24 Jan, 2024 =
+* Fixed: aws.png not found in backend
+
+= 2.5.25 - 23 Jan, 2024 =
+* Improved: Security
+
+= 2.5.24 - 11 Jan, 2024 =
+* Fixed: Removed CDN URL
+
+= 2.5.23 - 9 Jan, 2024 =
+* Fixed: 404 not found
+
+= 2.5.22 -27 Dec, 2023 =
+* Fixed: Undefined property: stdClass::$plan_id
+
+= 2.5.21 - 25 Dec, 2023 =
+* Fixed: download button
+* Fixed: 404 not found error
+
+= 2.5.20 - 24 Dec, 2023 =
+* Fixed: Added Quick Player
+
+= 2.5.19 - 30 Nov, 2023 =
+* Fixed: AWS picker is not working
+
+= 2.5.17 - 24 Nov, 2023 =
+* Feature: Set Default Ratio
+
+= 2.5.15 - 28 Sep, 2023 =
+* fixed: str_contains issue
+
+= 2.5.14 - 24 Sep, 2023 =
+* Improved: Autoplay in all devices
+
+= 2.5.13 - 23 Sep, 2023 =
+* Fix the aspect ratio issue
+
+= 2.5.12 - 22 Sep, 2023 =
+* Fix the iOS video height issue.
+
+= 2.5.8 - 29/09/2022 =
+* issue fixed: autoplay on mobile
+
+= 2.5.7 - 22/08/2022 =
+* Codestar framework updated
+
+= 2.5.6 - 16/04/2022 =
+* Added an option to pause other players on play video
+
+= 2.5.5 - 16/04/2022 =
+* pause other players on play
+
+= 2.5.4 - 23/03/2022 =
+* Solved the fullscreen issue on Safari
+
+= 2.5.3 - 22/03/2022 =
+* rotate screen automatically when entering fullscreen
+
+= 2.5.2 - 08/02/2022 =
+* option to disable [video] shortcode to avoid conflict
+
+= 2.5.0 - 08/02/2022 =
+* removed black background before load.
+
+= 2.4.9 =
+* Removed unnecessary text
+
+= 2.4.6 =
+* Fixed Elementor Addon mobile issue
+
+= 2.4.5 =
+* Option to disable Gutenberg shortcode generator
+
+= 2.4.3 =
+* Fullscreen issue fixed.
+
+= 2.4.1 =
+* Advanced Shortcode Generator
+
+= 2.3.7 =
+* Ability To Customize ALL Controls
+* Added Elemenotor Addons
+* Added Gutenberg Block
+* Improved code quality
+* Fixed Security issue
+
+= 1.5.0 =
+* Added Fast Forward Button
+* Added Fast Rewind Button
+* Added Fast Reset Button
+* Fixed a minor bug
+
+= 1.4 =
+* Fix Volume issue
+* Enable Direct Download with file name.
+* Improved performance
+
+= 1.3 =
+* Add support for Gutenberg Block
+
+= 1.2 =
+* Add modern player skin
+* Improved performance
+
+= 1.1 =
+* Fix player position issue
+
+= 1.0 =
+* Initial Release
+
+== Upgrade Notice ==
+
+= 2.11.1 =
+The [video] shortcode has been removed. If you embedded players using [video], switch to the [video_player] shortcode or the HTML5 Video Player block. Existing [video_player] shortcodes and Gutenberg blocks are unaffected.

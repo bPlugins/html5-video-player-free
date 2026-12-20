@@ -7,7 +7,7 @@ const path = require('path');
 
 const SLUG = 'html5-video-player';
 const ZIP = path.resolve(__dirname, '..', 'zip', 'html5-video-player.zip');
-const INCLUDE = ['admin', 'build', 'img', 'inc', 'public', 'languages', 'tinymce', 'vendor', 'blocks.php', 'elementor-widget.php', 'html5-video-player.php', 'readme.txt', 'changelog.txt', 'includes.php', 'uninstall.php', 'composer.json'];
+const INCLUDE = ['admin', 'build', 'img', 'inc', 'public', 'languages', 'tinymce', 'vendor', 'blocks.php', 'elementor-widget.php', 'html5-video-player.php', 'readme.txt', 'includes.php', 'uninstall.php', 'composer.json'];
 const EXCLUDE = ['vendor/bp-extension-manager', '*.log', '__MACOSX', '.DS_Store', '.git', '.github'];
 
 const root = path.resolve(__dirname, '..');
