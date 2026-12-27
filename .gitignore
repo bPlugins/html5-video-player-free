@@ -5,7 +5,9 @@ zip
 admin/awsmanager/vendor
 /pricing-page
 build/
-/vendor/
+# Freemius comes from Composer (composer install --no-dev --prefer-dist); the modified Codestar copy is kept in the repo.
+/vendor/*
+!/vendor/codestar-framework/
 languages/
 
 

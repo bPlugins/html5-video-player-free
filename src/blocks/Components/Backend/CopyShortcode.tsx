@@ -8,7 +8,7 @@ const CopyShortcode = () => {
   const postType = select("core/editor")?.getCurrentPostType();
   const postId = select("core/editor")?.getCurrentPostId();
 
-  const shortcode = `[html5_video id="${postId}"]`;
+  const shortcode = `[h5vp_video id="${postId}"]`;
 
   const onCopy = async () => {
     try {

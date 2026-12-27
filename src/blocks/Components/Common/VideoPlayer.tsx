@@ -1,14 +1,14 @@
 import { useMemo } from 'react';
 
 import './style.scss';
-import './skins.scss';
 import Video from './Video';
-import isYoutubeURL from '../../../../../wp-utils/v1/isYoutubeURL';
+import isYoutubeURL from 'src/utils/isYoutubeURL';
 import Youtube from './Youtube';
 import isVimeoLink from '../../../utils/isVimeoLink';
 import Style from './Style';
 import Vimeo from './Vimeo';
-import generateUniqueID from '../../../../../wp-utils/v1/generateUniqueId';
+import SourceMismatchNotice from './SourceMismatchNotice';
+import generateUniqueID from 'src/utils/generateUniqueID';
 import useVideoSource from '../../../hooks/useVideoSource';
 import usePlayerLifecycle from '../../../hooks/usePlayerLifecycle';
 import { VideoPlayerAttributes } from '../../../interfaces/MyPlayerInterface';
@@ -85,13 +85,19 @@ const VideoPlayer = ({
     return <h3>Video source missing</h3>;
   }
 
+  // The chosen source (YouTube or Vimeo) and the link do not match: the embed would stay a black box.
+  const mismatch: 'youtube' | 'vimeo' | null =
+    !!src && videoSource === 'youtube' && !isYoutubeURL(src) ? 'youtube' : !!src && videoSource === 'vimeo' && !isVimeoLink(src) ? 'vimeo' : null;
+
   return (
     <div
       ref={containerRef}
       id={uniqueId}
+      style={mismatch ? { position: 'relative' } : undefined}
       className="h5vp_player_temp"
     >
       <Style styles={styles} uniqueId={uniqueId as string} />
+      {mismatch && <SourceMismatchNotice expected={mismatch} />}
 
       <div
         //@ts-ignore

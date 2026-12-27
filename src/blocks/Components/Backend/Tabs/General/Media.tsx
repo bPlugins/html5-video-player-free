@@ -32,7 +32,7 @@ const Media = ({ attributes, setAttributes }: MediaProps) => {
         help={__("thumbnail will show on frontend", "html5-video-player")}
       />
 
-      <Notice isIcon={true} status="premium">{__("Set custom download URL is available in premium version", 'html5-video-player')}</Notice>
+      <Notice isIcon={true} status="premium">{__("A custom download URL is available in the Pro version", 'html5-video-player')}</Notice>
 
     </PanelBody>
   );

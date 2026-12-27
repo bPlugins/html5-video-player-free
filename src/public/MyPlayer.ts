@@ -4,6 +4,8 @@ import { EventEmitter } from "bp-utils";
 import { Features, QualityItem, CaptionItem, PlayerConstructorOptions, DeferredEvent, SourceInfo, TrackInfo } from "src/interfaces/MyPlayerInterface";
 import { isIOS } from "src/utils/isIOS";
 import { plainText, safeUrl, sanitizePlayerOptions } from "src/utils/playerSecurity";
+import { watchMediaError } from "src/utils/mediaError";
+import { applyDefaultVolume, applyFit } from "src/utils/playerExtras";
 
 
 // ────────────────────────────────────────────────────────────────
@@ -97,7 +99,8 @@ class MyPlayer extends EventEmitter {
   playOnReady: boolean;
   hls?: any;
   private seekFixBound = false;
-  private globalKeydown: ((e: KeyboardEvent) => void) | null = null;
+  private destroyed = false;
+  private stopMediaWatch: (() => void) | null = null;
 
   constructor(media: HTMLVideoElement, attributes: any, config: PlayerConstructorOptions) {
     super();
@@ -174,6 +177,9 @@ class MyPlayer extends EventEmitter {
         draft.speed = { options: [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2] };
       }
 
+      // Ads are a Pro feature: the free player never loads an ad SDK, even for a block saved with Pro.
+      draft.ads = { enabled: false };
+
       // Fullscreen
       draft.fullscreen = { container: ".plyr_wrapper", iosNative: true };
 
@@ -213,6 +219,9 @@ class MyPlayer extends EventEmitter {
         draft.volume = 0;
         draft.storage = { enabled: false };
       } else {
+        // Plyr builds with the usual 50%. The owner's "Default volume" is applied after Plyr is ready
+        // (applyDefaultVolume) without being saved: a volume given here would be stored as the visitor's own
+        // preference and every other player on the site would start at it.
         draft.volume = 0.5;
         draft.storage = { enabled: true };
       }
@@ -377,10 +386,23 @@ class MyPlayer extends EventEmitter {
       plyrOpts.fullscreen = { ...plyrOpts.fullscreen, iosNative: false };
     }
 
+    // iPhone/iPad never autoplays a Vimeo embed with sound: asked to autoplay unmuted it just stays
+    // paused. Start it muted there (one tap on the volume button brings the sound back), and keep that
+    // out of Plyr's stored preference, which every player on the site reads.
+    if (plyrOpts.autoplay && !plyrOpts.muted && this.isVimeoMedia() && isIOS()) {
+      plyrOpts.muted = true;
+      plyrOpts.storage = { ...(plyrOpts.storage || {}), enabled: false };
+      // Plyr builds the embed URL before its own mute is applied; muted=true has to be in the URL itself.
+      plyrOpts.vimeo = { ...(plyrOpts.vimeo || {}), muted: true };
+    }
+
     // Plyr only ever *adds* the playsinline attribute, so hardcoding true here
     const playsinline = this.options?.playsinline !== false;
 
     this.player = new (getPlyr())(this.media, { ...plyrOpts, playsinline });
+    this.autoplayMutedWhenBlocked();
+    applyDefaultVolume(this.player, this.options);
+    applyFit(this.player, this.options);
     // Plyr has wrapped the <video> by now, so loading can start without being restarted by the move.
     this.applyPreload();
     this.keepNativeCaptionsHidden();
@@ -469,10 +491,23 @@ class MyPlayer extends EventEmitter {
     });
   }
 
+  /** Explains on the player why a plain video file can't be played, instead of leaving a black box. */
+  private watchMediaErrors(): void {
+    if (this.stopMediaWatch || this.hls) return;
+
+    // YouTube/Vimeo have no <video>; hls.js recovers from many errors on its own.
+    const video = this.player?.media;
+    if (!(video instanceof HTMLVideoElement) || this.isHlsSource(this.source)) return;
+
+    this.stopMediaWatch = watchMediaError(this.player.elements?.container, video, () => this.destroyed);
+  }
+
   /**
    * Fires when the Plyr player emits "ready".
    */
   onReady(): void {
+    this.watchMediaErrors();
+
     // Remove the temporary aspect-ratio from the block container
     const blockContainer = this.player?.elements?.wrapper?.closest(".wp-block-html5-player-video");
     if (blockContainer) {
@@ -480,11 +515,13 @@ class MyPlayer extends EventEmitter {
     }
 
     // YouTube/Vimeo never fire loadedmetadata before playback, so init() hasn't run for them yet.
-    this.letIosTapReachYouTube();
+    this.letIosTapReachEmbed();
     this.syncVimeoMutedState();
     // The visitor pressed play on the YouTube/Vimeo thumbnail. Started here rather than through Plyr's
     // autoplay option, which becomes autoplay=1 in the embed URL — a Vimeo embed loaded that way plays muted on iOS.
-    if (this.playOnReady) {
+    // Not for Vimeo on iPhone/iPad: started from script it plays in the native fullscreen player there
+    // (see letIosTapReachEmbed), so the visitor's next tap on the embed starts it instead.
+    if (this.playOnReady && !(this.player?.isVimeo && isIOS())) {
       this.player?.play()?.catch?.(() => {});
     }
 
@@ -506,15 +543,6 @@ class MyPlayer extends EventEmitter {
       }
     });
 
-    // Premium client: global space-key toggle
-    if (window.location.host.includes("dvrg") && !this.globalKeydown) {
-      this.globalKeydown = (e: KeyboardEvent) => {
-        if (e.key === " " && this.player) {
-          this.player.playing ? this.player.pause() : this.player.play();
-        }
-      };
-      window.document.addEventListener("keydown", this.globalKeydown);
-    }
 
 
 
@@ -576,7 +604,7 @@ class MyPlayer extends EventEmitter {
 
     // Block playback in wp-admin
     this.player.on("play", () => {
-      if (window.location.pathname.includes("/wp-admin")) {
+      if (this.isBackend || document.body.classList.contains("wp-admin")) {
         this.player.pause();
         this.player.currentTime = 0;
       }
@@ -663,19 +691,53 @@ class MyPlayer extends EventEmitter {
   }
 
   /**
-   * On iPhone/iPad YouTube refuses to start from script (autoplay or playVideo()): the first tap has
-   * to land on YouTube's own player. Until playback starts, Plyr's big play button and poster —
-   * which sit on top of the iframe — are hidden, so that tap reaches YouTube.
+   * On iPhone/iPad the first play of a YouTube or Vimeo embed has to come from a tap on the embed's own
+   * player. YouTube refuses to start from script (autoplay or playVideo()); Vimeo started from script
+   * (Plyr's play button sends it a play() message) jumps to the iPhone's native fullscreen player instead
+   * of playing in the page. Until playback starts, Plyr's big play button and poster — which sit on top
+   * of the iframe — are hidden, so that tap reaches the embed, which then plays inline.
    */
-  private letIosTapReachYouTube(): void {
-    if (this.isBackend || !this.player?.isYouTube || !isIOS()) return;
+  private letIosTapReachEmbed(): void {
+    if (this.isBackend || !isIOS()) return;
+    const isYouTube = !!this.player?.isYouTube;
+    if (!isYouTube && !this.player?.isVimeo) return;
     const container = this.player.elements?.container as HTMLElement | undefined;
     if (!container) return;
     container.classList.add("h5vp-tap-through");
     // Plyr pauses YouTube again when it starts before Plyr itself ever played it ("restore paused
-    // state" in its YouTube plugin), which would undo exactly that tap.
-    if (this.player.embed) this.player.embed.hasPlayed = true;
+    // state" in its YouTube plugin), which would undo exactly that tap. Its Vimeo plugin has no such step.
+    if (isYouTube && this.player.embed) this.player.embed.hasPlayed = true;
     this.player.once("playing", () => container.classList.remove("h5vp-tap-through"));
+  }
+
+  /**
+   * Browsers (always on iPhone/iPad) only autoplay a video without sound; Plyr's own autoplay then fails
+   * silently and the video stays paused. Start it muted instead: one tap on the volume button brings the
+   * sound back. Plyr stores a mute as the visitor's own choice, which every player on the site reads, so
+   * this player stops storing it. Nothing changes where the browser lets the video play with sound.
+   */
+  private autoplayMutedWhenBlocked(): void {
+    if (this.isBackend || !this.options?.autoplay || !this.player?.isHTML5) return;
+    this.player.once("canplay", () => {
+      const started = this.player?.play?.();
+      if (!started || typeof started.catch !== "function") return;
+      started.catch((err: any) => {
+        if (err?.name !== "NotAllowedError" || !this.player || this.player.muted) return;
+        if (this.player.storage) this.player.storage.enabled = false;
+        this.player.muted = true;
+        this.player.play()?.catch?.((retryErr: any) => {
+          console.warn("Autoplay was blocked by browser policies. Video will load paused until user interaction.", retryErr);
+        });
+      });
+    });
+  }
+
+  /** The player is a Vimeo embed (checked before Plyr has built it). */
+  private isVimeoMedia(): boolean {
+    return (
+      !!this.media?.classList?.contains("player_vimeo") ||
+      /player\.vimeo\.com\/video/.test(this.media?.querySelector?.("iframe")?.src || "")
+    );
   }
 
   /**
@@ -931,13 +993,14 @@ class MyPlayer extends EventEmitter {
 
 
   destroy(): void {
+    // First: destroying the player empties its <video>, which the browser reports as an error.
+    this.destroyed = true;
+    this.stopMediaWatch?.();
+    this.stopMediaWatch = null;
+
     if (this.hls) {
       this.hls.destroy();
       this.hls = null;
-    }
-    if (this.globalKeydown) {
-      window.document.removeEventListener("keydown", this.globalKeydown);
-      this.globalKeydown = null;
     }
     // Drop the instance from the shared registry so the dead Plyr can be garbage-collected.
     if (Array.isArray(window.instance)) {

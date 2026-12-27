@@ -68,26 +68,6 @@
     }
 }
 
-.h5vp-upgrade-panel {
-    background: #f9f9f9;
-    padding: 10px 15px;
-    border-radius: 3px;
-
-    border: 1px solid rgb(224 189 148);
-
-    h2 {
-        margin-top: 0;
-    }
-
-    .button {
-        border: none;
-
-        &:focus {
-            box-shadow: none !important;
-        }
-    }
-}
-
 .h5vp_player_temp.h5vp_popup_enabled .plyr_wrapper {
     padding: 50px 70px;
     background: rgb(0 0 0 / 82%);
@@ -178,38 +158,6 @@
     // }
 }
 
-
-.bplProIdentifier {
-    .labelPro {
-        // padding: 0px 5px;
-        // border-radius: 5px;
-        // color: #fff;
-        background-color: #146ef5;
-    }
-
-    .components-input-control__container {
-        opacity: 0.75;
-    }
-
-    .bplOpacity75 {
-        opacity: 0.75;
-    }
-
-    .components-form-toggle {
-        opacity: 0.75;
-    }
-}
-
-.bplOpacity50 {
-    opacity: 0.5;
-}
-
-.bpllabelPro {
-    padding: 0px 5px;
-    border-radius: 5px;
-    color: #fff;
-    background-color: #146ef5;
-}
 
 // presets
 .h5vp_presets {
@@ -427,4 +375,19 @@
     87.5% {
         box-shadow: 0em -2.6em 0em 0em rgba(255, 255, 255, 0.2), 1.8em -1.8em 0 0em rgba(255, 255, 255, 0.2), 2.5em 0em 0 0em rgba(255, 255, 255, 0.2), 1.75em 1.75em 0 0em rgba(255, 255, 255, 0.2), 0em 2.5em 0 0em rgba(255, 255, 255, 0.2), -1.8em 1.8em 0 0em rgba(255, 255, 255, 0.5), -2.6em 0em 0 0em rgba(255, 255, 255, 0.7), -1.8em -1.8em 0 0em #ffffff;
     }
+}
+
+.h5vp-new-badge {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 1px 6px;
+    border-radius: 0;
+    background: #105fda;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    vertical-align: middle;
 }

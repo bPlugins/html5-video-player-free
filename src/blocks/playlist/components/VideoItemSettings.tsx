@@ -5,7 +5,7 @@ import {
   TextControl,
 } from "@wordpress/components";
 import { InlineMediaUpload } from "../../../../../bpl-tools/Components/MediaControl/MediaControl";
-import isYoutubeURL from "../../../../../wp-utils/v1/isYoutubeURL";
+import isYoutubeURL from 'src/utils/isYoutubeURL';
 import isVimeoLink from "../../../utils/isVimeoLink";
 import { PlaylistVideo, PlaylistProvider } from "../types";
 

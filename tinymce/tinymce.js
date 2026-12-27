@@ -5,8 +5,8 @@ jQuery(document).ready(function ($) {
 
   jQuery("body").delegate("#h5vp_shortcode_button", "click", function () {
 
-    mg_H = 300;
-    mg_W = 550;
+    var mg_H = 300;
+    var mg_W = 550;
     sliderList.find("option").remove();
     jQuery("<option/>").val(0).text("Loading...").appendTo(sliderList);
 
@@ -39,7 +39,7 @@ jQuery(document).ready(function ($) {
       })
       .on("select", function () {
         var attachment = tnc_file_uploader.state().get("selection").first().toJSON();
-        wp.media.editor.insert('[video_player file="' + attachment?.url + '"]');
+        wp.media.editor.insert('[h5vp_video_player file="' + attachment?.url + '"]');
       })
       .open();
   });
@@ -48,7 +48,7 @@ jQuery(document).ready(function ($) {
   jQuery("#h5vp_insert_scrt").on("click", function () {
     if (jQuery("#h5vptinymce_select_slider").val() != "select") {
       var sccode;
-      sccode = "[html5_video id=" + jQuery("#h5vptinymce_select_slider option:selected").val() + "]";
+      sccode = "[h5vp_video id=" + jQuery("#h5vptinymce_select_slider option:selected").val() + "]";
 
       if (jQuery("#wp-content-editor-container > textarea").is(":visible")) {
         var val = jQuery("#wp-content-editor-container > textarea").val() + sccode;
@@ -68,7 +68,7 @@ jQuery(document).ready(function ($) {
     jQuery.ajax({
       url: h5vp_tinymce_vars.ajax_url,
       data: {
-        action: "h5vp_pro_grab_slider_list_ajax",
+        action: "h5vp_tinymce_player_list",
         nonce: h5vp_tinymce_vars.nonce,
       },
       dataType: "JSON",

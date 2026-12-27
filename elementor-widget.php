@@ -4,7 +4,6 @@ if (!defined('ABSPATH'))
 use H5VP\Elementor\VideoPlayer;
 use H5VP\Elementor\H5VPSelectFile;
 
-if (!class_exists('H5VP_Free_Elementor_Addons', false)) {
 
 final class H5VP_Free_Elementor_Addons
 {
@@ -44,8 +43,8 @@ final class H5VP_Free_Elementor_Addons
 	public function frontend_assets_scripts()
 	{
 		// Same registration as blocks.php (first one wins): deferred, and Plyr has no jQuery dependency.
-		wp_register_script('h5vp-plyr', plugin_dir_url(__FILE__) . 'public/js/plyr-v3.8.4.polyfilled.js', array(), H5VP_VER, array('strategy' => 'defer', 'in_footer' => false));
-		wp_register_script('bplugins-hls', plugin_dir_url(__FILE__) . 'public/js/hls.min.js', array(), '1.7.0', array('strategy' => 'defer', 'in_footer' => false));
+		wp_register_script('h5vp-plyr', plugin_dir_url(__FILE__) . 'public/js/plyr-v3.8.5.polyfilled.js', array(), H5VP_VER, array('strategy' => 'defer', 'in_footer' => false));
+		wp_register_script('bplugins-hls', plugin_dir_url(__FILE__) . 'public/js/hls.min.js', array(), '1.7.5', array('strategy' => 'defer', 'in_footer' => false));
 
 		wp_register_style('h5vp-plyr', plugin_dir_url(__FILE__) . 'public/css/h5vp.css', array(), H5VP_VER, 'all');
 		// Code that still depends on the old shared 'bplugins-plyrio' handle keeps working (see the function).
@@ -60,9 +59,12 @@ final class H5VP_Free_Elementor_Addons
 		}
 
 		\Elementor\Plugin::instance()->widgets_manager->register(new VideoPlayer());
+
+		if (file_exists(__DIR__ . '/inc/Elementor/VideoLibrary.php')) {
+			require_once(__DIR__ . '/inc/Elementor/VideoLibrary.php');
+			\Elementor\Plugin::instance()->widgets_manager->register(new \H5VP\Elementor\VideoLibrary());
+		}
 	}
 }
 
 H5VP_Free_Elementor_Addons::instance();
-
-}
