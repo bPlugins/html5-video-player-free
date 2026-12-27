@@ -179,7 +179,7 @@ class VideoPlayer
     public function postTypeContent($column_name, $post_id)
     {
         $shortcode = [
-            'shortcode' => '[html5_video id=' . esc_attr($post_id) . ']',
+            'shortcode' => '[h5vp_video id=' . esc_attr($post_id) . ']',
         ];
         switch ($column_name) {
             case 'shortcode':
@@ -294,7 +294,7 @@ class VideoPlayer
         global $post;
         $id = $post->ID;
 
-        $shortcode = "[html5_video id='" . esc_attr($id) . "']";
+        $shortcode = "[h5vp_video id='" . esc_attr($id) . "']";
         ?>
         <div class="h5vp_shortcode_area_after_title">
             <label><?php esc_html_e('Copy and paste this shortcode into your posts, pages and widget', 'html5-video-player'); ?></label>

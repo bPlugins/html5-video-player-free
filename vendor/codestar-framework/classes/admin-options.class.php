@@ -203,9 +203,19 @@ if ( ! class_exists( 'CSF_Options' ) ) {
     // set options
     public function set_options( $ajax = false ) {
 
-      // XSS ok.
-      // No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
-      $response  = ( $ajax && ! empty( $_POST['data'] ) ) ? json_decode( wp_unslash( trim( $_POST['data'] ) ), true ) : $_POST;
+      // bPlugins change: only the form's own keys are read, each unslashed and sanitized as it is read. Each field's
+      // own sanitize callback still runs below. wp_kses_post keeps values such as 50% and simple HTML as they were typed.
+      if ( $ajax && ! empty( $_POST['data'] ) ) {
+        $response = wp_kses_post_deep( json_decode( wp_unslash( $_POST['data'] ), true ) );
+      } else {
+        $response = array();
+        foreach ( array( 'csf_options_nonce'. $this->unique, $this->unique, 'csf_transient', 'csf_import_data' ) as $request_key ) {
+          if ( isset( $_POST[ $request_key ] ) ) {
+            $response[ $request_key ] = wp_kses_post_deep( wp_unslash( $_POST[ $request_key ] ) );
+          }
+        }
+      }
+      $response  = is_array( $response ) ? $response : array();
 
       // Set variables.
       $data      = array();
@@ -221,9 +231,8 @@ if ( ! class_exists( 'CSF_Options' ) ) {
 
         if ( ! $ajax && ! empty( $response[ 'csf_import_data' ] ) ) {
 
-          // XSS ok.
-          // No worries, This "POST" requests is sanitizing in the below foreach. see #L337 - #L341
-          $import_data  = json_decode( wp_unslash( trim( $response[ 'csf_import_data' ] ) ), true );
+          // Already unslashed and sanitized when the request was read; each field is sanitized again below.
+          $import_data  = json_decode( trim( $response[ 'csf_import_data' ] ), true );
           $options      = ( is_array( $import_data ) && ! empty( $import_data ) ) ? $import_data : array();
           $importing    = true;
           $this->notice = esc_html__( 'Settings successfully imported.', 'html5-video-player' );
@@ -265,11 +274,6 @@ if ( ! class_exists( 'CSF_Options' ) ) {
 
               $field_id    = $field['id'];
               $field_value = isset( $options[$field_id] ) ? $options[$field_id] : '';
-
-              // Ajax and Importing doing wp_unslash already.
-              if ( ! $ajax && ! $importing ) {
-                $field_value = wp_unslash( $field_value );
-              }
 
               // Sanitize "post" request of field.
               if ( ! isset( $field['sanitize'] ) ) {
@@ -496,7 +500,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
         echo '<div class="csf-header-inner">';
 
           echo '<div class="csf-header-left">';
-          echo '<h1>'. $this->args['framework_title'] .'</h1>';
+          echo '<h1>'. wp_kses_post( $this->args['framework_title'] ) .'</h1>';
           echo '</div>';
 
           echo '<div class="csf-header-right">';
@@ -588,8 +592,8 @@ if ( ! class_exists( 'CSF_Options' ) ) {
               $section_slug   = ( ! empty( $section['title'] ) ) ? sanitize_title( $section_title ) : '';
 
               echo '<div class="csf-section hidden'. esc_attr( $section_onload . $section_class ) .'" data-section-id="'. esc_attr( $section_parent . $section_slug ) .'">';
-              echo ( $has_nav ) ? '<div class="csf-section-title"><h3>'. $section_icon . $section_title .'</h3></div>' : '';
-              echo ( ! empty( $section['description'] ) ) ? '<div class="csf-field csf-section-description">'. $section['description'] .'</div>' : '';
+              echo ( $has_nav ) ? '<div class="csf-section-title"><h3>'. wp_kses_post( $section_icon . $section_title ) .'</h3></div>' : '';
+              echo ( ! empty( $section['description'] ) ) ? '<div class="csf-field csf-section-description">'. wp_kses_post( $section['description'] ) .'</div>' : '';
 
               if ( ! empty( $section['fields'] ) ) {
 
@@ -641,7 +645,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
           echo ( $this->args['show_reset_all'] ) ? '<input type="submit" name="csf_transient[reset]" class="button csf-warning-primary csf-reset-all csf-confirm" value="'. ( ( $this->args['show_reset_section'] ) ? esc_html__( 'Reset All', 'html5-video-player' ) : esc_html__( 'Reset', 'html5-video-player' ) ) .'" data-confirm="'. esc_html__( 'Are you sure you want to reset all settings to default values?', 'html5-video-player' ) .'">' : '';
           echo '</div>';
 
-          echo ( ! empty( $this->args['footer_text'] ) ) ? '<div class="csf-copyright">'. $this->args['footer_text'] .'</div>' : '';
+          echo ( ! empty( $this->args['footer_text'] ) ) ? '<div class="csf-copyright">'. wp_kses_post( $this->args['footer_text'] ) .'</div>' : '';
 
           echo '<div class="clear"></div>';
           echo '</div>';
@@ -654,7 +658,7 @@ if ( ! class_exists( 'CSF_Options' ) ) {
 
         echo '<div class="clear"></div>';
 
-        echo ( ! empty( $this->args['footer_after'] ) ) ? $this->args['footer_after'] : '';
+        echo ( ! empty( $this->args['footer_after'] ) ) ? wp_kses_post( $this->args['footer_after'] ) : '';
 
       echo '</div>';
 

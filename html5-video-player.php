@@ -3,9 +3,9 @@
  * Plugin Name: HTML5 Video Player – embed fast, responsive videos with ease
  * Description: You can easily integrate html5 Video player in your WordPress website using this plugin.
  * Plugin URI:  https://bplugins.com/html5-video-player/
- * Version:     2.15.1
+ * Version:     2.15.2
  * Author:      bPlugins
- * Author URI:  http://bplugins.com
+ * Author URI:  https://bplugins.com
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Text Domain: html5-video-player
@@ -35,7 +35,7 @@ if (function_exists('h5vp_fs')) {
     define('H5VP_PLUGIN_DIR_BASENAME', plugin_basename(__DIR__));
     // A fixed version so browsers can cache assets; time() under WP_DEBUG forced a re-download on every page view.
     // The block scripts/styles carry their own content-hash version (see H5VP_Block::asset_version()).
-    define('H5VP_VER', '2.15.1');
+    define('H5VP_VER', '2.15.2');
 
     // Create a helper function for easy SDK access.
     function h5vp_fs()
@@ -54,6 +54,8 @@ if (function_exists('h5vp_fs')) {
                     'support' => false,
                     'affiliation' => false,
                     'contact' => false,
+                    // Freemius's own pricing page loads remote scripts; the dashboard has the pricing table.
+                    'pricing' => false,
                     'first-path' => 'edit.php?post_type=videoplayer&page=h5vp-setup',
                 ),
             ));
@@ -63,7 +65,21 @@ if (function_exists('h5vp_fs')) {
     }
 
     h5vp_fs();
+    // The opt-in screen uses this local icon, so Freemius does not download one from WordPress.org.
+    h5vp_fs()->add_filter('plugin_icon', function () {
+        return __DIR__ . '/img/freemius-icon.png';
+    });
     do_action('h5vp_fs_loaded');
+
+    // Saved links to the old Freemius pricing page open the pricing table of the dashboard.
+    add_action('admin_menu', function () {
+        global $pagenow;
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only compares the page name.
+        if ('edit.php' === $pagenow && isset($_GET['page']) && 'html5-video-player-pricing' === $_GET['page'] && current_user_can('manage_options')) {
+            wp_safe_redirect(admin_url('edit.php?post_type=videoplayer&page=html5-video-player#/pricing'));
+            exit;
+        }
+    }, 0);
 
     require_once(__DIR__ . '/includes.php');
 

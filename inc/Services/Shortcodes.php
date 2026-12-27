@@ -13,10 +13,13 @@ class Shortcodes
 
   public function __construct()
   {
-    add_shortcode('video_player', [$this, 'video_player'], 10, 2);
-    // Prefixed name of the same shortcode; [video_player] stays for the content that already uses it.
-    add_shortcode('h5vp_video_player', [$this, 'video_player'], 10, 2);
-    add_shortcode('html5_video', [$this, 'html5_video'], 10, 2);
+    // The shortcodes shown in the admin.
+    add_shortcode('h5vp_video_player', [$this, 'video_player']);
+    add_shortcode('h5vp_video', [$this, 'html5_video']);
+
+    // The older names without the plugin prefix are kept for back-compat: existing posts use them, and renaming them would break those posts.
+    add_shortcode('video_player', [$this, 'video_player']);
+    add_shortcode('html5_video', [$this, 'html5_video']);
   }
 
   public function html5_video($atts)

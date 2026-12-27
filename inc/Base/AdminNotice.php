@@ -54,7 +54,7 @@ class AdminNotice
             /* translators: 1: removed shortcode, 2: replacement shortcode. */
             __('HTML5 Video Player: the plugin\'s old %1$s shortcode has been removed (WordPress\'s own [video] shortcode is not affected). Please use %2$s instead.', 'html5-video-player'),
             '<code>[video id=…]</code>',
-            '<code>[html5_video id=…]</code>'
+            '<code>[h5vp_video id=…]</code>'
         );
 
         printf(

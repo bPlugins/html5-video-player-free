@@ -2,7 +2,7 @@
 Contributors: bplugins, abuhayat, shamim10, farazi1
 Tags: html5 video player, mp4 player, plyr, video, video player
 Tested up to: 7.2
-Stable tag: 2.15.1
+Stable tag: 2.15.2
 Requires PHP: 7.4
 Requires at least: 6.5
 Donate link: https://www.buymeacoffee.com/abuhayat
@@ -90,7 +90,7 @@ https://youtube.com/watch?v=58P9jOzn7M4
 
 **Quick Player shortcode** (also available as `[h5vp_video_player]`, with the same attributes):
 
-***`[video_player src="video src"]`***
+***`[h5vp_video_player src="video src"]`***
 
 More attributes you can use:
 
@@ -201,7 +201,7 @@ Please report security bugs found in the source code of the HTML5 Video Player p
 
 == Source Code ==
 
-The full, human-readable source code of this plugin (including the React/TypeScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/html5-video-player-free (release tag `v2.15.1`: https://github.com/bPlugins/html5-video-player-free/releases/tag/v2.15.1). You can report bugs and contribute there too.
+The full, human-readable source code of this plugin (including the React/TypeScript that is compiled into the `build/` folder) is on GitHub: https://github.com/bPlugins/html5-video-player-free (release tag `v2.15.2`: https://github.com/bPlugins/html5-video-player-free/releases/tag/v2.15.2). You can report bugs and contribute there too.
 
 How to build it:
 
@@ -211,14 +211,13 @@ How to build it:
 
 == Third-Party Libraries ==
 
-* **Plyr 3.8.5** – the video player interface. Source: https://github.com/sampotts/plyr. License: MIT. `public/js/plyr-v3.8.5.polyfilled.js` is the official `dist/plyr.polyfilled.min.js` of Plyr 3.8.5 with a small bPlugins security patch: menu labels that contain `<` are written as text instead of HTML, Vimeo caption cues are parsed with an inert DOMParser, and the player keeps its own copy in `window.h5vpPlyr` so it does not replace another plugin's Plyr. The patch is made by `scripts/patch-plyr.py` in the repository (https://github.com/bPlugins/html5-video-player-free/blob/v2.15.1/scripts/patch-plyr.py), where each change is one readable replacement. `public/css/h5vp.css` is the plugin's own styling based on Plyr's CSS.
+* **Plyr 3.8.5** – the video player interface. Source: https://github.com/sampotts/plyr. License: MIT. `public/js/plyr-v3.8.5.polyfilled.js` is the official `dist/plyr.polyfilled.min.js` of Plyr 3.8.5 with a small bPlugins security patch: menu labels that contain `<` are written as text instead of HTML, Vimeo caption cues are parsed with an inert DOMParser, and the player keeps its own copy in `window.h5vpPlyr` so it does not replace another plugin's Plyr. The patch is made by `scripts/patch-plyr.py` in the repository (https://github.com/bPlugins/html5-video-player-free/blob/v2.15.2/scripts/patch-plyr.py), where each change is one readable replacement. `public/css/h5vp.css` is the plugin's own styling based on Plyr's CSS.
 * **hls.js 1.7.5** – HLS (.m3u8) streaming. Source: https://github.com/video-dev/hls.js. License: Apache-2.0. `public/js/hls.min.js` is the official `dist/hls.min.js` of the hls.js 1.7.5 npm package, unchanged except that the source map comment is removed. It is only loaded on pages that contain an HLS source.
-* **Codestar Framework 2.3.1 (Premium edition)** – the options framework of the player settings, Quick Player and Settings screens. Source: http://codestarframework.com/ (free edition: https://github.com/Codestar/codestar-framework). License: GPL-2.0-or-later. Only the classes and fields this plugin uses are included, changes are marked "bPlugins" in the code, and nothing is loaded from other servers (no Google Fonts, no CDN files).
-* **Font Awesome Free 5.15.4** – the icons of the Codestar screens, in `vendor/codestar-framework/assets/vendor/fontawesome`. License: icons CC BY 4.0, fonts OFL 1.1, code MIT. Version 5 is kept on purpose: Codestar 2.3.1 writes Font Awesome 5 class names (`fas`, `far`, `fab`), and the v4 shims keep older names working.
+* **Codestar Framework 2.3.1 (Premium edition)** – the options framework of the player settings, Quick Player and Settings screens. Source: http://codestarframework.com/ (free edition: https://github.com/Codestar/codestar-framework). License: GPL-2.0-or-later. Only the classes and fields this plugin uses are included, changes are marked "bPlugins" in the code, and nothing is loaded from other servers. Its icons use WordPress's Dashicons. The licence is in `vendor/codestar-framework/LICENSE.txt`.
 * **bpl-tools 2.3.0** – bPlugins' shared library for the admin dashboard and editor controls. Source: https://github.com/bPlugins/bpl-tools/tree/v2.3.0. License: GPL-2.0-or-later. Compiled into `build/`; for Guided Setup the build uses the plugin's own copy of its step component without the Pro lock state (`src/dashboard/onboarding/Step.js`).
 * **Freemius WordPress SDK 2.13.5** – opt-in usage data and the upgrade/checkout flow. Source: https://github.com/Freemius/wordpress-sdk. License: GPL-3.0. In `vendor/freemius/wordpress-sdk`, installed from its release archive.
 * **@dnd-kit** – core 6.3.1, sortable 10.0.0, utilities 3.2.2, modifiers 9.0.0 and accessibility 3.1.1 (MIT, https://github.com/clauderic/dnd-kit) – the drag-and-drop video list of the Playlist block (through bpl-tools' ItemsPanel), compiled into `build/blocks/playlist/index.js`. Installed by `npm ci` from this plugin's `package.json`.
-* **React Router 7.18.8** (MIT, https://github.com/remix-run/react-router), **Immer 11.2.15** (MIT, https://github.com/immerjs/immer), **lucide-react 1.94.0** (ISC, https://github.com/lucide-icons/lucide) and **bp-utils 0.0.13** (MIT, https://github.com/shehabulislam/bp-utils) – compiled into `build/`. The licence texts of the npm packages in each bundle are in the `.LICENSE.txt` file next to it (for example `build/dashboard.js.LICENSE.txt`).
+* **React Router 7.18.8** (MIT, https://github.com/remix-run/react-router), **Immer 11.2.26** (MIT, https://github.com/immerjs/immer), **lucide-react 1.96.0** (ISC, https://github.com/lucide-icons/lucide) and **bp-utils 0.0.13** (MIT, https://github.com/shehabulislam/bp-utils) – compiled into `build/`. The licence texts of the npm packages in each bundle are in the `.LICENSE.txt` file next to it (for example `build/dashboard.js.LICENSE.txt`).
 
 == External Services ==
 
@@ -234,7 +233,7 @@ When a player uses a Vimeo video, the site's server asks Vimeo for the video's t
 Vimeo Terms of Service: https://vimeo.com/terms – Vimeo Privacy Policy: https://vimeo.com/privacy
 
 = Freemius =
-The Freemius SDK shows an opt-in screen after activation. Only if the site owner opts in, it sends the site's address, WordPress and PHP versions, plugin version, the admin's name and email and plugin events (activation, deactivation, uninstall) to Freemius. If the owner skips, nothing is sent. Buying the Pro version on the Pricing page opens Freemius checkout (`https://checkout.freemius.com`) in a new tab only after a click.
+The Freemius SDK shows an opt-in screen after activation. Only if the site owner opts in, it sends the site's address, WordPress and PHP versions, plugin version, the admin's name and email and plugin events (activation, deactivation, uninstall) to Freemius. If the owner skips, no usage data is sent. When the plugin is deactivated, a feedback form can open: only if you submit it, your reason, any text you typed and an anonymous site ID are sent to Freemius. Buying the Pro version on the Pricing page opens Freemius checkout (`https://checkout.freemius.com`) in a new tab only after a click.
 Freemius Terms: https://freemius.com/terms/ – Freemius Privacy Policy: https://freemius.com/privacy/
 
 = Live demos on the dashboard page =
@@ -242,6 +241,12 @@ The Demos tab of the admin-only dashboard links to live demos on wpvideoplayer.c
 Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugins.com/privacy-policy/
 
 == Changelog ==
+
+= 2.15.2 - 27 December, 2026 =
+* **Security:** Admin settings are cleaned as they are read and escaped where they are printed.
+* **Privacy:** The Pricing menu opens the plugin's own pricing table, and the opt-in icon is bundled.
+* **Changed:** The admin shows the shortcodes as [h5vp_video], [h5vp_video_player] and [h5vp_video_library]. The older names keep working.
+* **Updated:** Immer 11.2.26 and lucide-react 1.96.0. Font Awesome is no longer included.
 
 = 2.15.1 - 20 December, 2026 =
 * **Security:** Settings export, import and reset are limited to administrators

@@ -522,6 +522,10 @@ function h5vp_process_block_attributes($attributes)
                 if (preg_match('/[<>{};@]/', $value)) {
                     continue;
                 }
+                // These settings hold sizes and colors only: skip CSS escapes and functions that load a file from an address.
+                if (preg_match('/\\\\|(?:url|image|image-set|src)\s*\(/i', $value)) {
+                    continue;
+                }
                 $clean_styles[$selector][$prop] = $value;
             }
         }

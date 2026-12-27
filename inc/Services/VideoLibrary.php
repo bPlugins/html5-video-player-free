@@ -4,7 +4,7 @@
  *
  * - A "Video Categories" taxonomy on the players (Html5 Video Player > Video Categories). The category shows
  *   as a column in the players list, and bulk edit can assign it to many players at once.
- * - [html5_video_library category="my-category" layout="grid" columns="3"] and the "Video Library" block show
+ * - [h5vp_video_library category="my-category" layout="grid" columns="3"] and the "Video Library" block show
  *   the players of a category as a grid or a list. Every card is the player itself, so each video keeps its own
  *   settings.
  *
@@ -28,6 +28,8 @@ class VideoLibrary
 		add_action('init', [$this, 'register_taxonomy'], 11);
 		add_action('init', [$this, 'register_block'], 20);
 		add_action('admin_menu', [$this, 'badge_menu_entry'], 99);
+		add_shortcode('h5vp_video_library', [$this, 'shortcode']);
+		// The older name is kept for back-compat: existing posts use it, and renaming it would break them.
 		add_shortcode('html5_video_library', [$this, 'shortcode']);
 	}
 

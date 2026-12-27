@@ -102,6 +102,14 @@ class BundledLicenses {
   }
 }
 
+// Default texts of the shared Feature Comparison page that talk about "unlocking". The dashboard passes its own texts,
+// so these are never shown; the build holds plain texts instead. bpl-tools itself is not changed.
+const freeTextRule = {
+  test: /bpl-tools[\\/]Admin[\\/]FeatureCompare[\\/].*\.js$/,
+  enforce: "pre",
+  use: [require.resolve("./scripts/free-text-loader.js")],
+};
+
 const entry = {
   ...defaultConfig.entry(),
   admin: "./src/admin.ts",
@@ -115,6 +123,10 @@ const entry = {
 module.exports = {
   ...defaultConfig,
   entry,
+  module: {
+    ...defaultConfig.module,
+    rules: [freeTextRule, ...defaultConfig.module.rules],
+  },
   resolve: {
     ...defaultConfig.resolve,
     // bpl-tools sits next to this plugin and has no node_modules of its own in a clean

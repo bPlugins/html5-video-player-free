@@ -54,7 +54,7 @@ export const editorGuide = (editor) => {
             label: __('Adding a video with a shortcode:', 'html5-video-player'),
             steps: [
                 __('Go to <strong>Video Player &rsaquo; Add New Player</strong> and add your video source', 'html5-video-player'),
-                __('Publish it, then copy the generated <code>[html5_video id="12"]</code> shortcode', 'html5-video-player'),
+                __('Publish it, then copy the generated <code>[h5vp_video id="12"]</code> shortcode', 'html5-video-player'),
                 __('Paste that shortcode into any post, page, widget, or template file', 'html5-video-player')
             ]
         }

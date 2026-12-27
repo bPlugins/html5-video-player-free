@@ -85,9 +85,9 @@ class ProNotice
 			'h5vp_option' => [
 				'General' => [
 					__('Default player settings', 'html5-video-player') => __('Set Repeat, Muted, Auto Play, Seek Time and the control buttons once, for every shortcode player.', 'html5-video-player'),
-					__('Speed & Captions', 'html5-video-player') => __('Choose the speed list, and the caption size, color and background.', 'html5-video-player'),
+					__('Speed & Captions', 'html5-video-player') => __('Set one speed list for every player, and choose the caption size, color and background.', 'html5-video-player'),
 					__('Player Translation', 'html5-video-player') => __('Translate every text of the player.', 'html5-video-player'),
-					__('Subtitle converter', 'html5-video-player') => __('Convert SRT subtitles to .vtt, and allow .vtt uploads.', 'html5-video-player'),
+					__('Subtitle converter', 'html5-video-player') => __('Convert SRT subtitles to .vtt.', 'html5-video-player'),
 					__('Custom CSS', 'html5-video-player') => __('Add your own CSS for the players.', 'html5-video-player'),
 					__('Analytics & GA4', 'html5-video-player') => __('See views and watch time, and send events to Google Analytics.', 'html5-video-player'),
 					__('Email integrations', 'html5-video-player') => __('Connect Mailchimp, MailerLite, ActiveCampaign, FluentCRM or webhooks.', 'html5-video-player'),

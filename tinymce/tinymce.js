@@ -39,7 +39,7 @@ jQuery(document).ready(function ($) {
       })
       .on("select", function () {
         var attachment = tnc_file_uploader.state().get("selection").first().toJSON();
-        wp.media.editor.insert('[video_player file="' + attachment?.url + '"]');
+        wp.media.editor.insert('[h5vp_video_player file="' + attachment?.url + '"]');
       })
       .open();
   });
@@ -48,7 +48,7 @@ jQuery(document).ready(function ($) {
   jQuery("#h5vp_insert_scrt").on("click", function () {
     if (jQuery("#h5vptinymce_select_slider").val() != "select") {
       var sccode;
-      sccode = "[html5_video id=" + jQuery("#h5vptinymce_select_slider option:selected").val() + "]";
+      sccode = "[h5vp_video id=" + jQuery("#h5vptinymce_select_slider option:selected").val() + "]";
 
       if (jQuery("#wp-content-editor-container > textarea").is(":visible")) {
         var val = jQuery("#wp-content-editor-container > textarea").val() + sccode;

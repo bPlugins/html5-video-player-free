@@ -1,0 +1,55 @@
+/*
+ * bPlugins change: Font Awesome is not bundled. The icons the framework shows in this plugin
+ * (section, help, group, dimension and color-picker icons) use WordPress's own Dashicons font instead.
+ */
+.csf .fa,
+.csf .fas,
+.csf .far,
+.csf .fab {
+  font-family: dashicons;
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  text-transform: none;
+  text-decoration: none;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+/* Dashicons glyphs are drawn smaller than Font Awesome's at the same font size. */
+.csf .fa:before,
+.csf .fas:before,
+.csf .far:before,
+.csf .fab:before {
+  font-size: 1.3em;
+  vertical-align: middle;
+}
+.csf .fa-bolt:before { content: "\f311"; }
+.csf .fa-play:before { content: "\f522"; }
+.csf .fa-expand:before { content: "\f211"; }
+.csf .fa-sliders-h:before { content: "\f108"; }
+.csf .fa-chart-bar:before { content: "\f185"; }
+.csf .fa-outdent:before { content: "\f221"; }
+.csf .fa-indent:before { content: "\f222"; }
+.csf .fa-question-circle:before { content: "\f223"; }
+.csf .fa-arrows-alt:before { content: "\f545"; }
+.csf .fa-clone:before { content: "\f105"; }
+.csf .fa-times:before { content: "\f335"; }
+.csf .fa-arrows-alt-h:before { content: "\f229"; }
+.csf .fa-arrows-alt-v:before { content: "\f156"; }
+.csf .fa-angle-right:before { content: "\f345"; }
+.csf .fa-angle-down:before { content: "\f347"; }
+.csf .fa-plus-circle:before { content: "\f502"; }
+.csf .fa-shield:before { content: "\f332"; }
+.csf .fa-toggle-off:before { content: "\f159"; }
+.csf .fa-toggle-on:before,
+.csf-field .csf--transparent-active .fa:before { content: "\f12a"; }
+.csf-nav ul li .csf-arrow:after {
+  font-family: dashicons;
+  font-weight: 400;
+  content: "\f345";
+  font-size: 12px;
+  margin-top: -6px;
+}

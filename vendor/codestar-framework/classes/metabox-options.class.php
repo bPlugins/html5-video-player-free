@@ -206,7 +206,7 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
                 $tab_error = ( ! empty( $errors['sections'][$tab_key] ) ) ? '<i class="csf-label-error csf-error">!</i>' : '';
                 $tab_icon  = ( ! empty( $section['icon'] ) ) ? '<i class="csf-tab-icon '. esc_attr( $section['icon'] ) .'"></i>' : '';
 
-                echo '<li><a href="#">'. $tab_icon . $section['title'] . $tab_error .'</a></li>';
+                echo '<li><a href="#">'. wp_kses_post( $tab_icon . $section['title'] . $tab_error ) .'</a></li>';
 
                 $tab_key++;
 
@@ -237,8 +237,8 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
 
               echo '<div class="csf-section hidden'. esc_attr( $section_onload . $section_class ) .'">';
 
-              echo ( $section_title || $section_icon ) ? '<div class="csf-section-title"><h3>'. $section_icon . $section_title .'</h3></div>' : '';
-              echo ( ! empty( $section['description'] ) ) ? '<div class="csf-field csf-section-description">'. $section['description'] .'</div>' : '';
+              echo ( $section_title || $section_icon ) ? '<div class="csf-section-title"><h3>'. wp_kses_post( $section_icon . $section_title ) .'</h3></div>' : '';
+              echo ( ! empty( $section['description'] ) ) ? '<div class="csf-field csf-section-description">'. wp_kses_post( $section['description'] ) .'</div>' : '';
 
               if ( ! empty( $section['fields'] ) ) {
 
@@ -294,6 +294,17 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
 
     }
 
+    // bPlugins: sanitizes one field's submitted value with the field's own sanitize callback, or wp_kses_post.
+    public function sanitize_field_value( $field, $value ) {
+
+      if ( isset( $field['sanitize'] ) && is_callable( $field['sanitize'] ) ) {
+        return call_user_func( $field['sanitize'], $value );
+      }
+
+      return is_array( $value ) ? wp_kses_post_deep( $value ) : wp_kses_post( $value );
+
+    }
+
     // save metabox
     public function save_meta_box( $post_id ) {
 
@@ -312,11 +323,12 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
         return $post_id;
       }
 
-      // XSS ok.
-      // No worries, This "POST" requests is sanitizing in the below foreach.
-      $request = ( ! empty( $_POST[ $this->unique ] ) ) ? $_POST[ $this->unique ] : array();
+      // bPlugins change: each field's value is read on its own, unslashed and sanitized as it is read (with the
+      // field's own sanitize callback, or wp_kses_post). Other keys of the request are not read.
+      $has_request = ( ! empty( $_POST[ $this->unique ] ) && is_array( $_POST[ $this->unique ] ) );
+      $is_reset    = ( $has_request && ! empty( $_POST[ $this->unique ]['_reset'] ) );
 
-      if ( ! empty( $request ) ) {
+      if ( $has_request ) {
 
         foreach ( $this->sections as $section ) {
 
@@ -327,26 +339,9 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
               if ( ! empty( $field['id'] ) ) {
 
                 $field_id    = $field['id'];
-                $field_value = isset( $request[$field_id] ) ? $request[$field_id] : '';
+                $field_value = isset( $_POST[ $this->unique ][ $field_id ] ) ? $this->sanitize_field_value( $field, wp_unslash( $_POST[ $this->unique ][ $field_id ] ) ) : '';
 
-                // Sanitize "post" request of field.
-                if ( ! isset( $field['sanitize'] ) ) {
-
-                  if( is_array( $field_value ) ) {
-                    $data[$field_id] = wp_kses_post_deep( $field_value );
-                  } else {
-                    $data[$field_id] = wp_kses_post( $field_value );
-                  }
-
-                } else if( isset( $field['sanitize'] ) && is_callable( $field['sanitize'] ) ) {
-
-                  $data[$field_id] = call_user_func( $field['sanitize'], $field_value );
-
-                } else {
-
-                  $data[$field_id] = $field_value;
-
-                }
+                $data[$field_id] = $field_value;
 
                 // Validate "post" request of field.
                 if ( isset( $field['validate'] ) && is_callable( $field['validate'] ) ) {
@@ -379,7 +374,7 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
 
       do_action( "csf_{$this->unique}_save_before", $data, $post_id, $this );
 
-      if ( empty( $data ) || ! empty( $request['_reset'] ) ) {
+      if ( empty( $data ) || $is_reset ) {
 
         if ( $this->args['data_type'] !== 'serialize' ) {
           foreach ( $this->pre_fields as $field ) {
@@ -395,10 +390,11 @@ if ( ! class_exists( 'CSF_Metabox' ) ) {
 
         if ( $this->args['data_type'] !== 'serialize' ) {
           foreach ( $data as $key => $value ) {
-            update_post_meta( $post_id, $key, $value );
+            // The values are unslashed; update_post_meta() unslashes again, so they are slashed here.
+            update_post_meta( $post_id, $key, wp_slash( $value ) );
           }
         } else {
-          update_post_meta( $post_id, $this->unique, $data );
+          update_post_meta( $post_id, $this->unique, wp_slash( $data ) );
         }
 
         if ( ! empty( $errors ) ) {

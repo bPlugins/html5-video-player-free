@@ -1830,7 +1830,7 @@
         //
         //
         // Chosen init
-        if ( $this.find('.csf--chosen').length ) {
+        if ( $this.find('.csf--chosen').length && $.fn.chosen ) {
 
           var $chosen_selects = $this.find('select');
 
@@ -2987,6 +2987,10 @@
   // ChosenJS
   //
   $.fn.csf_chosen = function() {
+    // bPlugins: Chosen is not bundled (deprecated); a select keeps the browser's own dropdown.
+    if ( ! $.fn.chosen ) {
+      return this;
+    }
     return this.each( function() {
 
       var $this       = $(this),

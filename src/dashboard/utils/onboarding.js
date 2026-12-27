@@ -119,7 +119,7 @@ export const onboardingInfo = () => [
                         value: 'shortcode',
                         label: __('Shortcode', 'html5-video-player'),
                         icon: shortcodeTabIcon,
-                        description: __('Paste [html5_video id="..."] into any post or widget', 'html5-video-player')
+                        description: __('Paste [h5vp_video id="..."] into any post or widget', 'html5-video-player')
                     },
                     {
                         value: 'gutenberg',

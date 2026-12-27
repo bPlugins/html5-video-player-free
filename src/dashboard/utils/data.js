@@ -74,7 +74,7 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
                     {
                         num: 3,
                         title: 'Copy Shortcode',
-                        body: 'Publish the player post and copy the generated shortcode (e.g., <code>[html5_video id="..."]</code>).'
+                        body: 'Publish the player post and copy the generated shortcode (e.g., <code>[h5vp_video id="..."]</code>).'
                     },
                     {
                         num: 4,
@@ -143,6 +143,16 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
         ]
     },
     changelogs: [
+        {
+            version: '2.15.2 - 27 Dec, 2026',
+            type: 'fix',
+            list: [
+                '<strong>Security:</strong> Admin settings are cleaned as they are read and escaped where they are printed.',
+                '<strong>Privacy:</strong> The Pricing menu opens the plugin\'s own pricing table, and the opt-in icon is bundled.',
+                '<strong>Changed:</strong> The admin shows the shortcodes as [h5vp_video], [h5vp_video_player] and [h5vp_video_library]. The older names keep working.',
+                '<strong>Updated:</strong> Immer 11.2.26 and lucide-react 1.96.0. Font Awesome is no longer included.'
+            ]
+        },
         {
             version: '2.15.1 - 20 Dec, 2026',
             type: 'fix',
