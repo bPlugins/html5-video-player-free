@@ -1071,20 +1071,6 @@ svg.h5vp_shortcode_copy_btn.h5vp-copied {
   }
 }
 
-// hide pricing menu from menu list 
-#toplevel_page_html5-video-player ul li:has(.fs-submenu-item.html5-video-player.pricing):not(:has(.fs-submenu-item.html5-video-player.pricing.upgrade-mode)) {
-  display: none;
-}
-
-// desing upgrade menu
-.fs-submenu-item.html5-video-player.pricing.upgrade-mode {
-  background: #146ef5;
-  padding: 9px 20px 9px 18px;
-  color: #fff;
-  border-radius: 3px;
-  display: inline-block;
-}
-
 .pdfp-metabox-upgrade-section {
   display: flex;
   align-items: center;

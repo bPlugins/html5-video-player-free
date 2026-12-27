@@ -148,7 +148,7 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
             type: 'fix',
             list: [
                 '<strong>Security:</strong> Admin settings are cleaned as they are read and escaped where they are printed.',
-                '<strong>Privacy:</strong> The Pricing menu opens the plugin\'s own pricing table, and the opt-in icon is bundled.',
+                '<strong>Privacy:</strong> The Upgrade menu opens the plugin\'s own pricing table, and the opt-in icon is bundled.',
                 '<strong>Changed:</strong> The admin shows the shortcodes as [h5vp_video], [h5vp_video_player] and [h5vp_video_library]. The older names keep working.',
                 '<strong>Updated:</strong> Immer 11.2.26 and lucide-react 1.96.0. Font Awesome is no longer included.'
             ]
