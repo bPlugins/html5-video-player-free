@@ -91,6 +91,17 @@ class H5VPAdmin
 			20
 		);
 
+		// Opens the pricing table of the dashboard. A plain link, so no page is registered for it.
+		add_submenu_page(
+			'edit.php?post_type=videoplayer',
+			__('Upgrade', 'html5-video-player'),
+			'<span style="background:#146ef5;color:#fff;padding:9px 20px 9px 18px;border-radius:3px;display:inline-block;">' . esc_html__('Upgrade', 'html5-video-player') . '&nbsp;&nbsp;' . (is_rtl() ? '&#x2190;' : '&#x27a4;') . '</span>',
+			'manage_options',
+			'edit.php?post_type=videoplayer&page=html5-video-player#/pricing',
+			'',
+			100
+		);
+
 		// Registered so the screen is reachable by URL, then hidden from the
 		// menu. add_submenu_page( null, ... ) would do the same but is
 		// deprecated as of PHP 8.1.
