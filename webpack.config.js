@@ -110,6 +110,19 @@ const freeTextRule = {
   use: [require.resolve("./scripts/free-text-loader.js")],
 };
 
+const freeIconsRule = {
+  test: /bpl-tools[\\/](?:Admin[\\/])?utils[\\/]icons\.js$/,
+  enforce: "pre",
+  use: [require.resolve("./scripts/free-icons-loader.js")],
+};
+
+// Immer's error text uses a shortened link; the build holds the full address of the same page.
+const fullLinksRule = {
+  test: /immer[\\/]dist[\\/].*\.m?js$/,
+  enforce: "pre",
+  use: [require.resolve("./scripts/full-links-loader.js")],
+};
+
 const entry = {
   ...defaultConfig.entry(),
   admin: "./src/admin.ts",
@@ -125,7 +138,7 @@ module.exports = {
   entry,
   module: {
     ...defaultConfig.module,
-    rules: [freeTextRule, ...defaultConfig.module.rules],
+    rules: [freeTextRule, freeIconsRule, fullLinksRule, ...defaultConfig.module.rules],
   },
   resolve: {
     ...defaultConfig.resolve,
