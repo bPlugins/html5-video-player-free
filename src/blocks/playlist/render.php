@@ -93,7 +93,7 @@ $h5vp_data = array(
     'videos' => $h5vp_attributes['videos'],
     'styles' => array(
         'h5vp_playlist_container' => array(
-            'width' => !empty($h5vp_attributes['playerWidth']) ? $h5vp_attributes['playerWidth'] : '100%',
+            'width' => h5vp_css_size($h5vp_attributes['playerWidth'] ?? '') ?: '100%',
             'max-width' => '100%',
         ),
     ),

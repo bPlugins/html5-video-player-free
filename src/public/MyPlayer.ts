@@ -423,10 +423,10 @@ class MyPlayer extends EventEmitter {
   private wireGlobalEvents(): void {
 
     // Global instance tracking
-    if (!window.instance) {
-      window.instance = [];
+    if (!Array.isArray(window.h5vpInstances)) {
+      window.h5vpInstances = [];
     }
-    window.instance.push(this.player);
+    window.h5vpInstances.push(this.player);
 
     // Progress bar fallback — update manually if Plyr doesn't. Bound at most once: every play
     // event used to stack another timeupdate listener.
@@ -454,7 +454,7 @@ class MyPlayer extends EventEmitter {
 
       // "Play one player at a time" setting — pause every other instance on the page.
       if (this.local?.pauseOther) {
-        window.instance?.forEach((p: any) => {
+        window.h5vpInstances?.forEach((p: any) => {
           if (p && p !== this.player && p.playing) {
             p.pause();
           }
@@ -1003,9 +1003,9 @@ class MyPlayer extends EventEmitter {
       this.hls = null;
     }
     // Drop the instance from the shared registry so the dead Plyr can be garbage-collected.
-    if (Array.isArray(window.instance)) {
-      const index = window.instance.indexOf(this.player);
-      if (index !== -1) window.instance.splice(index, 1);
+    if (Array.isArray(window.h5vpInstances)) {
+      const index = window.h5vpInstances.indexOf(this.player);
+      if (index !== -1) window.h5vpInstances.splice(index, 1);
     }
     this.player?.destroy();
   }

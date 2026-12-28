@@ -4,19 +4,20 @@ import SkinDefault from "./SkinDefault";
 import SkinMinimal from "./SkinMinimal";
 import SkinCompact from "./SkinCompact";
 import "../style.scss";
+import { cssColor, cssSize } from "../../../utils/cssValue";
 
 const AudioPlayer = ({ attributes }: { attributes: AudioBlockAttributes }) => {
     const {
         skin = "default",
-        source,
-        width,
-        borderRadius,
-        backgroundColor,
-        primaryColor,
-        textColor
+        source
     } = attributes;
 
-    const brandColor = primaryColor || window.h5vpAudioBlock?.brandColor || "#005aff";
+    const width = cssSize(attributes.width);
+    const borderRadius = cssSize(attributes.borderRadius);
+    const backgroundColor = cssColor(attributes.backgroundColor);
+    const textColor = cssColor(attributes.textColor);
+
+    const brandColor = cssColor(attributes.primaryColor) || window.h5vpAudioBlock?.brandColor || "#005aff";
 
     const customStyles: React.CSSProperties = {
         ...(width ? { width, maxWidth: "100%" } : {}),

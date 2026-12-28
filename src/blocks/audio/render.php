@@ -36,6 +36,13 @@ foreach (array('title', 'artist', 'width', 'borderRadius', 'backgroundColor', 'p
     }
 }
 
+// These go into the player's style, so only sizes and colours are kept.
+foreach (array('width' => 'h5vp_css_size', 'borderRadius' => 'h5vp_css_size', 'backgroundColor' => 'h5vp_css_color', 'primaryColor' => 'h5vp_css_color', 'textColor' => 'h5vp_css_color') as $h5vp_style_key => $h5vp_clean) {
+    if (isset($h5vp_attributes[$h5vp_style_key])) {
+        $h5vp_attributes[$h5vp_style_key] = $h5vp_clean($h5vp_attributes[$h5vp_style_key]);
+    }
+}
+
 $h5vp_wrapper_attributes = get_block_wrapper_attributes();
 ?>
 
