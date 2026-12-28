@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { PlaylistBlockAttributes } from "../types";
 import { useVideoDuration } from "../../Components/Common/playlist/useVideoDuration";
+import { cssSize } from "src/utils/cssValue";
 
 interface PreviewProps {
   attributes: PlaylistBlockAttributes;
@@ -69,7 +70,7 @@ const Preview: React.FC<PreviewProps> = ({ attributes }) => {
     >
       <div
         className="h5vp_playlist_container"
-        style={{ width: playerWidth, maxWidth: "100%" }}
+        style={{ width: cssSize(playerWidth) || undefined, maxWidth: "100%" }}
       >
         <div
           className="video__wrapper"

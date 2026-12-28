@@ -493,43 +493,14 @@ function h5vp_process_block_attributes($attributes)
         ];
     }
 
-    // The frontend writes 'styles' and 'uniqueId' straight into a <style>
-    // element. Attributes originate from post_content, which a
-    // contributor-level user can edit directly, so both need to be safe
-    // as CSS selectors/declarations before they ever reach the browser.
+    // The frontend builds the player's CSS from 'styles' and 'uniqueId'. Both come from post_content,
+    // which a contributor can edit, so only what the plugin itself sets is kept.
     if (!empty($attributes['uniqueId'])) {
         $attributes['uniqueId'] = preg_replace('/[^A-Za-z0-9_-]/', '', (string) $attributes['uniqueId']);
     }
 
-    if (!empty($attributes['styles']) && is_array($attributes['styles'])) {
-        $clean_styles = [];
-        foreach ($attributes['styles'] as $selector => $declarations) {
-            if (!is_array($declarations)) {
-                continue;
-            }
-            $selector = preg_replace('/[^A-Za-z0-9_\-.#:>\s\[\]="\']/', '', (string) $selector);
-            if ('' === $selector) {
-                continue;
-            }
-            foreach ($declarations as $prop => $value) {
-                $prop = preg_replace('/[^A-Za-z0-9-]/', '', (string) $prop);
-                if ('' === $prop || !is_scalar($value)) {
-                    continue;
-                }
-                $value = (string) $value;
-                // Reject anything that could close the <style> element or
-                // open a new, attacker-controlled rule.
-                if (preg_match('/[<>{};@]/', $value)) {
-                    continue;
-                }
-                // These settings hold sizes and colors only: skip CSS escapes and functions that load a file from an address.
-                if (preg_match('/\\\\|(?:url|image|image-set|src)\s*\(/i', $value)) {
-                    continue;
-                }
-                $clean_styles[$selector][$prop] = $value;
-            }
-        }
-        $attributes['styles'] = $clean_styles;
+    if (isset($attributes['styles'])) {
+        $attributes['styles'] = h5vp_clean_styles($attributes['styles']);
     }
 
     $attributes['skin'] = 'default';
@@ -544,6 +515,74 @@ function h5vp_process_block_attributes($attributes)
     return $attributes;
 }
 
+
+/**
+ * A CSS size: "100%", "500px", "4px 8px", "auto" or "calc(100% - 20px)". Anything else gives ''.
+ * The same rules run in the browser (src/utils/cssValue.ts).
+ */
+function h5vp_css_size($value)
+{
+    $size = is_scalar($value) ? trim((string) $value) : '';
+    if ('' === $size || strlen($size) > 100) {
+        return '';
+    }
+    $length = '(?:\d+\.?\d*|\.\d+)(?:%|[a-z]{1,5})?';
+    if (preg_match('/^' . $length . '(?:\s+' . $length . '){0,3}$/iD', $size) || preg_match('/^(?:auto|none|fit-content|min-content|max-content)$/iD', $size)) {
+        return $size;
+    }
+    // Only the CSS math functions may be nested, never one that loads a file.
+    if (preg_match('/^(?:calc|min|max|clamp)\([\d\s.+\-*\/%,()a-z]+\)$/iD', $size) && !preg_match('/\b(?!(?:calc|min|max|clamp)\s*\()[a-z]+\s*\(/i', $size)) {
+        return $size;
+    }
+
+    return '';
+}
+
+/** A CSS colour: hex, a colour name, rgb()/hsl() and the like, or a theme palette colour. Anything else gives ''. */
+function h5vp_css_color($value)
+{
+    $color = is_string($value) ? trim($value) : '';
+    if (strlen($color) > 100) {
+        return '';
+    }
+
+    return preg_match('/^(?:#[0-9a-f]{3,8}|[a-z]{3,30}|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch)\([\d\s.,%\/+\-a-z]+\)|var\(\s*--wp--[a-z0-9_-]+\s*\))$/iD', $color) ? $color : '';
+}
+
+/** Keep only the player parts and the style settings the plugin itself sets. */
+function h5vp_clean_styles($styles)
+{
+    $clean = [];
+    foreach (is_array($styles) ? $styles : [] as $part => $declarations) {
+        if (!in_array($part, ['plyr_wrapper', '.plyr_wrapper', 'plyr', '.plyr'], true) || !is_array($declarations)) {
+            continue;
+        }
+        foreach ($declarations as $property => $value) {
+            switch ($property) {
+                case 'width':
+                case 'maxWidth':
+                case 'max-width':
+                case 'borderRadius':
+                case 'border-radius':
+                    $value = h5vp_css_size($value);
+                    break;
+                case 'overflow':
+                    $value = in_array($value, ['visible', 'hidden', 'clip', 'auto', 'scroll'], true) ? $value : '';
+                    break;
+                case '--plyr-color-main':
+                    $value = h5vp_css_color($value);
+                    break;
+                default:
+                    $value = '';
+            }
+            if ('' !== $value) {
+                $clean[$part][$property] = $value;
+            }
+        }
+    }
+
+    return $clean;
+}
 
 /**
  * Normalise a player alignment value.

@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useRef } from 'react';
 import camelToKebabCase from '../../../utils/camelToKebabCase';
-import { cssValue, cssSelector } from '../../../utils/cssValue';
+import { cssDeclaration, cssSelector } from '../../../utils/cssValue';
 import { StylesMap } from '../../../interfaces/MyPlayerInterface';
 
 // ────────────────────────────────────────────────────────────────
@@ -30,22 +30,20 @@ const Style = ({ styles = {}, uniqueId }: StyleProps) => {
   const rules = useMemo(() => {
     const result: string[] = [];
 
-    if (typeof styles === 'object') {
+    if (styles && typeof styles === 'object') {
       for (const key of Object.keys(styles)) {
         const value = styles[key];
-        if (typeof value !== 'object') continue;
+        const selector = cssSelector(key);
+        if (!selector || !value || typeof value !== 'object') continue;
 
         const declarations = Object.entries(value)
-          .map(([prop, val]) => [camelToKebabCase(prop).replace(/[^a-zA-Z0-9-]/g, ''), val])
-          .filter(([prop]) => prop)
-          .map(([prop, val]) => `${prop}: ${cssValue(val)};`)
+          .map(([prop, val]) => [camelToKebabCase(prop), val] as const)
+          .map(([prop, val]) => [prop, cssDeclaration(prop, val)])
+          .filter(([, val]) => val)
+          .map(([prop, val]) => `${prop}: ${val};`)
           .join(' ');
 
-        const selector = cssSelector(key);
-        if (!selector) continue;
-
-        const prefix = ['.', '#'].includes(selector[0]) ? '' : '.';
-        result.push(`#${safeUniqueId} ${prefix}${selector}{${declarations}}`);
+        result.push(`#${safeUniqueId} ${selector}{${declarations}}`);
       }
     }
 

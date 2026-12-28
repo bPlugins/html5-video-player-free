@@ -22,7 +22,7 @@ interface Window {
     Plyr: any;
     h5vpPlyr: any;
     h5vpI18n: any;
-    instance: [Plyr?];
+    h5vpInstances: Plyr[];
     dashjs: any;
     Hls: any;
     hpublic: any;

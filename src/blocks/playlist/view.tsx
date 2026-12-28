@@ -9,6 +9,7 @@ import PlaylistSimple from "src/blocks/Components/Common/playlist/PlaylistSimple
 import "src/playlist.scss";
 import { playMounted, whenNearViewport } from "src/utils/lazyMount";
 import { rescanOnDomChange } from "src/utils/domWatch";
+import { cssSize } from "src/utils/cssValue";
 
 // Support both React 18 createRoot and legacy render
 const renderRoot = (container: HTMLElement, element: React.ReactElement) => {
@@ -27,18 +28,13 @@ interface PlaylistAppProps {
 
 // render.php emits CSS-cased keys ("max-width") because that payload is shared
 // verbatim with Pro, which feeds it to a <style> writer. React's style prop wants
-// camelCase and warns on anything else, so translate at the boundary rather than
-// diverging from the payload contract.
+// camelCase, so translate at the boundary rather than diverging from the payload
+// contract. Only the two sizes render.php sets are read; anything else is ignored.
 const toReactStyle = (styles?: Record<string, any>): React.CSSProperties => {
-  if (!styles) return {};
+  const width = cssSize(styles?.width);
+  const maxWidth = cssSize(styles?.["max-width"]);
 
-  return Object.keys(styles).reduce((acc: Record<string, any>, key) => {
-    const camelKey = key.startsWith("--")
-      ? key
-      : key.replace(/-([a-z])/g, (_match, char: string) => char.toUpperCase());
-    acc[camelKey] = styles[key];
-    return acc;
-  }, {});
+  return { ...(width && { width }), ...(maxWidth && { maxWidth }) };
 };
 
 const PlaylistApp: React.FC<PlaylistAppProps> = ({ data, startPlaying = false }) => {
