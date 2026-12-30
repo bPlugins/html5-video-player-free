@@ -6,6 +6,7 @@ import { isIOS } from "src/utils/isIOS";
 import { plainText, safeUrl, sanitizePlayerOptions } from "src/utils/playerSecurity";
 import { watchMediaError } from "src/utils/mediaError";
 import { applyDefaultVolume, applyFit } from "src/utils/playerExtras";
+import { fitControls } from "src/utils/fitControls";
 
 
 // ────────────────────────────────────────────────────────────────
@@ -101,6 +102,9 @@ class MyPlayer extends EventEmitter {
   private seekFixBound = false;
   private destroyed = false;
   private stopMediaWatch: (() => void) | null = null;
+  private stopFitControls: (() => void) | null = null;
+  /** The iPhone/iPad's own fullscreen player is open. */
+  private nativeFullscreen = false;
 
   constructor(media: HTMLVideoElement, attributes: any, config: PlayerConstructorOptions) {
     super();
@@ -406,6 +410,8 @@ class MyPlayer extends EventEmitter {
     // Plyr has wrapped the <video> by now, so loading can start without being restarted by the move.
     this.applyPreload();
     this.keepNativeCaptionsHidden();
+    this.showCaptionsInNativeFullscreen();
+    this.stopFitControls = fitControls(this.player);
     this.player.on("ready", () => this.onReady());
     this.player.on("loadedmetadata", () => {
       if (!this.initialized) {
@@ -638,11 +644,6 @@ class MyPlayer extends EventEmitter {
 
       this.controlTouchAction();
 
-      // Small progress bar — move controls up
-      const progressWidth = this.player.elements?.progress?.offsetWidth;
-      if (progressWidth < 50) {
-        this.player.elements?.container?.classList?.add("h5vp_progressbar_up");
-      }
     });
   }
 
@@ -654,7 +655,7 @@ class MyPlayer extends EventEmitter {
    * Plyr draws captions itself and toggles them with its CC button, so the browser's own caption
    * rendering has to stay off. iOS re-enables a track on its own (default track, accessibility
    * caption settings), which showed captions whether CC was on or off. iOS's native fullscreen
-   * player is left alone: there the viewer picks captions from its own menu.
+   * player is left alone (see showCaptionsInNativeFullscreen).
    */
   private keepNativeCaptionsHidden(): void {
     const media = (this.player?.media || this.media) as HTMLVideoElement & { webkitDisplayingFullscreen?: boolean };
@@ -662,7 +663,7 @@ class MyPlayer extends EventEmitter {
     if (!tracks || typeof tracks.addEventListener !== "function") return;
 
     const hide = () => {
-      if (media.webkitDisplayingFullscreen) return;
+      if (this.nativeFullscreen || media.webkitDisplayingFullscreen) return;
       Array.from(tracks).forEach((track) => {
         if (track.mode === "showing") track.mode = "hidden";
       });
@@ -670,6 +671,29 @@ class MyPlayer extends EventEmitter {
     tracks.addEventListener("change", hide);
     tracks.addEventListener("addtrack", hide);
     hide();
+  }
+
+  /**
+   * The iPhone's fullscreen shows only the <video>, without the captions Plyr draws over it. While it is
+   * open, let the browser draw the chosen caption track; with CC off nothing is switched on. The events
+   * don't bubble, so they are caught on the way down: a source change replaces the <video>.
+   */
+  private showCaptionsInNativeFullscreen(): void {
+    const container = this.player?.elements?.container as HTMLElement | undefined;
+    if (!container || !this.player.isHTML5) return;
+
+    container.addEventListener("webkitbeginfullscreen", () => {
+      this.nativeFullscreen = true;
+      const track = this.player.currentTrack > -1 ? this.player.captions?.currentTrackNode : null;
+      if (track) track.mode = "showing";
+    }, true);
+
+    container.addEventListener("webkitendfullscreen", () => {
+      this.nativeFullscreen = false;
+      Array.from((this.player.media as HTMLVideoElement)?.textTracks || []).forEach((track) => {
+        if (track.mode === "showing") track.mode = "hidden";
+      });
+    }, true);
   }
 
   /**
@@ -997,6 +1021,8 @@ class MyPlayer extends EventEmitter {
     this.destroyed = true;
     this.stopMediaWatch?.();
     this.stopMediaWatch = null;
+    this.stopFitControls?.();
+    this.stopFitControls = null;
 
     if (this.hls) {
       this.hls.destroy();

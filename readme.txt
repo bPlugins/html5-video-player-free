@@ -242,11 +242,12 @@ Terms: https://bplugins.com/terms-of-service/ – Privacy Policy: https://bplugi
 
 == Changelog ==
 
-= 2.15.2 - 28 December, 2026 =
+= 2.15.2 - 30 December, 2026 =
 * **Security:** Admin settings are cleaned as they are read and escaped where they are printed. Player styles accept only sizes and colors.
 * **Privacy:** The Upgrade menu opens the plugin's own pricing table, and the opt-in icon is bundled.
 * **Changed:** The admin shows the shortcodes as [h5vp_video], [h5vp_video_player] and [h5vp_video_library]. The older names keep working.
 * **Updated:** Immer 11.2.26 and lucide-react 1.96.0. Font Awesome is no longer included.
+* **Fixed:** All player controls stay visible on small screens, and subtitles show in fullscreen on iPhone.
 
 = 2.15.1 - 20 December, 2026 =
 * **Security:** Settings export, import and reset are limited to administrators

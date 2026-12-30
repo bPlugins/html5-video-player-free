@@ -562,6 +562,7 @@
     .plyr__progress__container {
       position: absolute;
       bottom: 45px;
+      left: 0;
       width: calc(100% - 40px);
       padding-left: 0;
       margin: 0;
@@ -581,6 +582,54 @@
     .plyr__volume input[type=range] {
       max-width: 90px;
     }
+  }
+}
+
+/* Keep the captions clear of the raised progress bar. */
+.plyr.h5vp_progressbar_up:not(.plyr--hide-controls) .plyr__controls:not(:empty) ~ .plyr__captions {
+  transform: translateY(-55px);
+}
+
+/* Narrow players (utils/fitControls.ts): added in this order, only while some controls would be cut off. */
+.plyr.h5vp-controls-tight .plyr__controls {
+  .plyr__controls__item {
+    margin-left: 0;
+  }
+
+  > .plyr__control,
+  > .plyr__menu > .plyr__control,
+  .plyr__volume > .plyr__control {
+    padding: 5px;
+  }
+
+  .plyr__controls__item.plyr__time {
+    padding: 0 3px;
+  }
+
+  .plyr__volume input[type=range] {
+    min-width: 40px;
+    max-width: 40px;
+    margin-left: 2px;
+    margin-right: 2px;
+  }
+}
+
+.plyr.h5vp-controls-no-slider .plyr__controls .plyr__volume input[type=range] {
+  display: none;
+}
+
+.plyr.h5vp-controls-wrap .plyr__controls {
+  flex-wrap: wrap;
+  justify-content: center;
+
+  .plyr__controls__item:first-child {
+    margin-right: 0;
+  }
+
+  .plyr__controls__item.plyr__progress__container {
+    position: static;
+    order: -1;
+    flex: 0 0 100%;
   }
 }
 
