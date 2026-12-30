@@ -144,13 +144,14 @@ export const welcomeInfo = (adminUrl, editor = '') => ({
     },
     changelogs: [
         {
-            version: '2.15.2 - 28 Dec, 2026',
+            version: '2.15.2 - 30 Dec, 2026',
             type: 'fix',
             list: [
                 '<strong>Security:</strong> Admin settings are cleaned as they are read and escaped where they are printed. Player styles accept only sizes and colors.',
                 '<strong>Privacy:</strong> The Upgrade menu opens the plugin\'s own pricing table, and the opt-in icon is bundled.',
                 '<strong>Changed:</strong> The admin shows the shortcodes as [h5vp_video], [h5vp_video_player] and [h5vp_video_library]. The older names keep working.',
-                '<strong>Updated:</strong> Immer 11.2.26 and lucide-react 1.96.0. Font Awesome is no longer included.'
+                '<strong>Updated:</strong> Immer 11.2.26 and lucide-react 1.96.0. Font Awesome is no longer included.',
+                '<strong>Fixed:</strong> All player controls stay visible on small screens, and subtitles show in fullscreen on iPhone.'
             ]
         },
         {
