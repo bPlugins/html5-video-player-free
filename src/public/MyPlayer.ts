@@ -682,10 +682,18 @@ class MyPlayer extends EventEmitter {
     const container = this.player?.elements?.container as HTMLElement | undefined;
     if (!container || !this.player.isHTML5) return;
 
+    // Plyr's CSS hides the browser's caption layer, which is what iOS paints in fullscreen (see style.scss).
+    if (isIOS()) container.classList.add("h5vp-ios");
+
     container.addEventListener("webkitbeginfullscreen", () => {
       this.nativeFullscreen = true;
       const track = this.player.currentTrack > -1 ? this.player.captions?.currentTrackNode : null;
-      if (track) track.mode = "showing";
+      if (!track) return;
+      track.mode = "showing";
+      // iOS may apply its own caption preference while the player opens; after that the viewer's choice stands.
+      setTimeout(() => {
+        if (this.nativeFullscreen && track.mode !== "showing") track.mode = "showing";
+      }, 400);
     }, true);
 
     container.addEventListener("webkitendfullscreen", () => {
@@ -693,6 +701,9 @@ class MyPlayer extends EventEmitter {
       Array.from((this.player.media as HTMLVideoElement)?.textTracks || []).forEach((track) => {
         if (track.mode === "showing") track.mode = "hidden";
       });
+      // Turned off in the iPhone's own menu, the track gives Plyr no text while its CC button is still on.
+      const current = this.player.currentTrack > -1 ? this.player.captions?.currentTrackNode : null;
+      if (current?.mode === "disabled") current.mode = "hidden";
     }, true);
   }
 
