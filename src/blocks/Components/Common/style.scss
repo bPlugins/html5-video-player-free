@@ -585,6 +585,12 @@
   }
 }
 
+/* iPhone/iPad paint fullscreen captions from this layer, so it can't be display: none as Plyr sets it. In the page
+   it stays empty: MyPlayer keeps the tracks hidden there. */
+.plyr.plyr--full-ui.h5vp-ios ::-webkit-media-text-track-container {
+  display: block;
+}
+
 /* Keep the captions clear of the raised progress bar. */
 .plyr.h5vp_progressbar_up:not(.plyr--hide-controls) .plyr__controls:not(:empty) ~ .plyr__captions {
   transform: translateY(-55px);
